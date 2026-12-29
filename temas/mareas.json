@@ -1,0 +1,708 @@
+{
+ "id": "mareas",
+ "title": "Las mareas",
+ "query": "Las mareas",
+ "area": "Ciencia",
+ "level": "basico",
+ "summary": "Por qué el mar sube y baja, qué pintan la Luna y el Sol, y cómo calcular la marea en tu playa.",
+ "web": true,
+ "createdAt": 1798586049172,
+ "lessons": [
+  {
+   "title": "Por qué sube y baja el mar",
+   "goal": "Explicar por qué hay dos pleamares al día y por qué cada día llegan más tarde",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Pleamar, bajamar y carrera",
+     "body": "La marea es una subida y bajada lenta del nivel del mar que se repite sin parar. El punto más alto se llama pleamar y el más bajo, bajamar. La diferencia de altura entre las dos es la carrera de marea. Si en un puerto el agua llega a 5 metros y luego baja hasta 1, la carrera es de 4 metros. No es una ola: tarda horas en cambiar.",
+     "vis": [
+      {
+       "t": "plot",
+       "x": [
+        0,
+        24.8
+       ],
+       "y": [
+        0,
+        6
+       ],
+       "xt": [
+        0,
+        6,
+        12,
+        18,
+        24
+       ],
+       "yt": [
+        1,
+        5
+       ],
+       "xl": "horas",
+       "yl": "altura (m)",
+       "items": [
+        {
+         "k": "fn",
+         "f": "3+2*cos(2*pi*x/12.42)",
+         "c": "bl"
+        },
+        {
+         "k": "h",
+         "y": 5,
+         "label": "pleamar",
+         "dash": true
+        },
+        {
+         "k": "h",
+         "y": 1,
+         "label": "bajamar",
+         "dash": true
+        }
+       ],
+       "cap": "Carrera: 5 − 1 = 4 m (cifras de ejemplo)"
+      }
+     ]
+    },
+    {
+     "title": "La Luna no tira igual de todo",
+     "body": "La gravedad se debilita con la distancia. Por eso la Luna atrae con más fuerza el agua que tiene enfrente, algo menos el centro de la Tierra y menos todavía el agua del lado contrario. Lo que crea la marea es esa diferencia entre unas zonas y otras. Si la Luna tirase exactamente igual de todo, la Tierra y el mar se moverían juntos y el agua no se abultaría.",
+     "vis": [
+      {
+       "t": "svg",
+       "code": "<svg viewBox='0 0 340 150'><circle cx='90' cy='70' r='50' fill='none' stroke='#5EE3C1' stroke-width='3'/><path d='M40,70 L62,70 M54.1,65.7 L62,70 L54.1,74.3' fill='none' stroke='#8FA9FF' stroke-width='3'/><path d='M90,70 L124,70 M116.1,65.7 L124,70 L116.1,74.3' fill='none' stroke='#8FA9FF' stroke-width='3'/><path d='M140,70 L190,70 M182.1,65.7 L190,70 L182.1,74.3' fill='none' stroke='#8FA9FF' stroke-width='3'/><circle cx='290' cy='70' r='18' fill='none' stroke='#F2F2F0' stroke-width='3'/><text x='290' y='108' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Luna</text><text x='90' y='142' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Tierra</text><text x='200' y='58' fill='#C6F432' font-size='13' font-family='sans-serif' text-anchor='middle'>tira más</text></svg>",
+       "cap": "Cuanto más cerca de la Luna, más larga la flecha (sin escala)"
+      }
+     ]
+    },
+    {
+     "title": "Dos abultamientos, no uno",
+     "body": "El agua se acumula en el lado que mira a la Luna, porque es la que más atraída está. En el lado contrario pasa lo opuesto: la Luna tira más de la Tierra que de esa agua, que se queda atrás y forma otro abultamiento. El resultado es un océano algo estirado por los dos extremos. En medio, el nivel baja, porque el agua se ha repartido hacia ellos.",
+     "vis": [
+      {
+       "t": "svg",
+       "code": "<svg viewBox='0 0 340 140'><ellipse cx='120' cy='68' rx='84' ry='42' fill='none' stroke='#8FA9FF' stroke-width='3'/><circle cx='120' cy='68' r='32' fill='none' stroke='#5EE3C1' stroke-width='3'/><text x='120' y='73' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Tierra</text><circle cx='295' cy='68' r='17' fill='none' stroke='#F2F2F0' stroke-width='3'/><text x='295' y='104' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Luna</text><text x='120' y='130' fill='#8FA9FF' font-size='13' font-family='sans-serif' text-anchor='middle'>agua</text></svg>",
+       "cap": "Muy exagerado y sin escala"
+      }
+     ]
+    },
+    {
+     "title": "Tú pasas por los dos",
+     "body": "Los abultamientos siguen a la Luna mientras la Tierra gira por debajo. En una vuelta, tu playa atraviesa uno y después el otro. Por eso muchas costas tienen dos pleamares y dos bajamares por vuelta. Entre una pleamar y la siguiente pasan unas 12 horas y 25 minutos, y del punto más alto al más bajo, algo más de 6 horas. Hay costas que no siguen este ritmo y solo tienen una al día.",
+     "vis": [
+      {
+       "t": "plot",
+       "x": [
+        0,
+        24.84
+       ],
+       "y": [
+        -1.2,
+        1.6
+       ],
+       "xt": [
+        0,
+        [
+         6.21,
+         "6 h 12"
+        ],
+        [
+         12.42,
+         "12 h 25"
+        ],
+        [
+         24.84,
+         "24 h 50"
+        ]
+       ],
+       "yt": false,
+       "items": [
+        {
+         "k": "fn",
+         "f": "cos(2*pi*x/12.42)",
+         "c": "bl"
+        },
+        {
+         "k": "int",
+         "a": 0,
+         "b": 12.42,
+         "m": 6.21,
+         "at": 1.35,
+         "label": ""
+        }
+       ],
+       "cap": "De una pleamar a la siguiente: 12 h y 25 min"
+      }
+     ]
+    },
+    {
+     "title": "Cada día, 50 minutos más tarde",
+     "body": "Mientras la Tierra da una vuelta, la Luna avanza en su órbita en el mismo sentido. Para volver a tenerla encima hay que girar un poco más: unos 50 minutos. Ese día lunar dura 24 horas y 50 minutos. Si hoy la pleamar de la mañana es a las 9:30, la siguiente llega hacia las 21:55 y la de mañana por la mañana, hacia las 10:20.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "9:30",
+         "pleamar"
+        ],
+        [
+         "15:42",
+         "bajamar"
+        ],
+        [
+         "21:55",
+         "pleamar"
+        ],
+        [
+         "4:07",
+         "bajamar"
+        ],
+        [
+         "10:20",
+         "pleamar: 50 min después"
+        ]
+       ],
+       "cap": "Horas de ejemplo"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿Cómo se llama la diferencia de altura entre la pleamar y la bajamar?",
+     "options": [
+      "Carrera de marea",
+      "Corriente de marea",
+      "Altura de la pleamar",
+      "Nivel medio del mar"
+     ],
+     "answer": 0,
+     "why": "La carrera es cuánto sube el agua entre el punto más bajo y el más alto."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "En un puerto, la pleamar marca 4,6 metros y la bajamar siguiente, 0,9. ¿Cuántos metros tiene la carrera? Da un decimal.",
+     "answer": 3.7,
+     "tol": 0.05,
+     "unit": "m",
+     "why": "Se restan las dos alturas: 4,6 − 0,9 = 3,7 metros."
+    },
+    {
+     "t": "fill",
+     "lvl": 2,
+     "q": "Si hoy hay pleamar a las 8:00, la siguiente llegará hacia las ___.",
+     "options": [
+      "14:12",
+      "20:00",
+      "20:25",
+      "8:50 de mañana"
+     ],
+     "answer": 2,
+     "why": "Entre dos pleamares pasan unas 12 horas y 25 minutos. A las 14:12 estaría la bajamar."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Por qué también se abulta el agua en el lado contrario a la Luna?",
+     "options": [
+      "Porque el Sol la atrae siempre desde ese otro lado",
+      "Porque la Luna tira de ella menos que de la Tierra",
+      "Porque el agua rebota al chocar con los continentes",
+      "Porque allí la gravedad de la Luna empuja hacia fuera"
+     ],
+     "answer": 1,
+     "why": "Esa agua es la menos atraída y se queda atrás. La gravedad de la Luna atrae; nunca empuja."
+    },
+    {
+     "lvl": 3,
+     "q": "Ana vio la pleamar el lunes a las 11:00 y queda en verla el martes «a la misma hora». ¿Qué pasará a las 11:00?",
+     "options": [
+      "Será justo el momento de la bajamar",
+      "La pleamar habrá pasado hace casi una hora",
+      "El agua aún estará subiendo",
+      "Será otra vez la pleamar exacta"
+     ],
+     "answer": 2,
+     "why": "El martes la pleamar llega unos 50 minutos después, hacia las 11:50. A las 11:00 todavía sube."
+    }
+   ],
+   "src": [
+    {
+     "t": "NOAA: los dos abultamientos (en inglés)",
+     "u": "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html"
+    },
+    {
+     "t": "NOAA: el día lunar (en inglés)",
+     "u": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+    },
+    {
+     "t": "NASA Ciencia: las mareas",
+     "u": "https://ciencia.nasa.gov/sistema-solar/las-mareas/"
+    }
+   ]
+  },
+  {
+   "title": "Mareas vivas y mareas muertas",
+   "goal": "Saber por qué la fase de la Luna cambia el tamaño de la marea",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El Sol también mueve el mar",
+     "body": "La Luna no está sola: el Sol también provoca mareas. Es muchísimo más pesado, pero está mucho más lejos, y en las mareas la distancia pesa más que la masa. Su efecto se reduce con el cubo de la distancia: si algo se aleja el doble, su marea queda en la octava parte. Por eso importa tanto que la Luna esté cerca.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "\\text{efecto}\\;\\propto\\;\\frac{\\text{masa}}{\\text{distancia}^3}",
+       "cap": "Al doble de distancia: 1 ÷ 2³ = 1/8"
+      }
+     ]
+    },
+    {
+     "title": "Gana la Luna",
+     "body": "El Sol tiene unos 27 millones de veces la masa de la Luna, pero está unas 390 veces más lejos. Al elevar 390 al cubo salen unos 59 millones. Divide 27 entre 59 y tendrás el resultado: el Sol produce algo menos de la mitad de marea que la Luna. No manda, pero basta para reforzarla o para restarle fuerza.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "\\frac{27\\,000\\,000}{390^3}\\approx 0{,}46"
+      },
+      {
+       "t": "bars",
+       "d": [
+        [
+         "Luna",
+         100
+        ],
+        [
+         "Sol",
+         46
+        ]
+       ],
+       "hi": [
+        0
+       ],
+       "horiz": true,
+       "cap": "Efecto sobre la marea, con la Luna en 100"
+      }
+     ]
+    },
+    {
+     "title": "Mareas vivas: los dos a una",
+     "body": "Con luna nueva y con luna llena, el Sol, la Tierra y la Luna quedan casi en línea. Los abultamientos del Sol y de la Luna coinciden y se suman. Entonces la pleamar sube más y la bajamar baja más: son las mareas vivas. Que la Luna esté en un lado o en el otro da igual, porque cada astro abulta el agua por los dos extremos.",
+     "vis": [
+      {
+       "t": "svg",
+       "code": "<svg viewBox='0 0 340 130'><circle cx='30' cy='60' r='20' fill='none' stroke='#FF8A4C' stroke-width='3'/><text x='30' y='102' fill='#FF8A4C' font-size='13' font-family='sans-serif' text-anchor='middle'>Sol</text><ellipse cx='200' cy='60' rx='78' ry='40' fill='none' stroke='#8FA9FF' stroke-width='3'/><circle cx='200' cy='60' r='32' fill='none' stroke='#5EE3C1' stroke-width='3'/><text x='200' y='65' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Tierra</text><circle cx='308' cy='60' r='13' fill='none' stroke='#F2F2F0' stroke-width='3'/><text x='308' y='96' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Luna</text><text x='200' y='122' fill='#C6F432' font-size='13' font-family='sans-serif' text-anchor='middle'>se suman</text></svg>",
+       "cap": "Luna llena: los tres en línea (sin escala)"
+      }
+     ]
+    },
+    {
+     "title": "Mareas muertas: en ángulo recto",
+     "body": "En cuarto creciente y cuarto menguante, el Sol y la Luna forman un ángulo recto vistos desde la Tierra. El Sol abulta el agua justo donde la Luna la hace bajar, así que le resta parte del efecto. La pleamar sube menos y la bajamar baja menos. Son las mareas muertas. El mar sigue moviéndose, porque la Luna gana, pero con menos recorrido.",
+     "vis": [
+      {
+       "t": "svg",
+       "code": "<svg viewBox='0 0 340 190'><circle cx='30' cy='125' r='20' fill='none' stroke='#FF8A4C' stroke-width='3'/><text x='30' y='167' fill='#FF8A4C' font-size='13' font-family='sans-serif' text-anchor='middle'>Sol</text><ellipse cx='200' cy='125' rx='44' ry='52' fill='none' stroke='#8FA9FF' stroke-width='3'/><circle cx='200' cy='125' r='32' fill='none' stroke='#5EE3C1' stroke-width='3'/><text x='200' y='130' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Tierra</text><circle cx='200' cy='24' r='13' fill='none' stroke='#F2F2F0' stroke-width='3'/><text x='238' y='29' fill='#F2F2F0' font-size='13' font-family='sans-serif' text-anchor='middle'>Luna</text><text x='295' y='130' fill='#C6F432' font-size='13' font-family='sans-serif' text-anchor='middle'>se restan</text></svg>",
+       "cap": "Cuarto: Sol y Luna en ángulo recto (sin escala)"
+      }
+     ]
+    },
+    {
+     "title": "El ritmo del mes",
+     "body": "Entre unas mareas vivas y unas muertas pasa más o menos una semana, así que cada mes lunar trae dos tandas de cada. Además, la Luna no está siempre a la misma distancia. Cuando pasa por su punto más cercano, el perigeo, la carrera es mayor de lo normal; unas dos semanas después, en el más lejano, es menor. Si el perigeo coincide con las vivas, los efectos se suman.",
+     "vis": [
+      {
+       "t": "plot",
+       "x": [
+        0,
+        29.5
+       ],
+       "y": [
+        0,
+        5.6
+       ],
+       "xt": [
+        [
+         0,
+         "nueva"
+        ],
+        [
+         7.4,
+         "cuarto"
+        ],
+        [
+         14.8,
+         "llena"
+        ],
+        [
+         22.1,
+         "cuarto"
+        ],
+        [
+         28.3,
+         "nueva"
+        ]
+       ],
+       "yt": [
+        2,
+        4
+       ],
+       "yl": "carrera (m)",
+       "items": [
+        {
+         "k": "fn",
+         "f": "3+cos(2*pi*x/14.77)",
+         "c": "ac",
+         "fill": [
+          0,
+          29.5
+         ]
+        },
+        {
+         "k": "txt",
+         "x": 14.8,
+         "y": 4.6,
+         "s": "vivas"
+        },
+        {
+         "k": "txt",
+         "x": 7.4,
+         "y": 2.7,
+         "s": "muertas"
+        },
+        {
+         "k": "txt",
+         "x": 22.1,
+         "y": 2.7,
+         "s": "muertas"
+        }
+       ],
+       "cap": "Un mes lunar (cifras de ejemplo)"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿Con qué fases de la Luna hay mareas vivas?",
+     "options": [
+      "Solo con luna llena",
+      "Nueva y llena",
+      "Los dos cuartos",
+      "Solo con luna nueva"
+     ],
+     "answer": 1,
+     "why": "En las dos el Sol, la Tierra y la Luna están casi en línea y sus efectos se suman."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "En un modelo sencillo, la Luna sola daría una carrera de 2 metros y el Sol solo, de 0,9. ¿Cuántos metros tendría la carrera en mareas muertas? Da un decimal.",
+     "answer": 1.1,
+     "tol": 0.05,
+     "unit": "m",
+     "why": "En las muertas el Sol resta: 2 − 0,9 = 1,1 metros. En las vivas serían 2,9."
+    },
+    {
+     "t": "fill",
+     "lvl": 2,
+     "q": "Si la Luna estuviera al doble de distancia, su efecto en las mareas sería ___ del actual.",
+     "options": [
+      "la mitad",
+      "la cuarta parte",
+      "la octava parte",
+      "la sexta parte"
+     ],
+     "answer": 2,
+     "why": "El efecto cae con el cubo de la distancia: 2 × 2 × 2 = 8."
+    },
+    {
+     "lvl": 3,
+     "q": "El Sol tiene muchísima más masa que la Luna. ¿Por qué influye menos en las mareas?",
+     "options": [
+      "Porque su gravedad no llega hasta los océanos",
+      "Porque solo actúa sobre el agua durante el día",
+      "Porque el calor evapora el agua que atrae",
+      "Porque la distancia cuenta al cubo"
+     ],
+     "answer": 3,
+     "why": "Está unas 390 veces más lejos, y 390 al cubo pesa más que su ventaja en masa."
+    },
+    {
+     "lvl": 3,
+     "q": "Quieres recorrer unas rocas que solo quedan al aire cuando el mar baja mucho. Hoy hay cuarto creciente. ¿Qué te conviene?",
+     "options": [
+      "Ir hoy en la bajamar, que es la más baja del mes",
+      "Esperar cerca de una semana y mirar la tabla",
+      "Esperar dos semanas, hasta el cuarto menguante",
+      "Ir hoy mismo, pero durante la pleamar"
+     ],
+     "answer": 1,
+     "why": "En una semana habrá luna llena y mareas vivas, con bajamares más bajas. En el otro cuarto vuelven a ser muertas."
+    }
+   ],
+   "src": [
+    {
+     "t": "NOAA: qué causa las mareas (en inglés)",
+     "u": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+    },
+    {
+     "t": "NOAA: posición y distancia (en inglés)",
+     "u": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html"
+    },
+    {
+     "t": "NASA Ciencia: las mareas",
+     "u": "https://ciencia.nasa.gov/sistema-solar/las-mareas/"
+    }
+   ]
+  },
+  {
+   "title": "De la teoría a tu playa",
+   "goal": "Entender por qué cada costa tiene su marea y calcular cuánto sube",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Misma Luna, mareas distintas",
+     "body": "La Luna es la misma para todos, pero la marea no. En el Cantábrico la carrera llega a unos 5 metros, como en Santander. En el golfo de Cádiz ronda los 4 y en Canarias se queda entre 2,5 y 3. En el Mediterráneo casi no se nota: en Baleares apenas alcanza los 20 centímetros. Por eso en unas playas hay que mirar la hora y en otras no.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "Cantábrico",
+         5
+        ],
+        [
+         "Cádiz",
+         4
+        ],
+        [
+         "Canarias",
+         3
+        ],
+        [
+         "Baleares",
+         0.2
+        ]
+       ],
+       "unit": " m",
+       "hi": [
+        0
+       ],
+       "horiz": true,
+       "cap": "Carrera de marea: valores altos de cada zona"
+      }
+     ]
+    },
+    {
+     "title": "La forma de la costa manda",
+     "body": "El agua no se mueve por un planeta liso: choca con continentes, fondos y bahías. Una plataforma continental ancha puede agrandar la marea, y una bahía con forma de embudo la concentra. El caso más famoso es la bahía de Fundy, en Canadá, donde supera los 15 metros. En islas en medio del océano, lejos de los continentes, suele ser de 1 metro o menos.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "Bahía de Fundy",
+         15
+        ],
+        [
+         "Cantábrico",
+         5
+        ],
+        [
+         "Isla oceánica",
+         1
+        ]
+       ],
+       "unit": " m",
+       "hi": [
+        0
+       ],
+       "horiz": true,
+       "cap": "Carrera aproximada. Fundy pasa de 15 m"
+      }
+     ]
+    },
+    {
+     "title": "No sube siempre igual de rápido",
+     "body": "Entre la bajamar y la pleamar pasan unas seis horas, pero el agua no sube al mismo ritmo. Empieza despacio, acelera hacia la mitad y frena al final. Para calcularlo a ojo existe la regla de los doceavos: divide la carrera en 12 partes y reparte 1, 2, 3, 3, 2 y 1 entre las seis horas. En las dos centrales sube la mitad del total.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "1.ª h",
+         1
+        ],
+        [
+         "2.ª h",
+         2
+        ],
+        [
+         "3.ª h",
+         3
+        ],
+        [
+         "4.ª h",
+         3
+        ],
+        [
+         "5.ª h",
+         2
+        ],
+        [
+         "6.ª h",
+         1
+        ]
+       ],
+       "hi": [
+        2,
+        3
+       ],
+       "cap": "Doceavas partes de la carrera que sube cada hora"
+      }
+     ]
+    },
+    {
+     "title": "La regla, con números",
+     "body": "La bajamar es a las 8:00 y la carrera, de 4,8 metros. Cada doceava parte son 0,4 metros. A las 10:00 han pasado dos horas: 1 + 2 = 3 partes, o sea, 1,2 metros. Una hora después ya son 2,4. En ese rato ha subido tanto como en las dos primeras horas juntas. Es una aproximación: para navegar o caminar por zonas que se inundan, usa la tabla oficial.",
+     "vis": [
+      {
+       "t": "table",
+       "head": [
+        "Hora",
+        "Partes",
+        "Ha subido"
+       ],
+       "rows": [
+        [
+         "9:00",
+         "1",
+         "0,4 m"
+        ],
+        [
+         "10:00",
+         "3",
+         "1,2 m"
+        ],
+        [
+         "11:00",
+         "6",
+         "2,4 m"
+        ],
+        [
+         "12:00",
+         "9",
+         "3,6 m"
+        ],
+        [
+         "14:00",
+         "12",
+         "4,8 m"
+        ]
+       ],
+       "hi": [
+        2
+       ],
+       "cap": "Bajamar a las 8:00 (cifras de ejemplo)"
+      }
+     ]
+    },
+    {
+     "title": "El tiempo también empuja",
+     "body": "Las tablas se calculan con la Luna, el Sol y la forma de cada costa. El tiempo que hará ese día no está en ellas. El viento que sopla hacia tierra acumula agua en la orilla y el que sopla hacia el mar la aleja. La presión del aire también cuenta: si es baja, el mar sube algo más de lo previsto; si es alta, queda algo por debajo.",
+     "vis": [
+      {
+       "t": "cmp",
+       "d": [
+        [
+         "Sube más",
+         "viento hacia tierra y presión baja"
+        ],
+        [
+         "Sube menos",
+         "viento hacia el mar y presión alta"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿En cuál de estas zonas de España es mayor la carrera de marea?",
+     "options": [
+      "Islas Baleares",
+      "Islas Canarias",
+      "Golfo de Cádiz",
+      "Cantábrico"
+     ],
+     "answer": 3,
+     "why": "En el Cantábrico llega a unos 5 metros; en Baleares, a unos 20 centímetros."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "La carrera es de 6 metros. Según la regla de los doceavos, ¿cuántos metros ha subido el agua tres horas después de la bajamar?",
+     "answer": 3,
+     "tol": 0.05,
+     "unit": "m",
+     "why": "En tres horas suben 1 + 2 + 3 = 6 de las 12 partes, la mitad: 3 metros."
+    },
+    {
+     "t": "order",
+     "lvl": 2,
+     "q": "Ordena estos lugares de menor a mayor carrera de marea.",
+     "items": [
+      "Baleares",
+      "Canarias",
+      "Cantábrico",
+      "Bahía de Fundy"
+     ],
+     "why": "Unos 0,2 metros, hasta 3, hasta 5 y más de 15."
+    },
+    {
+     "lvl": 3,
+     "q": "La bajamar es a las 9:00. Un banco de arena queda cubierto cuando el agua ha subido la mitad de la carrera. ¿Hasta qué hora puedes estar, como mucho, según la regla?",
+     "options": [
+      "Hasta las 10:30",
+      "Hasta las 12:00",
+      "Hasta las 13:30",
+      "Hasta las 15:00"
+     ],
+     "answer": 1,
+     "why": "La mitad son 6 partes de 12, y se alcanzan a las tres horas. Vete antes: a esa hora sube más deprisa y la regla es aproximada."
+    },
+    {
+     "lvl": 3,
+     "q": "La tabla anuncia una pleamar de 4 metros, pero hay una borrasca con presión baja y viento fuerte hacia tierra. ¿Qué es lo más probable?",
+     "options": [
+      "Que el agua pase de 4 metros",
+      "Que se quede bastante por debajo de los 4 metros",
+      "Que llegue a 4 metros, porque la tabla ya lo cuenta",
+      "Que ese día no haya marea"
+     ],
+     "answer": 0,
+     "why": "Las dos cosas empujan el nivel hacia arriba, y la tabla no conoce el tiempo de ese día."
+    }
+   ],
+   "src": [
+    {
+     "t": "MITECO: mares de España",
+     "u": "https://www.miteco.gob.es/content/dam/miteco/es/ceneam/recursos/mini-portales-tematicos/mares-espana-introduccion_tcm30-440505.pdf"
+    },
+    {
+     "t": "NOAA: qué más influye (en inglés)",
+     "u": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+    },
+    {
+     "t": "Wikipedia: regla de los doceavos (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Rule_of_twelfths"
+    }
+   ]
+  }
+ ]
+}
