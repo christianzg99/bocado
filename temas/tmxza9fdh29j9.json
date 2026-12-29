@@ -197,8 +197,8 @@
     {
      "answer": 1,
      "options": [
-      "Cómo funcionan la memoria y la atención dentro del cerebro",
-      "Cómo los demás, reales o imaginados, influyen en lo que pensamos, sentimos y hacemos",
+      "Cómo funcionan la memoria y la atención",
+      "Cómo influyen los demás en lo que pensamos y hacemos",
       "Cómo se tratan los trastornos mentales mediante distintas terapias",
       "Cómo se mantienen estables los rasgos de personalidad con los años"
      ],
@@ -208,9 +208,9 @@
     {
      "answer": 2,
      "options": [
-      "Que solo estudia a grupos grandes y nunca a individuos concretos",
+      "Que solo estudia a grupos grandes",
       "Que se ocupa únicamente de los trastornos y de su tratamiento clínico",
-      "Que se centra en cómo el contexto social afecta a cualquier persona, no en sus diferencias estables",
+      "Que mira cómo el contexto afecta a cualquier persona",
       "Que no utiliza ningún método científico para sus investigaciones"
      ],
      "q": "¿Qué rasgo distingue a la psicología social de la psicología de la personalidad?",
@@ -226,6 +226,20 @@
      ],
      "q": "Alguien tranquilo grita sin parar en un estadio. ¿Qué enfoque lo explicaría mejor?",
      "why": "La psicología social subraya el peso del contexto y del grupo: la conducta cambia porque cambia la situación, no necesariamente la persona."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikipedia: psicología social (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Social_psychology"
+    },
+    {
+     "t": "Wikipedia: ecuación de Lewin (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Lewin%27s_equation"
+    },
+    {
+     "t": "Simply Psychology: efecto espectador (en inglés)",
+     "u": "https://www.simplypsychology.org/bystander-effect.html"
     }
    ]
   },
@@ -258,7 +272,7 @@
         ],
         [
          "Reacción",
-         "Enfado u comprensión"
+         "Enfado o comprensión"
         ]
        ],
        "t": "flow"
@@ -269,21 +283,6 @@
      "title": "Causas internas y externas",
      "body": "Fritz Heider distinguió dos grandes tipos de causa. Las internas (o disposicionales) apuntan a la persona: su carácter, sus capacidades, su esfuerzo o sus intenciones. Las externas (o situacionales) apuntan al contexto: presión, azar, circunstancias o dificultad de la tarea. Si alguien suspende, puedes atribuirlo a que es poco estudioso (interna) o a que el examen era injusto (externa).",
      "vis": [
-      {
-       "d": [
-        [
-         "Interna",
-         "Persona",
-         "Persona"
-        ],
-        [
-         "Externa",
-         "Contexto",
-         "Contexto"
-        ]
-       ],
-       "t": "cmp"
-      },
       {
        "kids": [
         {
@@ -311,73 +310,30 @@
      "body": "Es la tendencia a explicar la conducta ajena por rasgos personales, infravalorando el peso de la situación. Si un conductor te adelanta peligrosamente, piensas que es un temerario, sin considerar que quizá lleva a alguien al hospital. No es que la persona nunca influya, sino que al juzgar a otros solemos ver a la persona y pasar por alto el contexto.",
      "vis": [
       {
-       "edges": [
-        [
-         "a",
-         "b",
-         "vemos"
-        ],
-        [
-         "a",
-         "c",
-         "ignoramos"
-        ],
-        [
-         "b",
-         "d",
-         ""
-        ],
-        [
-         "c",
-         "e",
-         ""
-        ]
-       ],
-       "h": 220,
-       "nodes": [
-        [
-         "a",
-         "Te adelantan peligrosamente",
-         50,
-         10,
-         "mu"
-        ],
-        [
-         "b",
-         "«Es un temerario»",
-         20,
-         50,
-         "or"
-        ],
-        [
-         "c",
-         "Lleva a alguien al hospital",
-         80,
-         50,
-         "bl"
-        ],
-        [
-         "d",
-         "Juicio habitual: solo persona",
-         20,
-         90,
-         "or"
-        ],
-        [
-         "e",
-         "Contexto pasado por alto",
-         80,
-         90,
-         "bl"
-        ]
-       ],
-       "t": "net"
+       "t": "tree",
+       "root": "Te adelantan peligrosamente",
+       "kids": [
+        {
+         "e": "lo que vemos",
+         "s": "«Es un temerario»",
+         "kids": [
+          "la persona"
+         ]
+        },
+        {
+         "e": "lo que olvidamos",
+         "s": "¿Va al hospital?",
+         "kids": [
+          "la situación"
+         ]
+        }
+       ]
       }
      ]
     },
     {
      "title": "Diferencia entre actor y observador",
-     "body": "Con nosotros mismos solemos hacer lo contrario: explicamos nuestros actos por la situación, porque conocemos nuestras circunstancias del día. Si tropiezas, dices que la acera estaba rota; si tropieza otro, que es torpe. Esta asimetría se llama efecto actor-observador. Como actores, vemos el contexto; como observadores, vemos sobre todo a la persona que actúa.",
+     "body": "En 1971, Jones y Nisbett propusieron que explicamos lo nuestro por la situación y lo ajeno por el carácter. Si tropiezas, la acera estaba rota; si tropieza otro, es torpe. Lo llamaron efecto actor-observador. Suena convincente, pero en 2006 un análisis de 173 estudios vio que, en general, casi no existe: solo aparece en algunas situaciones. Conócelo, pero no lo tomes por una ley.",
      "vis": [
       {
        "d": [
@@ -392,13 +348,14 @@
          "Causa interna"
         ]
        ],
-       "t": "cmp"
+       "t": "cmp",
+       "cap": "La idea clásica; los datos la apoyan poco"
       }
      ]
     },
     {
      "title": "Sesgo a nuestro favor",
-     "body": "A menudo atribuimos de forma que protege nuestra autoestima: los éxitos los achacamos a nuestro talento o esfuerzo, y los fracasos a factores externos como la mala suerte. Es el sesgo de autoservicio. Aprobar es mérito tuyo; suspender, culpa del profesor. Para contrarrestarlo, ante un juicio sobre alguien, pregúntate qué situación podría explicar su conducta.",
+     "body": "A menudo atribuimos de forma que protege nuestra autoestima: los éxitos, a nuestro talento o esfuerzo; los fracasos, a factores externos como la mala suerte. Es el sesgo de autoservicio. Aprobar es mérito tuyo; suspender, culpa del profesor. Este sí está bien respaldado: una revisión de 266 estudios lo encontró en casi todos los grupos. Para contrarrestarlo, pregúntate qué parte del resultado dependió de ti.",
      "vis": [
       {
        "d": [
@@ -435,10 +392,10 @@
      "answer": 0,
      "lvl": 2,
      "options": [
-      "interna o disposicional",
-      "externa o situacional",
-      "aleatoria o azarosa",
-      "neutra o descriptiva"
+      "interna",
+      "externa",
+      "casual",
+      "neutra"
      ],
      "q": "Un compañero no contesta a tu saludo y piensas \"es un antipático\", sin considerar que iba con prisa. Esto es una atribución ___.",
      "why": "Atribuir la conducta a su carácter es una atribución interna, típica del error fundamental de atribución."
@@ -452,8 +409,8 @@
       "Conformidad con el grupo",
       "Disonancia entre actitudes"
      ],
-     "q": "Tú llegas tarde y dices que había mucho tráfico; cuando llega tarde otro, dices que es un impuntual. ¿Qué fenómeno ilustra?",
-     "why": "Explicas tu conducta por la situación y la ajena por rasgos personales: es la asimetría actor-observador."
+     "q": "Tú llegas tarde y dices que había mucho tráfico; cuando llega tarde otro, dices que es un impuntual. ¿Qué idea clásica describe esto?",
+     "why": "Explicas lo tuyo por la situación y lo ajeno por el carácter: es la asimetría actor-observador. Los estudios indican que ocurre mucho menos de lo que se creía."
     },
     {
      "answer": 0,
@@ -471,9 +428,9 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Considerar si hay factores como cansancio o presión que lo expliquen",
+      "Pensar si el cansancio o la presión lo explican",
       "Confirmar su carácter fijándote solo en cómo trata a ese cliente",
-      "Asumir que la situación explica toda su conducta sin excepción",
+      "Dar por hecho que siempre es amable",
       "Preguntar a otros clientes si piensan que es una persona maleducada"
      ],
      "q": "Ves a un camarero seco y borde con un cliente y concluyes que es maleducado. ¿Qué haría un juicio más prudente?",
@@ -488,7 +445,7 @@
       "Dice que fue mala suerte",
       "Dice que el suelo resbalaba"
      ],
-     "q": "Según el cuadro, ¿qué atribución haría un observador ante el tropiezo de otra persona?",
+     "q": "Según la idea del actor-observador, ¿qué diría Marta al ver tropezar a Luis?",
      "vis": [
       {
        "head": [
@@ -519,7 +476,25 @@
        "t": "table"
       }
      ],
-     "why": "Como observadores solemos atribuir la conducta ajena a la persona (causa interna), no a la situación."
+     "why": "En la fila marcada, Marta es la observadora. Según esa idea, atribuiría el tropiezo a Luis (causa interna) y no a la situación."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikipedia: atribución (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Attribution_(psychology)"
+    },
+    {
+     "t": "Wikipedia: error fundamental de atribución (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Fundamental_attribution_error"
+    },
+    {
+     "t": "Malle (2006): análisis del efecto actor-observador",
+     "u": "https://doi.org/10.1037/0033-2909.132.6.895"
+    },
+    {
+     "t": "Mezulis y otros (2004): sesgo a nuestro favor",
+     "u": "https://doi.org/10.1037/0033-2909.130.5.711"
     }
    ]
   },
@@ -588,83 +563,31 @@
     },
     {
      "title": "Cómo se forman",
-     "body": "Las actitudes se aprenden. Pueden surgir por experiencia directa, como cogerle manía a un restaurante tras una intoxicación. También por asociación: si un producto aparece siempre con imágenes agradables, acabamos viéndolo mejor. Y por observación: copiamos las opiniones de familia, amistades o medios. Además, ver algo repetidamente suele aumentar la simpatía hacia ello, un fenómeno llamado efecto de mera exposición.",
+     "body": "Las actitudes se aprenden. Pueden surgir por experiencia directa, como cogerle manía a un restaurante tras una intoxicación. También por asociación: si un producto aparece siempre con imágenes agradables, acabamos viéndolo mejor. Y por observación: copiamos opiniones de familia, amistades o medios. Además, ver algo varias veces suele hacer que guste más: es la mera exposición. Tiene un límite, porque repetir demasiado puede cansar.",
      "vis": [
       {
-       "cap": "Tres vías por las que aprendemos actitudes",
-       "edges": [
-        [
-         "a",
-         "d",
-         ""
-        ],
-        [
-         "b",
-         "d",
-         ""
-        ],
-        [
-         "c",
-         "d",
-         ""
-        ]
-       ],
-       "h": 200,
-       "nodes": [
-        [
-         "a",
-         "Experiencia directa",
-         18,
-         12,
-         "or"
-        ],
-        [
-         "b",
-         "Asociación",
-         50,
-         12,
-         "bl"
-        ],
-        [
-         "c",
-         "Observación",
-         82,
-         12,
-         "tl"
-        ],
-        [
-         "d",
-         "Actitud",
-         50,
-         82,
-         "ac"
-        ]
-       ],
-       "t": "net"
-      },
-      {
-       "cap": "Efecto de mera exposición",
+       "t": "flow",
        "steps": [
         [
          "Ver algo una vez",
          "simpatía baja"
         ],
         [
-         "Verlo varias veces",
-         "simpatía media"
+         "Varias veces",
+         "la simpatía sube"
         ],
         [
-         "Verlo muchas veces",
-         "simpatía mayor"
+         "Demasiadas veces",
+         "puede cansar"
         ]
        ],
-       "t": "flow"
+       "cap": "Mera exposición: funciona hasta cierto punto"
       }
      ]
     },
     {
      "title": "Actitudes explícitas e implícitas",
-     "body": "Las actitudes explícitas son las que reconocemos y podemos explicar conscientemente. Las implícitas actúan de forma más automática y a veces ni las percibimos. Una persona puede declarar sinceramente que valora la igualdad y, aun así, reaccionar de forma sesgada sin darse cuenta. Por eso lo que decimos pensar y nuestras reacciones espontáneas pueden no coincidir del todo.",
+     "body": "Las actitudes explícitas son las que reconocemos y podemos explicar. Las implícitas aparecen como reacciones rápidas y automáticas. Una persona puede valorar sinceramente la igualdad y, aun así, reaccionar de forma sesgada. Durante años se dijo que eran inconscientes, pero hoy se discute: mucha gente acierta al predecir las suyas. Además, los tests que las miden sirven poco para saber qué hará una persona concreta.",
      "vis": [
       {
        "cap": "Lo que decimos vs. cómo reaccionamos",
@@ -677,7 +600,7 @@
         [
          "Implícita",
          "Automática",
-         "A veces no se percibe"
+         "Se discute si es inconsciente"
         ]
        ],
        "t": "cmp"
@@ -689,7 +612,7 @@
      "body": "Tener una actitud no garantiza actuar en consecuencia. Influyen la presión social, la comodidad, el coste o la falta de oportunidad. Puedes valorar mucho el medio ambiente y, aun así, coger el coche porque el autobús tarda el doble. La conducta se acerca más a la actitud cuando esta es fuerte, específica y está basada en experiencia propia.",
      "vis": [
       {
-       "cap": "Ejemplo: el autobús tarda el doble",
+       "cap": "Una barrera puede separar actitud y conducta",
        "edges": [
         [
          "a",
@@ -713,7 +636,7 @@
         ],
         [
          "b",
-         "Barreras: presión social, comodidad, coste, falta de opción",
+         "Barrera: tarda el doble",
          50,
          52,
          "or"
@@ -801,25 +724,43 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Ignora que las actitudes implícitas pueden operar sin conciencia",
+      "Olvida que hay reacciones automáticas",
       "Confunde las actitudes con los rasgos de personalidad",
       "Supone que las actitudes se forman solo por observación",
-      "Cree que la conducta nunca refleja las actitudes"
+      "Cree que las actitudes no cambian"
      ],
      "q": "Un compañero afirma: «Si alguien dice que no tiene prejuicios, es imposible que reaccione de forma sesgada». ¿Qué error comete?",
-     "why": "Lo que declaramos (explícito) puede diferir de reacciones automáticas (implícitas) que no percibimos."
+     "why": "Lo que declaramos puede no coincidir con nuestras reacciones automáticas. Decirlo con sinceridad no garantiza que no haya sesgo."
     },
     {
      "answer": 0,
      "lvl": 3,
      "options": [
-      "La actitud de Luis será más difícil de cambiar y guiará mejor su conducta",
+      "La actitud de Luis guiará mejor su conducta",
       "La actitud de Ana guiará su conducta mejor que la de Luis",
-      "Ambas actitudes cambiarán igual porque el folleto es idéntico",
+      "Ambas actitudes cambiarán por igual",
       "La actitud de Luis cambiará más porque tiene más experiencia"
      ],
      "q": "Dos personas leen el mismo folleto sobre donar sangre. Ana tiene una opinión poco firme y nunca ha donado; Luis tiene una opinión muy firme basada en su experiencia como donante. ¿Qué es más probable?",
      "why": "Las actitudes fuertes y basadas en experiencia directa resisten más el cambio y predicen mejor la conducta."
+    }
+   ],
+   "src": [
+    {
+     "t": "Simply Psychology: actitudes (en inglés)",
+     "u": "https://www.simplypsychology.org/attitudes.html"
+    },
+    {
+     "t": "Wikipedia: mera exposición (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Mere-exposure_effect"
+    },
+    {
+     "t": "Wikipedia: actitudes implícitas (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Implicit_attitude"
+    },
+    {
+     "t": "Glasman y Albarracín (2006): actitud y conducta",
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4815429"
     }
    ]
   },
@@ -830,7 +771,7 @@
    "cards": [
     {
      "title": "Qué es la disonancia",
-     "body": "La disonancia cognitiva es el malestar que sentimos cuando dos de nuestras ideas, o nuestras ideas y nuestra conducta, chocan entre sí. Leon Festinger la propuso a finales de los años cincuenta. Ejemplo: alguien que se considera cuidadoso con su salud fuma a diario. Esa tensión resulta incómoda, y por eso nos motiva a hacer algo para reducirla y recuperar la coherencia interna.",
+     "body": "La disonancia cognitiva es el malestar que sentimos cuando dos de nuestras ideas, o nuestras ideas y nuestra conducta, chocan entre sí. Leon Festinger la propuso en 1957. Ejemplo: alguien que se considera cuidadoso con su salud fuma a diario. Esa tensión resulta incómoda, y por eso nos motiva a hacer algo para reducirla y recuperar la coherencia interna.",
      "vis": [
       {
        "cap": "Dos elementos en conflicto generan tensión",
@@ -938,7 +879,7 @@
     },
     {
      "title": "Tras decidir: justificar la elección",
-     "body": "Después de tomar una decisión difícil, exageramos las ventajas de lo elegido y restamos valor a lo descartado. Si dudabas entre dos pisos y compras uno, empezarás a ver sus defectos como menores y los del otro como graves. Es una forma de aliviar la duda sobre si te equivocaste. Por eso, tras comprar, solemos estar más convencidos que antes.",
+     "body": "Después de una decisión difícil, tendemos a ver mejor lo elegido y peor lo descartado. Si dudabas entre dos pisos y compras uno, sus defectos empezarán a parecerte menores y los del otro, graves. Es una forma de aliviar la duda de si te equivocaste. El método clásico para medirlo se ha criticado, así que hay debate sobre lo fuerte que es el efecto.",
      "vis": [
       {
        "cap": "Tras decidir, cambia cómo valoramos cada opción",
@@ -960,7 +901,7 @@
     },
     {
      "title": "Cuando se vuelve un problema",
-     "body": "Reducir la disonancia no es malo en sí, pero puede cegarnos. Si evitamos información que contradice nuestras creencias, o minimizamos un error para no admitirlo, dejamos de aprender. Una señal útil: notar la incomodidad y preguntarse qué la causa. Entonces podemos elegir si cambiar la conducta o revisar la creencia, en lugar de justificarnos de manera automática.",
+     "body": "Reducir la disonancia no es malo, pero puede cegarnos: si evitamos lo que contradice nuestras ideas, dejamos de aprender. Cuando notes esa incomodidad, pregúntate qué la causa y decide si cambias la conducta o la creencia. Un aviso: la teoría sigue siendo influyente, pero en 2024 se repitió uno de sus experimentos clásicos en 39 laboratorios y no salió lo que predecía.",
      "vis": [
       {
        "cap": "Frente a justificarse de forma automática",
@@ -1003,7 +944,7 @@
       "justificando",
       "olvidando",
       "imitando",
-      "castigando"
+      "cuestionando"
      ],
      "q": "Tras comprar un coche tras mucho dudar, Marta solo piensa en sus ventajas y en los fallos del otro modelo. Así reduce la disonancia ___ su decisión.",
      "why": "Exagerar lo bueno de lo elegido y lo malo de lo descartado es una forma de justificar la decisión tomada."
@@ -1036,21 +977,21 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Descartar la evidencia sin examinarla, solo por aliviar su malestar",
+      "Rechazar el dato sin examinarlo, para aliviarse",
       "Cambiar de conducta tras leer información que lo contradice",
-      "Pedir más datos antes de formarse una opinión definitiva",
+      "Pedir más datos antes de opinar",
       "Revisar sus creencias para que concuerden con la evidencia"
      ],
-     "q": "Un fumador lee un estudio sobre los daños del tabaco y dice: «Lo habrán pagado las farmacéuticas». ¿Qué error de razonamiento cometería quien afirme que está siendo plenamente racional?",
+     "q": "Un fumador lee un estudio sobre los daños del tabaco, dice «lo habrán pagado las farmacéuticas» y no mira nada más. ¿Qué está haciendo?",
      "why": "Rechazar la evidencia sin analizarla busca reducir la incomodidad, no encontrar la verdad; es una respuesta típica a la disonancia."
     },
     {
      "answer": 0,
      "lvl": 2,
      "options": [
-      "Revisar la creencia hasta minimizar el riesgo",
+      "Decirse que no es tan caro",
       "Aumentar el malestar que se siente",
-      "Ignorar que existe la conducta",
+      "Devolverlo a la tienda esa misma tarde",
       "Esperar a que otra persona decida"
      ],
      "q": "Según el esquema, ¿qué opción ayuda a reducir la disonancia sin cambiar la conducta?",
@@ -1083,7 +1024,17 @@
        "t": "tree"
       }
      ],
-     "why": "Cambiar la creencia (por ejemplo, pensar que el riesgo es exagerado) reduce la tensión sin modificar lo que se hace."
+     "why": "Decirse que no es tan caro cambia la creencia y baja la tensión sin hacer nada más. Devolverlo sí cambia la conducta."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikipedia: disonancia cognitiva (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Cognitive_dissonance"
+    },
+    {
+     "t": "Vaidis y otros (2024): repetición en 39 laboratorios",
+     "u": "https://journals.sagepub.com/doi/10.1177/25152459231213375"
     }
    ]
   },
@@ -1126,49 +1077,45 @@
      "vis": [
       {
        "cap": "¿Qué línea mide lo mismo que la referencia?",
-       "code": "<svg viewBox='0 0 340 220'><text x='10' y='20' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Tarjeta de referencia</text><line x1='20' y1='45' x2='20' y2='105' stroke='#F2F2F0' stroke-width='3'/><text x='34' y='80' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Referencia</text><text x='190' y='20' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Tarjeta de opciones</text><line x1='200' y1='45' x2='200' y2='85' stroke='#8FA9FF' stroke-width='3'/><line x1='240' y1='45' x2='240' y2='105' stroke='#C6F432' stroke-width='3'/><line x1='280' y1='45' x2='280' y2='125' stroke='#FF8A4C' stroke-width='3'/><text x='194' y='145' font-family='sans-serif' font-size='13' fill='#8FA9FF'>A</text><text x='234' y='145' font-family='sans-serif' font-size='13' fill='#C6F432'>B</text><text x='274' y='145' font-family='sans-serif' font-size='13' fill='#FF8A4C'>C</text><text x='10' y='185' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Cómplices dicen A o C; B es la correcta</text></svg>",
+       "code": "<svg viewBox='0 0 340 220'><text x='10' y='20' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Tarjeta de referencia</text><line x1='20' y1='45' x2='20' y2='105' stroke='#F2F2F0' stroke-width='3'/><text x='34' y='80' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Referencia</text><text x='190' y='20' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Tarjeta de opciones</text><line x1='200' y1='45' x2='200' y2='85' stroke='#8FA9FF' stroke-width='3'/><line x1='240' y1='45' x2='240' y2='105' stroke='#C6F432' stroke-width='3'/><line x1='280' y1='45' x2='280' y2='125' stroke='#FF8A4C' stroke-width='3'/><text x='194' y='145' font-family='sans-serif' font-size='13' fill='#8FA9FF'>A</text><text x='234' y='145' font-family='sans-serif' font-size='13' fill='#C6F432'>B</text><text x='274' y='145' font-family='sans-serif' font-size='13' fill='#FF8A4C'>C</text><text x='10' y='185' font-family='sans-serif' font-size='13' fill='#F2F2F0'>Todos los cómplices dicen A; la buena es B</text></svg>",
        "t": "svg"
       }
      ]
     },
     {
      "title": "Qué resultó",
-     "body": "Muchos participantes se conformaron al menos una vez con la respuesta errónea del grupo, aunque la mayoría de sus respuestas siguió siendo correcta. En cambio, cuando respondían solos y por escrito, casi no se equivocaban. Esto mostró que el error no se debía a la dificultad de la tarea, sino a la presión social que ejercía el grupo.",
+     "body": "Cerca de un tercio de las respuestas siguió al grupo, y tres de cada cuatro participantes cedieron al menos una vez. Aun así, la mayoría de las respuestas fue correcta. Sin presión del grupo se equivocaban menos del 1 % de las veces: el problema no era la tarea. En 2023, otro equipo repitió el experimento y obtuvo casi lo mismo, un 33 %.",
      "vis": [
       {
-       "cap": "Esquema cualitativo: más errores bajo presión del grupo",
+       "t": "bars",
        "d": [
         [
-         "Con grupo",
-         1
+         "Con el grupo",
+         35.7
         ],
         [
-         "A solas",
-         0
+         "Sin presión",
+         0.7
         ]
        ],
+       "unit": " %",
        "hi": [
         0
        ],
        "horiz": true,
-       "t": "bars",
-       "unit": "",
-       "xl": "Errores (esquema, sin cifras reales)"
+       "cap": "Respuestas equivocadas en el estudio de Asch"
       }
      ]
     },
     {
      "title": "Factores que la favorecen",
-     "body": "Asch observó que la conformidad aumenta cuando el grupo es unánime y cuando las respuestas se dan en público. Un tamaño de grupo moderado ya produce un efecto notable, y añadir más personas a partir de cierto punto influye poco. Además, la tarea ambigua o la sensación de ser menos competente que los demás también la refuerzan.",
+     "body": "Asch cambió las condiciones para ver qué pesaba más. La conformidad era mayor cuando el grupo era unánime y cuando había que responder en voz alta; por escrito, bajaba. El tamaño también contaba, pero solo al principio: con dos o tres personas en contra subía mucho y, a partir de ahí, añadir más apenas la aumentaba.",
      "vis": [
       {
+       "t": "table",
        "head": [
-        "Factor",
+        "Situación",
         "Conformidad"
-       ],
-       "hi": [
-        0,
-        1
        ],
        "rows": [
         [
@@ -1176,29 +1123,31 @@
          "Sube"
         ],
         [
-         "Respuesta pública",
+         "Respuesta en voz alta",
          "Sube"
         ],
         [
-         "Más personas (tras un punto)",
+         "De 1 a 3 en contra",
+         "Sube"
+        ],
+        [
+         "Más de 3 en contra",
          "Casi igual"
         ],
         [
-         "Tarea ambigua",
-         "Sube"
-        ],
-        [
-         "Sentirse menos competente",
-         "Sube"
+         "Un aliado",
+         "Baja mucho"
         ]
        ],
-       "t": "table"
+       "hi": [
+        4
+       ]
       }
      ]
     },
     {
      "title": "Por qué cedemos y cómo se rompe",
-     "body": "Cedemos por dos motivos: queremos ser aceptados y evitar el rechazo (influencia normativa) o creemos que el grupo sabe más que nosotros (influencia informativa). En Asch, bastaba con que un solo cómplice discrepara para que la conformidad bajara mucho. Tener un aliado, aunque sea uno, hace más fácil mantener la propia opinión.",
+     "body": "Cedemos por dos motivos: queremos ser aceptados y evitar el rechazo (influencia normativa) o creemos que el grupo sabe más que nosotros (influencia informativa). En Asch, si un solo cómplice daba la respuesta correcta, seguir al grupo caía a cerca del 5 %. Tener un aliado, aunque sea uno, hace más fácil mantener la propia opinión.",
      "vis": [
       {
        "cap": "Un aliado que discrepa reduce mucho la conformidad",
@@ -1260,9 +1209,9 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Menos conformidad que cuando la respuesta es pública",
+      "Menos conformidad que en voz alta",
       "Más conformidad, porque el grupo sigue unánime",
-      "La misma conformidad, porque el grupo no cambia",
+      "La misma que en voz alta",
       "Ninguna conformidad, porque la tarea es fácil"
      ],
      "q": "Un investigador repite el experimento de Asch, pero ahora los participantes anotan su respuesta en privado y los cómplices siguen dando respuestas erróneas en voz alta. ¿Qué cabe esperar?",
@@ -1272,13 +1221,13 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "La mayoría de las respuestas seguía siendo correcta",
+      "La mayoría de respuestas fue correcta",
       "Los participantes nunca cedían ante el grupo",
       "El error se debía solo a que la tarea era difícil",
-      "Los cómplices no daban respuestas unánimes"
+      "Los cómplices nunca coincidían"
      ],
      "q": "Alguien afirma: «En Asch, la gente se equivocaba casi siempre por seguir al grupo, así que la conformidad es casi total». ¿Cuál es el error de esta conclusión?",
-     "why": "Muchos cedieron al menos una vez, pero la mayoría de las respuestas fueron correctas; la conformidad era frecuente, no total."
+     "why": "Muchos cedieron alguna vez, pero cerca de dos tercios de las respuestas fueron correctas: la conformidad era frecuente, no total."
     },
     {
      "answer": 0,
@@ -1298,6 +1247,20 @@
      ],
      "why": "Aquí los cómplices coinciden en A, que es incorrecta, así que ceder al grupo implica elegir A."
     }
+   ],
+   "src": [
+    {
+     "t": "Wikipedia: experimentos de Asch (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Asch_conformity_experiments"
+    },
+    {
+     "t": "Franzen y Mader (2023): repetición de Asch",
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10686423/"
+    },
+    {
+     "t": "Wikipedia: influencia normativa (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Normative_social_influence"
+    }
    ]
   },
   {
@@ -1307,19 +1270,39 @@
    "cards": [
     {
      "title": "El experimento de Milgram",
-     "body": "A principios de los años 60, Stanley Milgram, de la Universidad de Yale, pidió a voluntarios que actuaran como \"maestros\" y administraran descargas eléctricas a un \"alumno\" cada vez que fallaba. Las descargas eran falsas y el alumno era un actor. Milgram quería saber hasta dónde llegaría una persona corriente cuando una figura de autoridad le ordenaba hacer daño a otra.",
+     "body": "En 1961, Stanley Milgram, de la Universidad de Yale, pidió a voluntarios que hicieran de «maestro» y dieran descargas eléctricas a un «alumno» cada vez que fallaba. Las descargas eran falsas y el alumno era un cómplice del investigador, pero los voluntarios no lo sabían. Milgram quería ver hasta dónde llegaría una persona corriente cuando una autoridad le ordenaba hacer daño a otra.",
      "vis": [
       {
        "cap": "Montaje del experimento",
-       "code": "<svg viewBox='0 0 340 200'><rect x='10' y='70' width='80' height='50' rx='6' fill='none' stroke='#FF8A4C' stroke-width='2.5'/><text x='50' y='100' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Autoridad</text><rect x='130' y='70' width='80' height='50' rx='6' fill='none' stroke='#C6F432' stroke-width='2.5'/><text x='170' y='93' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Maestro</text><text x='170' y='110' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>(voluntario)</text><rect x='250' y='70' width='80' height='50' rx='6' fill='none' stroke='#8FA9FF' stroke-width='2.5'/><text x='290' y='93' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Alumno</text><text x='290' y='110' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>(actor)</text><line x1='90' y1='95' x2='128' y2='95' stroke='#FF8A4C' stroke-width='2.5'/><polygon points='128,95 119,90 119,100' fill='#FF8A4C'/><text x='110' y='62' font-family='sans-serif' font-size='12' fill='#FF8A4C' text-anchor='middle'>ordena</text><line x1='210' y1='95' x2='248' y2='95' stroke='#C6F432' stroke-width='2.5'/><polygon points='248,95 239,90 239,100' fill='#C6F432'/><text x='230' y='62' font-family='sans-serif' font-size='12' fill='#C6F432' text-anchor='middle'>descarga</text><text x='230' y='150' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>Descargas falsas</text></svg>",
+       "code": "<svg viewBox='0 0 340 200'><rect x='10' y='70' width='80' height='50' rx='6' fill='none' stroke='#FF8A4C' stroke-width='2.5'/><text x='50' y='100' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Autoridad</text><rect x='130' y='70' width='80' height='50' rx='6' fill='none' stroke='#C6F432' stroke-width='2.5'/><text x='170' y='93' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Maestro</text><text x='170' y='110' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>(voluntario)</text><rect x='250' y='70' width='80' height='50' rx='6' fill='none' stroke='#8FA9FF' stroke-width='2.5'/><text x='290' y='93' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Alumno</text><text x='290' y='110' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>(cómplice)</text><line x1='90' y1='95' x2='128' y2='95' stroke='#FF8A4C' stroke-width='2.5'/><polygon points='128,95 119,90 119,100' fill='#FF8A4C'/><text x='110' y='62' font-family='sans-serif' font-size='12' fill='#FF8A4C' text-anchor='middle'>ordena</text><line x1='210' y1='95' x2='248' y2='95' stroke='#C6F432' stroke-width='2.5'/><polygon points='248,95 239,90 239,100' fill='#C6F432'/><text x='230' y='62' font-family='sans-serif' font-size='12' fill='#C6F432' text-anchor='middle'>descarga</text><text x='230' y='150' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>Descargas falsas</text></svg>",
        "t": "svg"
       }
      ]
     },
     {
      "title": "El resultado que sorprendió",
-     "body": "En la versión más conocida, una mayoría de los participantes llegó hasta el nivel máximo de descarga, aunque muchos sudaban, protestaban o dudaban. Antes del estudio, los expertos consultados habían previsto que solo una minoría muy pequeña llegaría tan lejos. La lección es que la obediencia no exige ser cruel: personas normales pueden causar daño si alguien con autoridad se lo pide.",
-     "vis": null
+     "body": "En la versión más conocida, el 65 % de los 40 participantes llegó hasta la descarga máxima, de 450 voltios, aunque muchos sudaban, protestaban o dudaban. Los psiquiatras consultados antes habían previsto que llegaría más o menos uno de cada mil. La lección es que obedecer no exige ser cruel: personas normales pueden causar daño si alguien con autoridad se lo pide.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "Previsto",
+         0.1
+        ],
+        [
+         "Ocurrió",
+         65
+        ]
+       ],
+       "unit": " %",
+       "hi": [
+        1
+       ],
+       "horiz": true,
+       "cap": "Quiénes llegarían a la descarga máxima"
+      }
+     ]
     },
     {
      "title": "Qué aumenta la obediencia",
@@ -1353,14 +1336,14 @@
        "nodes": [
         [
          "a",
-         "Autoridad presente y legítima",
+         "Autoridad al lado",
          25,
          15,
          "or"
         ],
         [
          "b",
-         "Víctima lejana o invisible",
+         "Víctima lejos",
          75,
          15,
          "or"
@@ -1393,7 +1376,7 @@
     },
     {
      "title": "Qué reduce la obediencia",
-     "body": "Milgram observó que la obediencia bajaba cuando el experimentador daba las órdenes por teléfono en lugar de estar en la sala. También bajaba si la víctima estaba cerca, si la autoridad parecía menos legítima o si otros participantes se negaban a continuar. Ver a alguien desobedecer hace que desobedecer parezca posible y legítimo.",
+     "body": "Milgram repitió el estudio cambiando detalles. Con la víctima en la misma sala, llegó al final cerca del 40 %. Si el experimentador daba las órdenes por teléfono, alrededor del 20 %. Y cuando dos compañeros se negaban a seguir, solo el 10 %. Ver a alguien desobedecer hace que desobedecer parezca posible y legítimo.",
      "vis": [
       {
        "cap": "Cambios que observó Milgram",
@@ -1432,16 +1415,16 @@
     },
     {
      "title": "Cómo interpretarlo hoy",
-     "body": "El estudio ayuda a entender que la conducta depende mucho de la situación y no solo del carácter. Hoy se critica por razones éticas: los participantes sufrieron un estrés intenso y fueron engañados. Reconocer estas presiones sirve en la vida diaria: ante una orden dudosa, pregunta quién asume la responsabilidad, cuestiona la legitimidad y busca aliados para negarte.",
+     "body": "El estudio sugiere que la conducta depende mucho de la situación y no solo del carácter. Se critica por razones éticas: causó un estrés intenso y se basó en un engaño. En 2009 se repitió en parte, parando en 150 voltios, con resultados parecidos. Ante una orden dudosa, pregunta quién asume la responsabilidad, cuestiona si es legítima y busca aliados para negarte.",
      "vis": [
       {
        "kids": [
         {
-         "e": "¿quién responde?",
+         "e": "¿de quién es?",
          "kids": [
           "No aceptes el 'yo solo cumplo'"
          ],
-         "s": "Pregunta quién asume la responsabilidad"
+         "s": "Pregunta quién responde"
         },
         {
          "e": "¿es legítima?",
@@ -1469,25 +1452,25 @@
      "answer": 0,
      "lvl": 1,
      "options": [
-      "Hasta dónde obedecen personas corrientes una orden de dañar a otra",
+      "Hasta dónde se obedece una orden de dañar a otro",
       "Cuánto se parecen las opiniones de un grupo al decidir juntos",
       "Si los voluntarios cambian de actitud tras recibir una recompensa",
-      "Cómo se juzga a un desconocido según su aspecto y su ropa"
+      "Cómo juzgamos a alguien por su ropa"
      ],
      "q": "¿Qué pretendía averiguar Milgram con su experimento?",
      "why": "El estudio exploraba hasta qué punto una persona común obedece a una autoridad aunque la orden implique causar daño a otro."
     },
     {
      "items": [
-      "Experimentador presente en la sala y víctima fuera de la vista",
-      "Experimentador presente y víctima en la misma sala",
-      "Experimentador que da las órdenes solo por teléfono",
-      "Otros participantes se niegan a seguir y el experimentador no insiste"
+      "Víctima en otra sala, experimentador al lado",
+      "Víctima y participante en la misma sala",
+      "Experimentador que da las órdenes por teléfono",
+      "Dos compañeros que se niegan a seguir"
      ],
      "lvl": 1,
-     "q": "Ordena de MAYOR a MENOR obediencia esperable según lo que observó Milgram, de la situación que más favorece obedecer a la que menos.",
+     "q": "Ordena estas versiones del experimento de Milgram, de MAYOR a MENOR obediencia.",
      "t": "order",
-     "why": "Este orden es discutible en detalle, por lo que se debe ignorar."
+     "why": "Llegaron al final cerca del 65 %, el 40 %, el 20 % y el 10 %. Alejar a la autoridad o ver a otros negarse hizo caer la obediencia."
     },
     {
      "answer": 0,
@@ -1496,7 +1479,7 @@
       "responsabilidad",
       "simpatía",
       "curiosidad",
-      "semejanza"
+      "profesionalidad"
      ],
      "q": "Un empleado envía un informe falso diciendo \"yo solo hice lo que me mandó mi jefe\". Esto refleja que la obediencia aumenta cuando se atribuye la ___ a otro.",
      "why": "Trasladar la responsabilidad a la autoridad reduce la sensación de culpa personal y facilita obedecer."
@@ -1505,9 +1488,9 @@
      "answer": 0,
      "lvl": 2,
      "options": [
-      "Que a otros les resulte más fácil negarse también",
+      "Que a otros les cueste menos negarse",
       "Que todos obedezcan más por miedo a destacar",
-      "Que la orden gane legitimidad ante el resto",
+      "Que la orden parezca más legítima",
       "Que nadie cambie porque la situación no influye"
      ],
      "q": "Un jefe pide por mensaje de texto algo dudoso, y un compañero de la oficina dice en voz alta que él no lo hará. ¿Qué efecto es más probable según lo visto?",
@@ -1517,10 +1500,10 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Muchos dudaron y sufrieron, y la conducta cambiaba según la situación",
+      "Muchos sufrieron, y la situación cambiaba su conducta",
       "Los participantes no sabían que había una autoridad en la sala",
       "Obedecieron únicamente quienes recibían un pago más alto",
-      "Ninguno llegó a dudar ni protestar durante el experimento"
+      "Ninguno llegó a dudar ni a protestar"
      ],
      "q": "Alguien afirma: \"Los participantes de Milgram que obedecieron eran sádicos, y eso demuestra que la conducta depende solo de la personalidad\". ¿Cuál es el error principal?",
      "why": "Muchos mostraron malestar y la obediencia variaba al cambiar las condiciones, lo que apunta al peso de la situación y no solo a la personalidad."
@@ -1531,36 +1514,47 @@
      "options": [
       "Con la orden dada por teléfono",
       "Con la autoridad en la sala",
-      "Con otros obedeciendo sin dudar",
-      "Con la víctima oculta a la vista"
+      "Con otra persona pulsando el botón",
+      "Con la víctima en la misma sala"
      ],
      "q": "Según el gráfico, ¿en qué situación sería más probable que alguien desobedezca?",
      "vis": [
       {
-       "cap": "Obediencia según situación (cifras de ejemplo)",
+       "t": "bars",
        "d": [
         [
          "En la sala",
-         80
+         65
         ],
         [
-         "Por teléfono",
-         35
+         "Teléfono",
+         20
         ],
         [
-         "Otros obedecen",
-         90
+         "Otro pulsa",
+         92.5
         ],
         [
-         "Víctima oculta",
-         85
+         "Víctima al lado",
+         40
         ]
        ],
-       "t": "bars",
-       "unit": "%"
+       "unit": " %",
+       "horiz": true,
+       "cap": "Quienes llegaron al final en cada versión"
       }
      ],
-     "why": "Las barras de ejemplo muestran que la obediencia es menor cuando la orden se da por teléfono y no con la autoridad presente."
+     "why": "La barra más corta es la del teléfono: solo cerca del 20 % llegó al final, así que ahí se desobedeció más."
+    }
+   ],
+   "src": [
+    {
+     "t": "Simply Psychology: Milgram (en inglés)",
+     "u": "https://www.simplypsychology.org/milgram.html"
+    },
+    {
+     "t": "APA: repetición de Milgram (en inglés)",
+     "u": "https://www.apa.org/news/press/releases/2008/12/replicating-milgram"
     }
    ]
   },
@@ -1634,7 +1628,7 @@
         {
          "e": "¿Lo querrías sin límite?",
          "kids": [
-          "Ella hace el trabajo"
+          "La prisa decide por ti"
          ],
          "s": "No: escasez"
         }
@@ -1649,19 +1643,19 @@
      "body": "Si muchos lo eligen, pensamos que debe ser buena opción. Aparece en frases como «el más vendido», «millones de usuarios» o en las reseñas de cinco estrellas y los restaurantes llenos. Es un atajo útil, pero se puede fabricar: reseñas falsas o cifras infladas. Fíjate en quién opina y si hay detalles verificables, no solo en la cantidad.",
      "vis": [
       {
+       "t": "cmp",
        "d": [
         [
          "Cantidad",
          "Muchas reseñas",
-         "Mismo número, ¿de quién?"
+         "Se puede inflar"
         ],
         [
          "Calidad",
-         "Autores y detalles verificables",
-         "Reseñas falsas o cifras infladas"
+         "Quién opina y qué detalles da",
+         "Se puede comprobar"
         ]
-       ],
-       "t": "cmp"
+       ]
       }
      ]
     },
@@ -1717,7 +1711,7 @@
       "prueba social",
       "escasez",
       "reciprocidad",
-      "autoridad"
+      "compromiso previo"
      ],
      "q": "Un anuncio dice «Más de un millón de personas ya lo usan». Esa técnica se llama ___.",
      "why": "Apelar a lo que hace mucha gente para sugerir que es buena opción es prueba social."
@@ -1738,21 +1732,21 @@
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Coherencia, porque ya dieron el primer paso y siguen",
+      "Coherencia, porque ya dieron el primer paso",
       "Escasez, porque la prueba gratuita termina pronto",
       "Autoridad, porque la app parece una marca experta",
       "Prueba social, porque otros usuarios también pagan"
      ],
      "q": "Una app te deja probar un mes gratis, pidiéndote antes los datos de la tarjeta. Al terminar, muchos siguen pagando sin cancelar. ¿Qué principio explica mejor que continúen?",
-     "why": "Haber aceptado un compromiso pequeño hace más probable mantener la línea de conducta con uno mayor; además la prueba gratuita añade algo de reciprocidad."
+     "why": "Aceptar un compromiso pequeño hace más fácil seguir con uno mayor. También ayuda la simple pereza de cancelar."
     },
     {
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Confiar en una apariencia de autoridad sin pruebas reales",
+      "Fiarse de un aire de autoridad sin pruebas",
       "Dejarse llevar por la escasez de un producto limitado",
-      "Sentir deuda por un regalo que nadie ha ofrecido",
+      "Sentirse en deuda por un regalo",
       "Imitar a la mayoría sin saber cuántos lo compran"
      ],
      "q": "Un anuncio muestra a un actor con bata blanca que recomienda unas vitaminas, sin dar ningún dato sobre ellas. ¿Cuál es el error de razonamiento al aceptar su recomendación?",
@@ -1789,6 +1783,12 @@
      ],
      "why": "Primero se recibe algo, se siente deuda y después llega la petición: eso es reciprocidad."
     }
+   ],
+   "src": [
+    {
+     "t": "Cialdini: principios de persuasión (en inglés)",
+     "u": "https://www.influenceatwork.com/7-principles-of-persuasion/"
+    }
    ]
   },
   {
@@ -1798,92 +1798,23 @@
    "cards": [
     {
      "title": "Más gente, menos ayuda",
-     "body": "Cuando alguien necesita ayuda, solemos pensar que cuantos más testigos haya, más probable es que le auxilien. La investigación muestra lo contrario: con frecuencia, cada persona presente ayuda menos. A este fenómeno se le llama efecto espectador. Se estudió tras el asesinato de Kitty Genovese en Nueva York en 1964, aunque los detalles de aquel caso se han discutido mucho después.",
+     "body": "Parece lógico que, con más testigos, sea más fácil que alguien ayude. Pero en muchos experimentos cada persona ayuda menos cuantas más hay: es el efecto espectador. Se empezó a estudiar tras el asesinato de Kitty Genovese en Nueva York, en 1964. Se contó que 38 vecinos miraron sin hacer nada, pero hoy se sabe que esa historia era muy exagerada.",
      "vis": [
       {
-       "cap": "Cada persona ayuda menos cuantos más hay (cifras de ejemplo)",
-       "h": 190,
-       "items": [
-        {
-         "d": [
-          [
-           1,
-           90
-          ],
-          [
-           2,
-           70
-          ],
-          [
-           4,
-           45
-          ],
-          [
-           6,
-           30
-          ],
-          [
-           8,
-           22
-          ],
-          [
-           10,
-           18
-          ]
-         ],
-         "k": "line",
-         "label": "Prob. de ayudar"
-        },
-        {
-         "d": [
-          [
-           1,
-           90
-          ],
-          [
-           2,
-           70
-          ],
-          [
-           4,
-           45
-          ],
-          [
-           6,
-           30
-          ],
-          [
-           8,
-           22
-          ],
-          [
-           10,
-           18
-          ]
-         ],
-         "k": "pts",
-         "r": 4
-        }
-       ],
        "t": "plot",
        "x": [
         0,
-        10
-       ],
-       "xl": "Testigos",
-       "xt": [
-        0,
-        2,
-        4,
-        6,
-        8,
-        10
+        6
        ],
        "y": [
         0,
         100
        ],
-       "yl": "% que ayuda (ejemplo)",
+       "xt": [
+        1,
+        2,
+        5
+       ],
        "yt": [
         [
          0,
@@ -1897,7 +1828,48 @@
          100,
          "100"
         ]
-       ]
+       ],
+       "h": 190,
+       "xl": "Testigos que creía haber, contándose",
+       "yl": "% que pidió ayuda",
+       "items": [
+        {
+         "k": "line",
+         "d": [
+          [
+           1,
+           85
+          ],
+          [
+           2,
+           62
+          ],
+          [
+           5,
+           31
+          ]
+         ]
+        },
+        {
+         "k": "pts",
+         "d": [
+          [
+           1,
+           85
+          ],
+          [
+           2,
+           62
+          ],
+          [
+           5,
+           31
+          ]
+         ],
+         "r": 4
+        }
+       ],
+       "cap": "Darley y Latané (1968): 85, 62 y 31 %"
       }
      ]
     },
@@ -1925,7 +1897,7 @@
     },
     {
      "title": "Ignorancia pluralista",
-     "body": "Otra causa es la ambigüedad. Ante una situación poco clara, miramos a los demás para interpretarla. Si todos permanecen tranquilos por la misma duda, cada uno concluye que no es grave. Ejemplo: sale humo de una puerta, nadie reacciona y tú deduces que no pasa nada. Entre todos os dais una señal falsa de calma.",
+     "body": "Otra causa es la ambigüedad. Ante una situación poco clara, miramos a los demás para interpretarla. Si todos parecen tranquilos por la misma duda, cada uno concluye que no es grave. En un experimento entraba humo en una sala: a solas avisó el 75 %, pero con dos cómplices que no reaccionaban, solo el 10 %. Entre todos os dais una falsa señal de calma.",
      "vis": [
       {
        "cap": "Ignorancia pluralista",
@@ -1953,7 +1925,7 @@
     },
     {
      "title": "Cuándo sí se ayuda",
-     "body": "El efecto no es inevitable. Es menos probable cuando la emergencia es clara, cuando hay una petición directa o cuando conocemos el modo de ayudar. Ejemplo: en vez de gritar «¡que alguien llame!», señala a una persona concreta: «Tú, la de la chaqueta roja, llama al 112». Así desaparece la difusión de la responsabilidad.",
+     "body": "El efecto no es inevitable. En vídeos de más de 200 conflictos reales en la calle, alguien ayudó en nueve de cada diez. Pesa menos cuando el peligro es claro o cuando se pide ayuda a alguien en concreto. En vez de gritar «¡que alguien llame!», señala a una persona: «Tú, la de la chaqueta roja, llama al 112». Así la responsabilidad deja de repartirse.",
      "vis": [
       {
        "cap": "Una petición directa evita la difusión",
@@ -1975,97 +1947,29 @@
     },
     {
      "title": "Holgazanería social",
-     "body": "Un efecto parecido ocurre al trabajar: en tareas colectivas, muchas personas se esfuerzan menos que si trabajaran solas. Es la holgazanería social. Aparece sobre todo cuando no se puede identificar la aportación individual, como al tirar de una cuerda entre muchos. Se reduce si se evalúa a cada persona, si la tarea importa o si el grupo es pequeño.",
+     "body": "Un efecto parecido ocurre al trabajar: en tareas colectivas, muchas personas se esfuerzan menos que si trabajaran solas. Es la holgazanería social. Aparece sobre todo cuando no se puede identificar la aportación individual, como al tirar de una cuerda entre varios. Se reduce si se evalúa a cada persona, si la tarea importa o si el grupo es pequeño.",
      "vis": [
       {
-       "cap": "Cae el esfuerzo individual (cifras de ejemplo)",
-       "h": 190,
-       "items": [
-        {
-         "d": [
-          [
-           1,
-           100
-          ],
-          [
-           2,
-           85
-          ],
-          [
-           3,
-           75
-          ],
-          [
-           5,
-           62
-          ],
-          [
-           8,
-           50
-          ]
-         ],
-         "k": "line",
-         "label": "Esfuerzo por persona"
-        },
-        {
-         "d": [
-          [
-           1,
-           100
-          ],
-          [
-           2,
-           85
-          ],
-          [
-           3,
-           75
-          ],
-          [
-           5,
-           62
-          ],
-          [
-           8,
-           50
-          ]
-         ],
-         "k": "pts",
-         "r": 4
-        }
-       ],
-       "t": "plot",
-       "x": [
-        0,
-        8
-       ],
-       "xl": "Personas tirando de la cuerda",
-       "xt": [
-        0,
-        2,
-        4,
-        6,
-        8
-       ],
-       "y": [
-        0,
-        100
-       ],
-       "yl": "Esfuerzo (%)",
-       "yt": [
+       "t": "bars",
+       "d": [
         [
-         0,
-         "0"
+         "Solo",
+         100
         ],
         [
-         50,
-         "50"
+         "Cree ser 2",
+         90
         ],
         [
-         100,
-         "100"
+         "Cree ser 6",
+         85
         ]
-       ]
+       ],
+       "unit": " %",
+       "hi": [
+        0
+       ],
+       "cap": "Fuerza al tirar de una cuerda. En realidad siempre tiraba solo"
       }
      ]
     }
@@ -2075,9 +1979,9 @@
      "answer": 0,
      "lvl": 1,
      "options": [
-      "Que la gente ayuda menos ante una emergencia cuando hay más testigos presentes",
+      "Que cada persona ayuda menos cuantos más testigos hay",
       "Que la gente imita siempre lo que hace la mayoría en cualquier situación",
-      "Que las personas se esfuerzan menos en tareas hechas en equipo",
+      "Que nos esforzamos menos al trabajar en equipo",
       "Que quien observa una emergencia acaba sintiéndose culpable después"
      ],
      "q": "¿Qué describe el efecto espectador?",
@@ -2100,7 +2004,7 @@
      "lvl": 2,
      "options": [
       "Holgazanería social, porque cada uno reduce su esfuerzo",
-      "Ignorancia pluralista, porque cada uno toma la calma ajena como señal",
+      "Ignorancia pluralista, porque la calma ajena engaña",
       "Disonancia cognitiva, porque cada uno justifica su pasividad",
       "Obediencia, porque cada uno espera una orden concreta"
      ],
@@ -2112,8 +2016,8 @@
      "lvl": 3,
      "options": [
       "Esperar un momento a ver si el grupo reacciona por sí solo",
-      "Pedir en voz alta que alguien haga algo cuanto antes",
-      "Dirigirse a una persona por su nombre y pedirle una acción concreta",
+      "Gritar que alguien haga algo",
+      "Señalar a una persona y pedirle algo concreto",
       "Preguntar al grupo si cree que la situación es realmente grave"
      ],
      "q": "En una cena de 12 personas alguien se atraganta. Para aumentar la probabilidad de que le ayuden rápido, ¿qué conviene hacer?",
@@ -2124,8 +2028,8 @@
      "lvl": 3,
      "options": [
       "Aumentar el tamaño de los grupos para que haya más ideas",
-      "Alargar el plazo para que todos tengan más tiempo",
-      "Pedir que cada alumno entregue y firme su parte para evaluarla",
+      "Alargar el plazo de entrega",
+      "Evaluar por separado la parte de cada alumno",
       "Prohibir que los alumnos hablen entre ellos sobre el trabajo"
      ],
      "q": "Un profesor manda un trabajo en grupo con una única nota común y descubre que algunos alumnos aportan poco. ¿Qué cambio reduciría más la holgazanería social?",
@@ -2170,10 +2074,29 @@
          "25 %"
         ]
        ],
-       "t": "table"
+       "t": "table",
+       "cap": "Cifras de ejemplo"
       }
      ],
      "why": "Se reduce si se evalúa a cada persona y si el grupo es pequeño; aquí la tabla marca menos esfuerzo perdido en esa fila."
+    }
+   ],
+   "src": [
+    {
+     "t": "Simply Psychology: efecto espectador (en inglés)",
+     "u": "https://www.simplypsychology.org/bystander-effect.html"
+    },
+    {
+     "t": "Greater Good: ¿ayudan los testigos? (en inglés)",
+     "u": "https://greatergood.berkeley.edu/article/item/if_youre_in_danger_will_bystanders_help"
+    },
+    {
+     "t": "Wikipedia: caso Genovese (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Murder_of_Kitty_Genovese"
+    },
+    {
+     "t": "Simply Psychology: holgazanería social (en inglés)",
+     "u": "https://www.simplypsychology.org/social-loafing.html"
     }
    ]
   },
@@ -2271,54 +2194,28 @@
     },
     {
      "title": "Efectos: más allá del trato injusto",
-     "body": "Además de la discriminación directa, los estereotipos tienen efectos sutiles. Uno es la profecía autocumplida: si un profesor espera poco de un alumno, lo trata de otra forma y puede empeorar su rendimiento. Otro es la amenaza del estereotipo: la ansiedad de confirmar la imagen negativa de tu grupo puede hacerte rendir menos en una prueba. El daño llega aunque nadie tenga mala intención.",
+     "body": "Además de la discriminación directa, se han propuesto efectos más sutiles. Uno es la profecía autocumplida: si un profesor espera poco de un alumno, lo trata distinto y puede empeorar su rendimiento. Existe, pero suele ser pequeña. Otro es la amenaza del estereotipo: rendir menos por miedo a confirmar la mala imagen de tu grupo. Esta idea está en duda: en 2026, varios laboratorios repitieron un estudio clásico y no encontraron el efecto.",
      "vis": [
       {
-       "b": [
-        {
-         "steps": [
-          [
-           "Expectativa baja",
-           "del profesor"
-          ],
-          [
-           "Trato distinto",
-           "al alumno"
-          ],
-          [
-           "Peor rendimiento",
-           "se confirma"
-          ]
-         ],
-         "t": "flow",
-         "title": "Profecía autocumplida"
-        },
-        {
-         "steps": [
-          [
-           "Ansiedad",
-           "por confirmar la imagen"
-          ],
-          [
-           "Menos atención",
-           "en la prueba"
-          ],
-          [
-           "Peor resultado",
-           "aunque sepa más"
-          ]
-         ],
-         "t": "flow",
-         "title": "Amenaza del estereotipo"
-        }
-       ],
-       "t": "row"
+       "t": "cmp",
+       "d": [
+        [
+         "Profecía autocumplida",
+         "El profesor espera poco del alumno",
+         "Existe, pero pequeña"
+        ],
+        [
+         "Amenaza del estereotipo",
+         "Miedo a confirmar el tópico",
+         "En duda"
+        ]
+       ]
       }
      ]
     },
     {
      "title": "Cómo reducirlos",
-     "body": "No hay una solución mágica, pero algunas vías ayudan. El contacto entre grupos funciona mejor cuando hay igualdad de estatus, objetivos comunes que exigen cooperar y apoyo de las instituciones. Conocer a personas concretas del otro grupo, ver ejemplos que contradicen el estereotipo y tomar conciencia de nuestros sesgos también contribuye. Un ejemplo: equipos mixtos que trabajan juntos en un proyecto compartido.",
+     "body": "No hay una solución mágica, pero el contacto entre grupos suele ayudar. Funciona mejor con igualdad de estatus, objetivos comunes que exigen cooperar y apoyo de las instituciones, aunque no son imprescindibles. Conocer a personas concretas del otro grupo, ver ejemplos que contradicen el estereotipo y tomar conciencia de nuestros sesgos también contribuye. Un ejemplo: equipos mixtos que trabajan juntos en un proyecto compartido.",
      "vis": [
       {
        "cap": "Ejemplo: equipos mixtos en un proyecto compartido",
@@ -2380,8 +2277,8 @@
      "answer": 0,
      "lvl": 2,
      "options": [
-      "Contacto entre grupos con metas comunes y mismo estatus",
-      "Profecía autocumplida entre ambos grupos",
+      "Contacto entre grupos con metas comunes",
+      "Profecía autocumplida entre grupos",
       "Competencia por recursos escasos entre los grupos",
       "Favoritismo hacia el propio grupo por identidad social"
      ],
@@ -2397,17 +2294,17 @@
       "Prejuicio hacia su propio grupo",
       "Contacto intergrupal desigual"
      ],
-     "q": "Una alumna sabe que existe el tópico de que \"las chicas son peores en matemáticas\". Antes de un examen se angustia por confirmarlo y rinde por debajo de su nivel. ¿Qué fenómeno explica mejor el caso?",
-     "why": "La preocupación por confirmar el estereotipo de su grupo y el menor rendimiento que provoca es la amenaza del estereotipo, sin que nadie la trate mal explícitamente."
+     "q": "Una alumna sabe que existe el tópico de que \"las chicas son peores en matemáticas\". Antes de un examen se angustia por confirmarlo y rinde por debajo de su nivel. ¿Qué hipótesis describe el caso?",
+     "why": "Rendir menos por miedo a confirmar el tópico es lo que propone la amenaza del estereotipo. Recuerda que los estudios más grandes no han logrado confirmarla."
     },
     {
      "answer": 0,
      "lvl": 3,
      "options": [
-      "Confunde un estereotipo que mantiene con la ausencia de prejuicio",
+      "Confunde no discriminar con no tener prejuicios",
       "Confunde discriminación con prejuicio, pues ya discrimina",
-      "Cree que tratar bien a alguien elimina la creencia",
-      "Piensa que un estereotipo solo existe si es positivo"
+      "Cree que los estereotipos solo afectan a desconocidos",
+      "Cree que todo estereotipo es positivo"
      ],
      "q": "Marcos dice: \"No tengo prejuicios, solo creo que los de ese pueblo son vagos, pero a mis compañeros de allí los trato igual que a todos.\" ¿Qué error comete?",
      "why": "Marcos sostiene un estereotipo negativo y, probablemente, una actitud asociada. No discriminar en su conducta no implica que no haya creencia ni prejuicio."
@@ -2419,7 +2316,7 @@
       "La conducta: lo que se hace",
       "La creencia sobre un grupo",
       "La emoción hacia el grupo",
-      "La categoría mental simple"
+      "La categoría mental que simplifica"
      ],
      "q": "Según el esquema, ¿qué plano de los tres es la discriminación?",
      "vis": [
@@ -2449,6 +2346,28 @@
       }
      ],
      "why": "En el esquema, discriminar es actuar, por ejemplo no alquilar un piso, mientras que pensar es el estereotipo y sentir es el prejuicio."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikipedia: estereotipo (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Stereotype"
+    },
+    {
+     "t": "Wikipedia: efecto Pigmalión (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Pygmalion_effect"
+    },
+    {
+     "t": "Stoevenbelt y otros (2026): amenaza del estereotipo",
+     "u": "https://journals.sagepub.com/doi/10.1177/25152459261424724"
+    },
+    {
+     "t": "Wikipedia: contacto entre grupos (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Contact_hypothesis"
+    },
+    {
+     "t": "Wikipedia: grupos mínimos (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Minimal_group_paradigm"
     }
    ]
   },
@@ -2487,7 +2406,7 @@
     },
     {
      "title": "Ganar tiempo",
-     "body": "Casi toda influencia indeseada funciona mejor si respondes al instante. Tu mejor herramienta es el aplazamiento: \"Lo pienso y te digo algo mañana\". Funciona con vendedores, con peticiones de favores y con compras online. Si la oferta es buena, seguirá ahí mañana. Si desaparece justo cuando te das tiempo, probablemente dependía de tu impulso y no de su valor real.",
+     "body": "La prisa juega a favor de quien te presiona, porque te quita tiempo para pensar. Tu mejor herramienta es aplazar: «Lo pienso y te digo algo mañana». Sirve con vendedores, con peticiones de favores y con compras online. Un negocio honrado te dará tiempo para decidir. Si alguien te exige pagar o dar tus datos ahora mismo, sospecha: es una señal típica de estafa.",
      "vis": [
       {
        "cap": "Responder ya frente a ganar tiempo",
@@ -2500,7 +2419,7 @@
         [
          "Aplazar: «lo pienso»",
          "Decides con calma",
-         "Si es buena, sigue mañana"
+         "Puedes comparar"
         ]
        ],
        "t": "cmp"
@@ -2509,7 +2428,7 @@
     },
     {
      "title": "Preguntar por la fuente y el interés",
-     "body": "Antes de aceptar un mensaje, pregunta: ¿quién lo dice, qué sabe realmente y qué gana si le hago caso? Un influencer que recomienda un suplemento y cobra por ello tiene un interés distinto al de un dietista sin comisión. Tener interés no invalida un mensaje, pero te pide comprobar los datos en una segunda fuente independiente.",
+     "body": "Antes de aceptar un mensaje, pregunta: ¿quién lo dice, qué sabe realmente y qué gana si le hago caso? Un influencer que cobra por recomendar un suplemento tiene un interés distinto al de un dietista sin comisión. Ese interés no invalida el mensaje, pero te pide comprobarlo. Haz como los verificadores profesionales: sal de la página y mira qué dicen otras fuentes sobre quien habla.",
      "vis": [
       {
        "cap": "Mismo mensaje, distinto interés",
@@ -2597,7 +2516,7 @@
      "answer": 0,
      "lvl": 1,
      "options": [
-      "Detectar la presión y frenar antes de responder",
+      "Notar la presión y parar un momento",
       "Discutir con quien intenta convencerte",
       "Aceptar para evitar el conflicto",
       "Buscar que otros decidan por ti"
@@ -2622,7 +2541,7 @@
      "lvl": 2,
      "options": [
       "Comprarlo si te ha emocionado mucho",
-      "Resumir el mensaje en una frase neutra y valorarlo",
+      "Resumirlo en una frase neutra",
       "Fiarte porque el anuncio suena muy seguro",
       "Preguntar a un amigo que lo compró ayer"
      ],
@@ -2633,9 +2552,9 @@
      "answer": 2,
      "lvl": 3,
      "options": [
-      "La inversión es mala con seguridad",
+      "La inversión es una estafa",
       "Su entusiasmo demuestra que es buena",
-      "Debes contrastar los datos con fuentes independientes",
+      "Conviene contrastar los datos",
       "Su interés es irrelevante si es amable"
      ],
      "q": "Un conocido te recomienda con entusiasmo una inversión y luego descubres que cobra comisión por cada persona que capta. ¿Qué conclusión es más razonable?",
@@ -2693,6 +2612,20 @@
       }
      ],
      "why": "Cada excusa ofrece algo que rebatir; repetir la negativa breve y amable suele bastar."
+    }
+   ],
+   "src": [
+    {
+     "t": "FTC: cómo evitar una estafa (en inglés)",
+     "u": "https://consumer.ftc.gov/articles/how-avoid-scam"
+    },
+    {
+     "t": "Stanford: cómo trabajan los verificadores (en inglés)",
+     "u": "https://news.stanford.edu/stories/2017/10/fact-checkers-outperform-historians-evaluating-online-information"
+    },
+    {
+     "t": "Wikipedia: asertividad (en inglés)",
+     "u": "https://en.wikipedia.org/wiki/Assertiveness"
     }
    ]
   }
