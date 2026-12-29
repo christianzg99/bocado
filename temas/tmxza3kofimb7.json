@@ -1,0 +1,4719 @@
+{
+ "id": "tmxza3kofimb7",
+ "title": "Estadística avanzada",
+ "area": "Matemáticas",
+ "level": "avanzado",
+ "summary": "Dominarás la inferencia, el modelado y la estimación bayesiana para analizar datos reales con rigor y criterio.",
+ "web": false,
+ "createdAt": 1797978706287,
+ "lessons": [
+  {
+   "title": "Probabilidad y variables aleatorias: repaso riguroso",
+   "goal": "Sabrás formalizar experimentos con espacios muestrales, esperanza y varianza, y aplicar las propiedades clave.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Espacio muestral y sigma-álgebra",
+     "body": "Un experimento aleatorio se formaliza con un espacio de probabilidad (Ω, F, P). Ω es el conjunto de resultados posibles, F una sigma-álgebra de sucesos (cerrada bajo complementos y uniones numerables) y P una medida con P(Ω)=1. Ejemplo: al lanzar dos dados, Ω tiene 36 pares ordenados y el suceso «suma 7» contiene 6 de ellos, así que su probabilidad es 6/36 = 1/6.",
+     "vis": [
+      {
+       "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 190\" font-family=\"-apple-system,Inter,Arial,sans-serif\" font-size=\"12\" text-anchor=\"middle\"><g transform=\"translate(-10 0)\"><rect x=\"34\" y=\"24\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"46.5\" y=\"41\" fill=\"#8B8F9A\" font-size=\"12\">2</text><rect x=\"61\" y=\"24\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"73.5\" y=\"41\" fill=\"#8B8F9A\" font-size=\"12\">3</text><rect x=\"88\" y=\"24\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"100.5\" y=\"41\" fill=\"#8B8F9A\" font-size=\"12\">4</text><rect x=\"115\" y=\"24\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"127.5\" y=\"41\" fill=\"#8B8F9A\" font-size=\"12\">5</text><rect x=\"142\" y=\"24\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"154.5\" y=\"41\" fill=\"#8B8F9A\" font-size=\"12\">6</text><rect x=\"169\" y=\"24\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#C6F432\"/><text x=\"181.5\" y=\"41\" fill=\"#0E0F13\" font-size=\"12\" font-weight=\"600\">7</text><rect x=\"34\" y=\"51\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"46.5\" y=\"68\" fill=\"#8B8F9A\" font-size=\"12\">3</text><rect x=\"61\" y=\"51\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"73.5\" y=\"68\" fill=\"#8B8F9A\" font-size=\"12\">4</text><rect x=\"88\" y=\"51\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"100.5\" y=\"68\" fill=\"#8B8F9A\" font-size=\"12\">5</text><rect x=\"115\" y=\"51\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"127.5\" y=\"68\" fill=\"#8B8F9A\" font-size=\"12\">6</text><rect x=\"142\" y=\"51\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#C6F432\"/><text x=\"154.5\" y=\"68\" fill=\"#0E0F13\" font-size=\"12\" font-weight=\"600\">7</text><rect x=\"169\" y=\"51\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"181.5\" y=\"68\" fill=\"#8B8F9A\" font-size=\"12\">8</text><rect x=\"34\" y=\"78\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"46.5\" y=\"95\" fill=\"#8B8F9A\" font-size=\"12\">4</text><rect x=\"61\" y=\"78\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"73.5\" y=\"95\" fill=\"#8B8F9A\" font-size=\"12\">5</text><rect x=\"88\" y=\"78\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"100.5\" y=\"95\" fill=\"#8B8F9A\" font-size=\"12\">6</text><rect x=\"115\" y=\"78\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#C6F432\"/><text x=\"127.5\" y=\"95\" fill=\"#0E0F13\" font-size=\"12\" font-weight=\"600\">7</text><rect x=\"142\" y=\"78\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"154.5\" y=\"95\" fill=\"#8B8F9A\" font-size=\"12\">8</text><rect x=\"169\" y=\"78\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"181.5\" y=\"95\" fill=\"#8B8F9A\" font-size=\"12\">9</text><rect x=\"34\" y=\"105\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"46.5\" y=\"122\" fill=\"#8B8F9A\" font-size=\"12\">5</text><rect x=\"61\" y=\"105\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"73.5\" y=\"122\" fill=\"#8B8F9A\" font-size=\"12\">6</text><rect x=\"88\" y=\"105\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#C6F432\"/><text x=\"100.5\" y=\"122\" fill=\"#0E0F13\" font-size=\"12\" font-weight=\"600\">7</text><rect x=\"115\" y=\"105\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"127.5\" y=\"122\" fill=\"#8B8F9A\" font-size=\"12\">8</text><rect x=\"142\" y=\"105\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"154.5\" y=\"122\" fill=\"#8B8F9A\" font-size=\"12\">9</text><rect x=\"169\" y=\"105\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"181.5\" y=\"122\" fill=\"#8B8F9A\" font-size=\"12\">10</text><rect x=\"34\" y=\"132\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"46.5\" y=\"149\" fill=\"#8B8F9A\" font-size=\"12\">6</text><rect x=\"61\" y=\"132\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#C6F432\"/><text x=\"73.5\" y=\"149\" fill=\"#0E0F13\" font-size=\"12\" font-weight=\"600\">7</text><rect x=\"88\" y=\"132\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"100.5\" y=\"149\" fill=\"#8B8F9A\" font-size=\"12\">8</text><rect x=\"115\" y=\"132\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"127.5\" y=\"149\" fill=\"#8B8F9A\" font-size=\"12\">9</text><rect x=\"142\" y=\"132\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"154.5\" y=\"149\" fill=\"#8B8F9A\" font-size=\"12\">10</text><rect x=\"169\" y=\"132\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"181.5\" y=\"149\" fill=\"#8B8F9A\" font-size=\"12\">11</text><rect x=\"34\" y=\"159\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#C6F432\"/><text x=\"46.5\" y=\"176\" fill=\"#0E0F13\" font-size=\"12\" font-weight=\"600\">7</text><rect x=\"61\" y=\"159\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"73.5\" y=\"176\" fill=\"#8B8F9A\" font-size=\"12\">8</text><rect x=\"88\" y=\"159\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"100.5\" y=\"176\" fill=\"#8B8F9A\" font-size=\"12\">9</text><rect x=\"115\" y=\"159\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"127.5\" y=\"176\" fill=\"#8B8F9A\" font-size=\"12\">10</text><rect x=\"142\" y=\"159\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"154.5\" y=\"176\" fill=\"#8B8F9A\" font-size=\"12\">11</text><rect x=\"169\" y=\"159\" width=\"25\" height=\"25\" rx=\"5\" fill=\"#2A2D36\"/><text x=\"181.5\" y=\"176\" fill=\"#8B8F9A\" font-size=\"12\">12</text><text x=\"46.5\" y=\"17\" fill=\"#B9BCC5\" font-size=\"12\">1</text><text x=\"73.5\" y=\"17\" fill=\"#B9BCC5\" font-size=\"12\">2</text><text x=\"100.5\" y=\"17\" fill=\"#B9BCC5\" font-size=\"12\">3</text><text x=\"127.5\" y=\"17\" fill=\"#B9BCC5\" font-size=\"12\">4</text><text x=\"154.5\" y=\"17\" fill=\"#B9BCC5\" font-size=\"12\">5</text><text x=\"181.5\" y=\"17\" fill=\"#B9BCC5\" font-size=\"12\">6</text><text x=\"22\" y=\"41\" fill=\"#B9BCC5\" font-size=\"12\">1</text><text x=\"22\" y=\"68\" fill=\"#B9BCC5\" font-size=\"12\">2</text><text x=\"22\" y=\"95\" fill=\"#B9BCC5\" font-size=\"12\">3</text><text x=\"22\" y=\"122\" fill=\"#B9BCC5\" font-size=\"12\">4</text><text x=\"22\" y=\"149\" fill=\"#B9BCC5\" font-size=\"12\">5</text><text x=\"22\" y=\"176\" fill=\"#B9BCC5\" font-size=\"12\">6</text><text x=\"282\" y=\"80\" fill=\"#F2F2F0\" font-size=\"14\" font-weight=\"600\">Ω: 36 pares</text><text x=\"282\" y=\"104\" fill=\"#C6F432\" font-size=\"14\" font-weight=\"600\">«suma 7»: 6 pares</text></g></svg>",
+       "t": "svg"
+      },
+      {
+       "t": "formula",
+       "tex": "P(\\text{suma }7)=\\frac{6}{36}=\\textcolor{#C6F432}{\\frac16}"
+      }
+     ]
+    },
+    {
+     "title": "Axiomas y propiedades clave",
+     "body": "Los axiomas de Kolmogórov son: P(A) ≥ 0, P(Ω)=1 y aditividad numerable para sucesos disjuntos. De ellos se deduce que P(Aᶜ)=1−P(A) y que P(A∪B)=P(A)+P(B)−P(A∩B). Ejemplo: si P(A)=0,5, P(B)=0,4 y P(A∩B)=0,2, entonces P(A∪B)=0,7. Además, si A⊆B, se cumple P(A)≤P(B): la probabilidad es monótona.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+      },
+      {
+       "a": "A",
+       "ab": "0,2",
+       "b": "B",
+       "hi": "abx",
+       "t": "venn",
+       "va": "0,3",
+       "vb": "0,2"
+      },
+      {
+       "t": "formula",
+       "tex": "0{,}5+0{,}4-0{,}2=\\textcolor{#C6F432}{0{,}7}"
+      }
+     ]
+    },
+    {
+     "title": "Probabilidad condicionada e independencia",
+     "body": "Si P(B)>0, P(A|B)=P(A∩B)/P(B). Dos sucesos son independientes si P(A∩B)=P(A)P(B), lo que equivale a P(A|B)=P(A). No confundas independencia con sucesos disjuntos: si A y B son disjuntos y ambos tienen probabilidad positiva, son dependientes, porque saber que ocurre B implica que A no ocurre. La ley de la probabilidad total descompone P(A) sobre una partición del espacio.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+      },
+      {
+       "t": "formula",
+       "tex": "\\text{Independientes}\\iff P(A\\cap B)=P(A)P(B)"
+      },
+      {
+       "a": "A",
+       "b": "B",
+       "cap": "Disjuntos no es independientes: si ocurre B, seguro que A no",
+       "hi": "ab",
+       "sep": true,
+       "t": "venn",
+       "va": "A",
+       "vb": "B"
+      }
+     ]
+    },
+    {
+     "title": "Variables aleatorias y distribución",
+     "body": "Una variable aleatoria es una función medible X: Ω → ℝ. Su función de distribución F(x)=P(X≤x) es no decreciente, continua por la derecha y tiene límites 0 y 1 en −∞ y +∞. En el caso discreto se describe con una función de masa, y en el continuo con una densidad f tal que P(a<X≤b) es la integral de f entre a y b. Ejemplo: el número de caras en tres lanzamientos toma valores 0, 1, 2 y 3.",
+     "vis": [
+      {
+       "b": [
+        {
+         "h": 150,
+         "items": [
+          {
+           "c": "ac",
+           "d": [
+            [
+             0,
+             0.125
+            ],
+            [
+             1,
+             0.375
+            ],
+            [
+             2,
+             0.375
+            ],
+            [
+             3,
+             0.125
+            ]
+           ],
+           "k": "bars"
+          }
+         ],
+         "t": "plot",
+         "title": "Masa: P(X = x)",
+         "x": [
+          -0.6,
+          3.6
+         ],
+         "xt": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "yt": [
+          [
+           0.125,
+           "1/8"
+          ],
+          [
+           0.375,
+           "3/8"
+          ]
+         ]
+        },
+        {
+         "h": 150,
+         "items": [
+          {
+           "c": "bl",
+           "d": [
+            [
+             -0.8,
+             0
+            ],
+            [
+             0,
+             0
+            ]
+           ],
+           "k": "line",
+           "sw": 3
+          },
+          {
+           "c": "bl",
+           "d": [
+            [
+             0,
+             0.125
+            ],
+            [
+             1,
+             0.125
+            ]
+           ],
+           "k": "line",
+           "sw": 3
+          },
+          {
+           "c": "bl",
+           "d": [
+            [
+             1,
+             0.5
+            ],
+            [
+             2,
+             0.5
+            ]
+           ],
+           "k": "line",
+           "sw": 3
+          },
+          {
+           "c": "bl",
+           "d": [
+            [
+             2,
+             0.875
+            ],
+            [
+             3,
+             0.875
+            ]
+           ],
+           "k": "line",
+           "sw": 3
+          },
+          {
+           "c": "bl",
+           "d": [
+            [
+             3,
+             1
+            ],
+            [
+             3.8,
+             1
+            ]
+           ],
+           "k": "line",
+           "sw": 3
+          },
+          {
+           "c": "bl",
+           "d": [
+            [
+             0,
+             0.125
+            ],
+            [
+             1,
+             0.5
+            ],
+            [
+             2,
+             0.875
+            ],
+            [
+             3,
+             1
+            ]
+           ],
+           "k": "pts",
+           "r": 3.5
+          }
+         ],
+         "t": "plot",
+         "title": "F(x) = P(X ≤ x)",
+         "x": [
+          -0.8,
+          3.8
+         ],
+         "xt": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "y": [
+          0,
+          1.12
+         ],
+         "yt": [
+          [
+           0.5,
+           "1/2"
+          ],
+          [
+           1,
+           "1"
+          ]
+         ]
+        }
+       ],
+       "cap": "Número de caras en tres lanzamientos",
+       "t": "row"
+      }
+     ]
+    },
+    {
+     "title": "Esperanza y varianza",
+     "body": "La esperanza E[X] es el promedio ponderado por la probabilidad y es lineal: E[aX+bY]=aE[X]+bE[Y], incluso con dependencia. La varianza es Var(X)=E[(X−E[X])²]=E[X²]−(E[X])², y cumple Var(aX+b)=a²Var(X). Para variables independientes, Var(X+Y)=Var(X)+Var(Y). Ejemplo: en un dado justo, E[X]=3,5 y E[X²]=91/6, por lo que Var(X)=35/12.",
+     "vis": [
+      {
+       "h": 140,
+       "items": [
+        {
+         "c": "ac",
+         "d": [
+          [
+           1,
+           0.16666666666666666
+          ],
+          [
+           2,
+           0.16666666666666666
+          ],
+          [
+           3,
+           0.16666666666666666
+          ],
+          [
+           4,
+           0.16666666666666666
+          ],
+          [
+           5,
+           0.16666666666666666
+          ],
+          [
+           6,
+           0.16666666666666666
+          ]
+         ],
+         "k": "bars"
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "label": "E[X] = 3,5",
+         "x": 3.5
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0.4,
+        6.6
+       ],
+       "xt": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "y": [
+        0,
+        0.24
+       ],
+       "yt": [
+        [
+         0.16666666666666666,
+         "1/6"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "\\text{Var}(X)=E[X^2]-E[X]^2=\\tfrac{91}{6}-3{,}5^2=\\textcolor{#C6F432}{\\tfrac{35}{12}}"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "0,58",
+      "0,70",
+      "0,10",
+      "0,12"
+     ],
+     "q": "Si A y B son sucesos disjuntos con P(A)=0,3 y P(B)=0,4, ¿cuánto vale P(A∪B)?",
+     "why": "Para sucesos disjuntos, la aditividad da P(A∪B)=P(A)+P(B)=0,3+0,4=0,7. El producto 0,12 solo sería P(A∩B) si fueran independientes, algo que no ocurre aquí."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "E[XY]=E[X]E[Y] siempre",
+      "E[aX+b]=aE[X]+b siempre",
+      "E[X²]=(E[X])² siempre",
+      "E[X+Y]=E[X]+E[Y] solo si X e Y son independientes"
+     ],
+     "q": "¿Cuál de las siguientes afirmaciones sobre la esperanza es correcta?",
+     "why": "La esperanza es lineal sin necesidad de independencia, y las constantes salen tal cual. E[XY]=E[X]E[Y] requiere, por ejemplo, independencia, y E[X²] difiere de (E[X])² en la varianza."
+    },
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "36",
+      "41",
+      "17",
+      "12"
+     ],
+     "q": "Si Var(X)=4, ¿cuánto vale Var(3X+5)?",
+     "why": "La constante aditiva no afecta a la varianza y el factor se eleva al cuadrado: Var(3X+5)=3²·4=36."
+    },
+    {
+     "answer": 1.6,
+     "lvl": 1,
+     "q": "X vale 0 con probabilidad 0,5; 2 con probabilidad 0,3; y 5 con probabilidad 0,2. ¿Cuánto vale E[X]? Da un decimal.",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "0 · 0,5 + 2 · 0,3 + 5 · 0,2 = 0 + 0,6 + 1 = 1,6."
+    },
+    {
+     "answer": 13,
+     "lvl": 3,
+     "q": "X e Y son independientes, con Var(X) = 4 y Var(Y) = 9. ¿Cuánto vale Var(X − Y)?",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "Las varianzas se suman también al restar, porque el coeficiente −1 se eleva al cuadrado: 4 + 9 = 13."
+    }
+   ]
+  },
+  {
+   "title": "Distribuciones clave y el teorema central del límite",
+   "goal": "Entenderás por qué la normal aparece tan a menudo y cuándo usar binomial, Poisson o exponencial.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Por qué importa la normal",
+     "body": "La distribución normal aparece constantemente porque muchas magnitudes son la suma de numerosos efectos pequeños e independientes: errores de medida, estatura, ruido en señales. Queda definida por su media μ y su desviación típica σ. Es simétrica, con forma de campana, y aproximadamente el 95 % de la masa cae a ±2σ de la media. Pero no es universal: conviene comprobar si los datos realmente se comportan así.",
+     "vis": [
+      {
+       "h": 165,
+       "items": [
+        {
+         "c": "ac",
+         "f": "normal(x)",
+         "fill": [
+          -2,
+          2
+         ],
+         "k": "fn",
+         "op": 0.4
+        },
+        {
+         "b": 1,
+         "c": "ink",
+         "k": "txt",
+         "s": "≈ 95 %",
+         "x": 0,
+         "y": 0.15
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -3.6,
+        3.6
+       ],
+       "xt": [
+        [
+         -2,
+         "μ − 2σ"
+        ],
+        [
+         0,
+         "μ"
+        ],
+        [
+         2,
+         "μ + 2σ"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}"
+      }
+     ]
+    },
+    {
+     "title": "El teorema central del límite",
+     "body": "Si tomas muestras independientes de tamaño n de una población con media μ y varianza finita σ², la media muestral se distribuye aproximadamente como una normal de media μ y desviación σ/√n, aunque la población no sea normal. Ejemplo: el resultado de un dado es uniforme, pero la media de 30 lanzamientos ya tiene forma de campana. Cuanto más asimétrica es la población, mayor n necesitas.",
+     "vis": [
+      {
+       "b": [
+        {
+         "h": 140,
+         "items": [
+          {
+           "c": "or",
+           "d": [
+            [
+             1,
+             0.16666666666666666
+            ],
+            [
+             2,
+             0.16666666666666666
+            ],
+            [
+             3,
+             0.16666666666666666
+            ],
+            [
+             4,
+             0.16666666666666666
+            ],
+            [
+             5,
+             0.16666666666666666
+            ],
+            [
+             6,
+             0.16666666666666666
+            ]
+           ],
+           "k": "bars"
+          }
+         ],
+         "t": "plot",
+         "title": "Un dado",
+         "x": [
+          0.4,
+          6.6
+         ],
+         "xt": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ],
+         "y": [
+          0,
+          0.24
+         ]
+        },
+        {
+         "h": 140,
+         "items": [
+          {
+           "c": "ac",
+           "f": "normal(x,3.5,0.312)",
+           "fill": [
+            0,
+            7
+           ],
+           "k": "fn"
+          }
+         ],
+         "t": "plot",
+         "title": "Media de 30 dados",
+         "x": [
+          0.4,
+          6.6
+         ],
+         "xt": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ]
+        }
+       ],
+       "t": "row"
+      },
+      {
+       "t": "formula",
+       "tex": "\\bar X\\approx N\\!\\left(\\mu,\\ \\frac{\\sigma}{\\sqrt n}\\right)"
+      }
+     ]
+    },
+    {
+     "title": "Binomial: contar éxitos",
+     "body": "Úsala cuando repites n ensayos independientes, cada uno con probabilidad p de éxito, y cuentas los éxitos. Media np y varianza np(1−p). Ejemplo: de 20 clientes, cada uno con probabilidad 0,1 de comprar, el número de compradores sigue una binomial(20; 0,1). Si los ensayos no son independientes o p cambia entre ellos, el modelo falla. Con n grande y p moderada, se aproxima por una normal.",
+     "vis": [
+      {
+       "h": 170,
+       "items": [
+        {
+         "c": "ac",
+         "f": "binom(x,20,0.1)",
+         "k": "bars"
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "label": "np = 2",
+         "x": 2
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -0.7,
+        8.7
+       ],
+       "xl": "compradores entre 20 clientes",
+       "xt": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "cap": "Media np = 2 · Varianza np(1 − p) = 1,8",
+       "t": "formula",
+       "tex": "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}"
+      }
+     ]
+    },
+    {
+     "title": "Poisson: eventos raros en un intervalo",
+     "body": "Modela el número de eventos que ocurren en un intervalo de tiempo o espacio, con una tasa media λ constante y eventos independientes. Su media y su varianza son iguales a λ. Ejemplo: llamadas por hora a un servicio de atención, con λ = 4. También aproxima a la binomial cuando n es grande y p pequeña, con λ = np. Si la varianza supera claramente a la media, hay sobredispersión.",
+     "vis": [
+      {
+       "cap": "Barras: Poisson(4). Puntos: binomial(100; 0,04), casi iguales",
+       "h": 170,
+       "items": [
+        {
+         "c": "ac",
+         "f": "poisson(x,4)",
+         "k": "bars"
+        },
+        {
+         "c": "or",
+         "f": "binom(x,100,0.04)",
+         "k": "pts",
+         "r": 4
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -0.7,
+        12.7
+       ],
+       "xl": "llamadas por hora",
+       "xt": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "P(X=k)=\\frac{\\lambda^k e^{-\\lambda}}{k!}"
+      }
+     ]
+    },
+    {
+     "title": "Exponencial: tiempo entre eventos",
+     "body": "Si los eventos siguen un proceso de Poisson con tasa λ, el tiempo entre eventos consecutivos es exponencial, con media 1/λ. Ejemplo: con 4 llamadas por hora, el tiempo medio entre llamadas es de 15 minutos. Su rasgo distintivo es la falta de memoria: haber esperado ya un rato no cambia la probabilidad de lo que falta. Es muy asimétrica, así que la media y la mediana difieren.",
+     "vis": [
+      {
+       "h": 170,
+       "items": [
+        {
+         "c": "ac",
+         "f": "expo(x,4/60)",
+         "fill": [
+          0,
+          62
+         ],
+         "k": "fn",
+         "op": 0.25
+        },
+        {
+         "a": "start",
+         "c": "or",
+         "k": "v",
+         "label": "media: 15 min",
+         "up": 22,
+         "x": 15
+        },
+        {
+         "a": "start",
+         "c": "tl",
+         "k": "v",
+         "label": "mediana: 10,4 min",
+         "up": 2,
+         "x": 10.4
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        62
+       ],
+       "xl": "minutos entre dos llamadas",
+       "xt": [
+        0,
+        15,
+        30,
+        45,
+        60
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "f(t)=\\lambda e^{-\\lambda t}\\qquad E[T]=\\frac1\\lambda"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "Es aproximadamente normal para n grande, aunque la población no lo sea",
+      "Es siempre exactamente normal, para cualquier tamaño muestral y cualquier población",
+      "Tiene la misma desviación típica que la población",
+      "Coincide con la mediana de la población cuando n crece"
+     ],
+     "q": "¿Qué afirma el teorema central del límite sobre la media muestral?",
+     "why": "El TCL establece normalidad aproximada de la media muestral para n grande bajo varianza finita, con desviación σ/√n, sin exigir población normal."
+    },
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "Poisson con parámetro λ",
+      "Exponencial con media 1/λ",
+      "Binomial con n fijo y p desconocida",
+      "Normal con varianza independiente de la media"
+     ],
+     "q": "Cuentas las llamadas que recibe un teléfono de atención en una hora, con tasa media constante. ¿Qué modelo es el más natural?",
+     "why": "Un recuento de eventos independientes en un intervalo con tasa constante se modela con Poisson. La exponencial describiría el tiempo entre llamadas."
+    },
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "2 horas",
+      "15 minutos",
+      "30 minutos",
+      "4 horas"
+     ],
+     "q": "Si los eventos siguen un proceso de Poisson con λ = 2 por hora, ¿cuál es el tiempo medio entre eventos?",
+     "why": "El tiempo entre eventos es exponencial con media 1/λ = 1/2 hora, es decir, 30 minutos."
+    },
+    {
+     "answer": 4,
+     "lvl": 2,
+     "q": "Binomial con n = 100 y p = 0,2. ¿Cuánto vale la desviación típica?",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "√(n · p · (1 − p)) = √(100 · 0,2 · 0,8) = √16 = 4."
+    },
+    {
+     "answer": 37,
+     "lvl": 3,
+     "q": "El tiempo entre llamadas es exponencial con media de 10 minutos. ¿Qué porcentaje de las esperas supera los 10 minutos? Sin decimales.",
+     "t": "num",
+     "tol": 0.6,
+     "unit": "%",
+     "why": "P(T > 10) = e^(−10/10) = e^(−1) ≈ 0,37. En una exponencial, menos de la mitad de las esperas supera la media."
+    }
+   ]
+  },
+  {
+   "title": "Estimación puntual: máxima verosimilitud y momentos",
+   "goal": "Sabrás obtener estimadores y evaluar su sesgo, eficiencia y consistencia.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Qué es un estimador",
+     "body": "Un estimador es una función de la muestra, θ̂ = T(X₁,…,Xₙ), que aproxima un parámetro desconocido θ. Es una variable aleatoria: cambia de muestra en muestra. La estimación es el valor concreto que toma en tus datos. Por ejemplo, la media muestral X̄ es un estimador de μ; si observas 4, 6 y 8, la estimación es 6. Evaluaremos estimadores por su sesgo, varianza y comportamiento al crecer n.",
+     "vis": [
+      {
+       "rows": [
+        {
+         "d": [
+          4,
+          6,
+          8
+         ],
+         "hi": [],
+         "name": "Muestra",
+         "note": "los datos que observas"
+        }
+       ],
+       "t": "nums"
+      },
+      {
+       "t": "formula",
+       "tex": "\\hat\\mu=\\bar x=\\frac{4+6+8}{3}=\\textcolor{#C6F432}{6}"
+      },
+      {
+       "cap": "Con otras muestras, la estimación caería alrededor de μ",
+       "h": 110,
+       "items": [
+        {
+         "c": "ac",
+         "f": "normal(x)",
+         "fill": [
+          -4,
+          4
+         ],
+         "k": "fn",
+         "op": 0.25
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "x": 0
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -3.4,
+        3.4
+       ],
+       "xt": [
+        [
+         0,
+         "μ verdadera"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Método de los momentos",
+     "body": "Se igualan los momentos poblacionales con los muestrales y se resuelve para los parámetros. Es sencillo y suele dar fórmulas cerradas. Ejemplo: si X ~ Uniforme(0, θ), E[X] = θ/2, así que igualando a X̄ resulta θ̂ = 2X̄. Es consistente bajo condiciones suaves, pero puede ser ineficiente e incluso dar valores imposibles: con 2X̄ podrías obtener un θ̂ menor que el máximo observado.",
+     "vis": [
+      {
+       "cap": "Uniforme(0, θ)",
+       "h": 130,
+       "items": [
+        {
+         "c": "ac",
+         "k": "rect",
+         "op": 0.25,
+         "x": [
+          0,
+          10
+         ],
+         "y": [
+          0,
+          1
+         ]
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "label": "E[X] = θ/2",
+         "x": 5
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        11
+       ],
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         10,
+         "θ"
+        ]
+       ],
+       "y": [
+        0,
+        1.4
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "\\bar X=\\frac{\\theta}{2}\\ \\Rightarrow\\ \\textcolor{#C6F432}{\\hat\\theta=2\\bar X}"
+      }
+     ]
+    },
+    {
+     "title": "Máxima verosimilitud",
+     "body": "La verosimilitud L(θ) = ∏ f(xᵢ; θ) mide qué tan plausibles son los datos para cada θ. El estimador de máxima verosimilitud (EMV) es el valor que la maximiza; en la práctica se maximiza la log-verosimilitud, que convierte productos en sumas. Ejemplo: en Bernoulli con k éxitos en n ensayos, ℓ(p) = k·log p + (n−k)·log(1−p), y derivando se obtiene p̂ = k/n.",
+     "vis": [
+      {
+       "cap": "Verosimilitud con 7 éxitos en 10 ensayos",
+       "h": 165,
+       "items": [
+        {
+         "c": "ac",
+         "f": "x^7*(1-x)^3",
+         "fill": [
+          0,
+          1
+         ],
+         "k": "fn",
+         "op": 0.2
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "label": "máximo: p̂ = 7/10",
+         "x": 0.7
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        1
+       ],
+       "xl": "valor de p",
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.25,
+         "0,25"
+        ],
+        [
+         0.5,
+         "0,5"
+        ],
+        [
+         0.7,
+         "0,7"
+        ],
+        [
+         1,
+         "1"
+        ]
+       ],
+       "yl": ""
+      },
+      {
+       "t": "formula",
+       "tex": "\\ell'(p)=\\frac{k}{p}-\\frac{n-k}{1-p}=0\\ \\Rightarrow\\ \\textcolor{#C6F432}{\\hat p=\\frac kn}"
+      }
+     ]
+    },
+    {
+     "title": "Sesgo, varianza y ECM",
+     "body": "El sesgo es E[θ̂] − θ; un estimador es insesgado si vale cero. El error cuadrático medio descompone así: ECM = varianza + sesgo². Un poco de sesgo puede compensarse con menor varianza. Clásico: el EMV de σ² en una normal divide entre n y es sesgado; dividir entre n−1 da el estimador insesgado S². Insesgado no siempre significa mejor en ECM.",
+     "vis": [
+      {
+       "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 102\" font-family=\"-apple-system,Inter,Arial,sans-serif\" font-size=\"12\" text-anchor=\"middle\"><circle cx=\"45\" cy=\"42\" r=\"36\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"45\" cy=\"42\" r=\"24\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"45\" cy=\"42\" r=\"12\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"45\" cy=\"42\" r=\"3\" fill=\"#FF8A4C\"/><circle cx=\"46.4\" cy=\"45.3\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"46.3\" cy=\"36.8\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"48.6\" cy=\"43.8\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"42.9\" cy=\"44.3\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"46.5\" cy=\"43.2\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"45.1\" cy=\"44.2\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"42.1\" cy=\"41.3\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"43.1\" cy=\"44.4\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"45.2\" cy=\"40.8\" r=\"3\" fill=\"#C6F432\"/><text x=\"45\" y=\"93\" fill=\"#D6D8DD\" font-size=\"11.5\">ideal</text><circle cx=\"128\" cy=\"42\" r=\"36\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"128\" cy=\"42\" r=\"24\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"128\" cy=\"42\" r=\"12\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"128\" cy=\"42\" r=\"3\" fill=\"#FF8A4C\"/><circle cx=\"130.6\" cy=\"34.7\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"122.2\" cy=\"7.8\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"153.2\" cy=\"58.0\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"123.4\" cy=\"52.8\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"131.9\" cy=\"34.2\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"141.7\" cy=\"37.7\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"123.4\" cy=\"30.9\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"134.4\" cy=\"40.6\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"135.6\" cy=\"33.5\" r=\"3\" fill=\"#C6F432\"/><text x=\"128\" y=\"93\" fill=\"#D6D8DD\" font-size=\"11.5\">varianza</text><circle cx=\"212\" cy=\"42\" r=\"36\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"212\" cy=\"42\" r=\"24\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"212\" cy=\"42\" r=\"12\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"212\" cy=\"42\" r=\"3\" fill=\"#FF8A4C\"/><circle cx=\"239.2\" cy=\"20.4\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"232.7\" cy=\"28.3\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"229.2\" cy=\"29.7\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"222.9\" cy=\"29.7\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"227.5\" cy=\"43.9\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"231.9\" cy=\"29.2\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"229.9\" cy=\"27.9\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"226.8\" cy=\"29.0\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"232.9\" cy=\"29.6\" r=\"3\" fill=\"#C6F432\"/><text x=\"212\" y=\"93\" fill=\"#D6D8DD\" font-size=\"11.5\">sesgo</text><circle cx=\"295\" cy=\"42\" r=\"36\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"295\" cy=\"42\" r=\"24\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"295\" cy=\"42\" r=\"12\" fill=\"none\" stroke=\"#565A66\" stroke-width=\"1.2\"/><circle cx=\"295\" cy=\"42\" r=\"3\" fill=\"#FF8A4C\"/><circle cx=\"300.2\" cy=\"19.0\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"306.3\" cy=\"38.2\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"321.5\" cy=\"34.8\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"302.9\" cy=\"25.0\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"317.2\" cy=\"51.6\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"312.0\" cy=\"20.0\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"298.5\" cy=\"51.2\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"311.2\" cy=\"14.5\" r=\"3\" fill=\"#C6F432\"/><circle cx=\"308.1\" cy=\"20.8\" r=\"3\" fill=\"#C6F432\"/><text x=\"295\" y=\"93\" fill=\"#D6D8DD\" font-size=\"11.5\">las dos</text></svg>",
+       "t": "svg"
+      },
+      {
+       "t": "formula",
+       "tex": "ECM=\\text{Var}(\\hat\\theta)+\\text{Sesgo}(\\hat\\theta)^2"
+      }
+     ]
+    },
+    {
+     "title": "Consistencia y eficiencia",
+     "body": "Un estimador es consistente si converge en probabilidad a θ cuando n→∞. Es eficiente si alcanza la menor varianza posible entre los insesgados: la cota de Cramér-Rao, 1/(n·I(θ)), donde I es la información de Fisher. Bajo condiciones de regularidad, el EMV es consistente, asintóticamente normal y asintóticamente eficiente. Además es invariante: si θ̂ es el EMV de θ, g(θ̂) lo es de g(θ).",
+     "vis": [
+      {
+       "h": 170,
+       "items": [
+        {
+         "at": -0.75,
+         "c": "bl",
+         "f": "normal(x,0,0.55)",
+         "k": "fn",
+         "label": "n = 10"
+        },
+        {
+         "at": 0,
+         "c": "tl",
+         "f": "normal(x,0,0.25)",
+         "k": "fn",
+         "label": ""
+        },
+        {
+         "at": 0,
+         "c": "ac",
+         "f": "normal(x,0,0.12)",
+         "k": "fn",
+         "label": "n = 200"
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "tl",
+         "k": "txt",
+         "s": "n = 50",
+         "x": 0.33,
+         "y": 0.95
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -1.6,
+        1.6
+       ],
+       "xt": [
+        [
+         0,
+         "θ"
+        ]
+       ]
+      },
+      {
+       "cap": "Cota de Cramér-Rao",
+       "t": "formula",
+       "tex": "\\text{Var}(\\hat\\theta)\\ \\ge\\ \\frac{1}{n\\,I(\\theta)}"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "X̄/2",
+      "El máximo de la muestra",
+      "2X̄",
+      "La mediana muestral"
+     ],
+     "q": "En una muestra de Uniforme(0, θ), ¿qué estimador de θ proporciona el método de los momentos?",
+     "why": "Como E[X] = θ/2, igualar a la media muestral X̄ da θ̂ = 2X̄. El máximo muestral sería el EMV, no el de momentos."
+    },
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "Es sesgado e inconsistente",
+      "Es insesgado pero inconsistente",
+      "Es sesgado pero consistente",
+      "Es insesgado y de varianza mínima"
+     ],
+     "q": "El EMV de σ² en una muestra normal, que divide la suma de cuadrados entre n, ¿qué propiedad tiene?",
+     "why": "Su esperanza es (n−1)/n · σ², así que tiene sesgo, pero este tiende a cero al crecer n y el estimador es consistente."
+    },
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "Un límite inferior para la varianza de estimadores insesgados",
+      "Que el EMV siempre es insesgado",
+      "Un límite superior para el sesgo de cualquier estimador",
+      "Que la varianza de un estimador consistente es nula"
+     ],
+     "q": "¿Qué establece la cota de Cramér-Rao?",
+     "why": "Bajo condiciones de regularidad, ningún estimador insesgado puede tener varianza menor que 1/(n·I(θ))."
+    },
+    {
+     "answer": 25,
+     "lvl": 2,
+     "q": "Un estimador tiene sesgo 3 y varianza 16. ¿Cuál es su error cuadrático medio?",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "ECM = varianza + sesgo² = 16 + 9 = 25."
+    },
+    {
+     "items": [
+      "Escribir la verosimilitud",
+      "Tomar logaritmos",
+      "Derivar respecto al parámetro",
+      "Igualar a cero y despejar",
+      "Comprobar que es un máximo"
+     ],
+     "lvl": 1,
+     "q": "Ordena los pasos habituales para hallar un estimador de máxima verosimilitud.",
+     "t": "order",
+     "why": "El logaritmo convierte el producto en suma y facilita la derivada; al final hay que asegurarse de que el punto es un máximo."
+    }
+   ]
+  },
+  {
+   "title": "Intervalos de confianza e interpretación correcta",
+   "goal": "Sabrás construir intervalos e interpretarlos sin caer en los errores más comunes.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Qué es realmente un IC",
+     "body": "Un intervalo de confianza del 95% es el resultado de un procedimiento que, repetido muchas veces con muestras distintas, contendría el parámetro verdadero en el 95% de los casos. El parámetro es fijo; lo aleatorio es el intervalo. Una vez calculado, un intervalo concreto lo contiene o no lo contiene. Por eso no decimos que la probabilidad de que el parámetro esté dentro sea del 95% (esa es lectura bayesiana, con otro enfoque).",
+     "vis": [
+      {
+       "cap": "20 muestras, 20 intervalos: uno no contiene el parámetro",
+       "h": 210,
+       "items": [
+        {
+         "c": "or",
+         "k": "v",
+         "label": "valor verdadero",
+         "x": 0
+        },
+        {
+         "a": -1.65,
+         "at": 20,
+         "b": 2.27,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.31,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.39,
+         "at": 19,
+         "b": 1.53,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.43,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.47,
+         "at": 18,
+         "b": 1.45,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.51,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.68,
+         "at": 17,
+         "b": 2.24,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.28,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -0.95,
+         "at": 16,
+         "b": 2.97,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 1.01,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.58,
+         "at": 15,
+         "b": 2.34,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.38,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.25,
+         "at": 14,
+         "b": 1.67,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.29,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -3.45,
+         "at": 13,
+         "b": 0.47,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -1.49,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.74,
+         "at": 12,
+         "b": 1.18,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.78,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.61,
+         "at": 11,
+         "b": 1.31,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.65,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -0.81,
+         "at": 10,
+         "b": 3.11,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 1.15,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -4.09,
+         "at": 9,
+         "b": -0.17,
+         "c": "rd",
+         "cap": 2.5,
+         "k": "int",
+         "m": -2.13,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.42,
+         "at": 8,
+         "b": 2.5,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.54,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.45,
+         "at": 7,
+         "b": 1.47,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.49,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.47,
+         "at": 6,
+         "b": 2.45,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.49,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -3.88,
+         "at": 5,
+         "b": 0.04,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -1.92,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -2.16,
+         "at": 4,
+         "b": 1.76,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": -0.2,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.39,
+         "at": 3,
+         "b": 2.53,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.57,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.93,
+         "at": 2,
+         "b": 1.99,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.03,
+         "r": 2.4,
+         "sw": 1.8
+        },
+        {
+         "a": -1.02,
+         "at": 1,
+         "b": 2.9,
+         "c": "ac",
+         "cap": 2.5,
+         "k": "int",
+         "m": 0.94,
+         "r": 2.4,
+         "sw": 1.8
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -5,
+        5
+       ],
+       "xt": false,
+       "y": [
+        0,
+        21
+       ]
+      }
+     ]
+    },
+    {
+     "title": "IC para la media",
+     "body": "Con σ desconocida, el intervalo para la media es x̄ ± t(n−1, 1−α/2) · s/√n. Ejemplo: n = 25, x̄ = 50, s = 10, nivel 95%. El error estándar es 10/5 = 2 y el cuantil t con 24 grados de libertad es aproximadamente 2,06. El intervalo resulta 50 ± 4,12, es decir, (45,88; 54,12). Se usa t y no z porque estimamos σ con s, lo que añade incertidumbre.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "\\bar x\\pm t_{n-1}\\frac{s}{\\sqrt n}=50\\pm 2{,}06\\cdot 2"
+      },
+      {
+       "h": 100,
+       "items": [
+        {
+         "a": 45.88,
+         "at": 1,
+         "b": 54.12,
+         "c": "ac",
+         "k": "int",
+         "label": "50 ± 4,12",
+         "m": 50
+        }
+       ],
+       "t": "plot",
+       "x": [
+        42,
+        58
+       ],
+       "xt": [
+        [
+         45.88,
+         "45,88"
+        ],
+        [
+         50,
+         "50"
+        ],
+        [
+         54.12,
+         "54,12"
+        ]
+       ],
+       "y": [
+        0,
+        2.4
+       ]
+      },
+      {
+       "cap": "La t tiene colas más anchas (aquí con 3 g.l. para que se note)",
+       "h": 110,
+       "items": [
+        {
+         "at": 1.3,
+         "c": "mu",
+         "f": "normal(x)",
+         "k": "fn",
+         "label": "z"
+        },
+        {
+         "at": 2.9,
+         "c": "ac",
+         "f": "student(x,3)",
+         "k": "fn",
+         "label": "t (3 g.l.)"
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -4,
+        4
+       ],
+       "xt": false
+      }
+     ]
+    },
+    {
+     "title": "IC para una proporción",
+     "body": "La versión de Wald, p̂ ± z·√(p̂(1−p̂)/n), es la más conocida, pero funciona mal con n pequeño o p cerca de 0 o 1: su cobertura real puede quedar muy por debajo de la nominal. Alternativas mejores son el intervalo de Wilson o el de Clopper-Pearson. Ejemplo: con 0 éxitos en 20 ensayos, Wald da (0, 0), lo cual es absurdo; Wilson sí ofrece un límite superior realista.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "\\hat p\\pm z\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+      },
+      {
+       "cap": "0 éxitos en 20 ensayos, al 95 %",
+       "h": 130,
+       "items": [
+        {
+         "a": 0,
+         "at": 1,
+         "b": 0.161,
+         "c": "ac",
+         "k": "int",
+         "label": "Wilson: hasta 0,161",
+         "m": null
+        },
+        {
+         "c": "rd",
+         "d": [
+          [
+           0,
+           2.4
+          ]
+         ],
+         "k": "pts",
+         "r": 6
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "rd",
+         "k": "txt",
+         "s": "Wald: (0, 0), absurdo",
+         "x": 0.012,
+         "y": 2.4
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        0.24
+       ],
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.1,
+         "0,1"
+        ],
+        [
+         0.2,
+         "0,2"
+        ]
+       ],
+       "y": [
+        0.3,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Qué determina la anchura",
+     "body": "La anchura depende de tres factores: la variabilidad de los datos, el tamaño muestral y el nivel de confianza. Para la media, el error estándar decrece como 1/√n: para reducir la anchura a la mitad hay que cuadruplicar n. Subir la confianza de 95% a 99% ensancha el intervalo. Un intervalo muy ancho no indica que esté mal calculado, sino que los datos aportan poca precisión sobre el parámetro.",
+     "vis": [
+      {
+       "h": 170,
+       "items": [
+        {
+         "a": -3.92,
+         "at": 4,
+         "b": 3.92,
+         "c": "bl",
+         "k": "int",
+         "m": 0
+        },
+        {
+         "a": -1.96,
+         "at": 3,
+         "b": 1.96,
+         "c": "ac",
+         "k": "int",
+         "m": 0
+        },
+        {
+         "a": -0.98,
+         "at": 2,
+         "b": 0.98,
+         "c": "tl",
+         "k": "int",
+         "m": 0
+        },
+        {
+         "a": -1.288,
+         "at": 1,
+         "b": 1.288,
+         "c": "or",
+         "k": "int",
+         "m": 0
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "bl",
+         "k": "txt",
+         "s": "n = 25 · 95 %",
+         "x": -5.6,
+         "y": 4.42
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "n = 100 · 95 %",
+         "x": -5.6,
+         "y": 3.42
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "tl",
+         "k": "txt",
+         "s": "n = 400 · 95 %",
+         "x": -5.6,
+         "y": 2.42
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "or",
+         "k": "txt",
+         "s": "n = 400 · 99 %",
+         "x": -5.6,
+         "y": 1.42
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -5.6,
+        5.6
+       ],
+       "xt": false,
+       "y": [
+        0.5,
+        4.8
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "\\text{anchura}=2\\,z\\,\\frac{\\sigma}{\\sqrt n}"
+      }
+     ]
+    },
+    {
+     "title": "Errores comunes",
+     "body": "Errores frecuentes: 1) decir que el 95% de los datos cae dentro del IC (eso sería un intervalo de predicción o de variación, no de confianza); 2) pensar que un 95% de probabilidad recae sobre un intervalo ya calculado; 3) creer que dos ICs que se solapan implican diferencia no significativa (no es una regla fiable; conviene construir el IC de la diferencia); 4) ignorar que el IC supone un modelo correcto y muestreo adecuado.",
+     "vis": [
+      {
+       "cap": "Con n = 25: el IC habla de la media, no de los datos",
+       "h": 195,
+       "items": [
+        {
+         "c": "bl",
+         "f": "normal(x,50,10)",
+         "fill": [
+          30.4,
+          69.6
+         ],
+         "k": "fn",
+         "op": 0.3
+        },
+        {
+         "a": 46.08,
+         "at": 0.046,
+         "b": 53.92,
+         "c": "ac",
+         "k": "int",
+         "m": 50,
+         "r": 5
+        },
+        {
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "IC de la media",
+         "x": 50,
+         "y": 0.052
+        },
+        {
+         "a": [
+          30.4,
+          0.006
+         ],
+         "b": [
+          69.6,
+          0.006
+         ],
+         "both": true,
+         "c": "ink",
+         "k": "arrow",
+         "label": "95 % de los datos"
+        }
+       ],
+       "t": "plot",
+       "x": [
+        15,
+        85
+       ],
+       "xt": [
+        30,
+        40,
+        50,
+        60,
+        70
+       ],
+       "y": [
+        0,
+        0.057
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "Hay un 95% de probabilidad de que el parámetro esté en este intervalo concreto",
+      "El parámetro cambia y vale lo mismo el 95% de las veces",
+      "El procedimiento captura el parámetro en el 95% de las repeticiones del muestreo",
+      "El 95% de las observaciones cae dentro del intervalo calculado"
+     ],
+     "q": "¿Cuál es la interpretación correcta de un IC del 95%?",
+     "why": "La confianza se refiere al procedimiento a largo plazo. El parámetro es fijo y el intervalo ya calculado lo contiene o no lo contiene."
+    },
+    {
+     "answer": 3,
+     "lvl": 2,
+     "options": [
+      "Duplicar el tamaño muestral",
+      "Aumentar el nivel de confianza al 99%",
+      "Multiplicar el tamaño muestral por ocho",
+      "Cuadruplicar el tamaño muestral"
+     ],
+     "q": "Si queremos reducir a la mitad la anchura de un IC para la media, manteniendo el nivel de confianza y suponiendo variabilidad similar, ¿qué debemos hacer?",
+     "why": "La anchura es proporcional a 1/√n, así que dividirla entre 2 exige multiplicar n por 4."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "8",
+      "2",
+      "0,5",
+      "4"
+     ],
+     "q": "Con n = 16, x̄ = 20 y s = 8, ¿cuál es el error estándar de la media?",
+     "why": "El error estándar es s/√n = 8/4 = 2."
+    },
+    {
+     "answer": 3.92,
+     "lvl": 2,
+     "q": "Con n = 64 y s = 16, ¿cuál es el margen de error de la media al 95 %? Usa 1,96 y da dos decimales.",
+     "t": "num",
+     "tol": 0.011,
+     "unit": "",
+     "why": "Error estándar: 16 ÷ 8 = 2. Margen: 1,96 · 2 = 3,92."
+    },
+    {
+     "answer": 0,
+     "lvl": 3,
+     "options": [
+      "El de Wilson",
+      "El de Wald",
+      "El de la t de Student"
+     ],
+     "q": "En 20 ensayos no hay ningún éxito. ¿Qué intervalo evita el absurdo de decir que p está entre 0 y 0?",
+     "why": "Wald usa p̂(1 − p̂), que vale 0, y se queda sin anchura. Wilson da un límite superior razonable, de alrededor del 16 %."
+    }
+   ]
+  },
+  {
+   "title": "Contraste de hipótesis, potencia y p-valores",
+   "goal": "Sabrás diseñar un contraste, calcular su potencia y criticar el uso del p-valor.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Diseñar el contraste",
+     "body": "Un contraste enfrenta la hipótesis nula H0 (por ejemplo, μ = 100) con la alternativa H1 (μ ≠ 100 o μ > 100). Se elige un estadístico cuya distribución bajo H0 es conocida, un nivel de significación α (habitualmente 0,05) y una región crítica fijados antes de ver los datos. Decidir la dirección de H1 a posteriori, mirando los resultados, invalida el nivel de error nominal del procedimiento.",
+     "vis": [
+      {
+       "h": 165,
+       "items": [
+        {
+         "c": "mu",
+         "f": "normal(x)",
+         "k": "fn"
+        },
+        {
+         "c": "rd",
+         "f": "normal(x)",
+         "fill": [
+          -4,
+          -1.96
+         ],
+         "k": "fn",
+         "noline": true,
+         "op": 0.8
+        },
+        {
+         "c": "rd",
+         "f": "normal(x)",
+         "fill": [
+          1.96,
+          4
+         ],
+         "k": "fn",
+         "noline": true,
+         "op": 0.8
+        },
+        {
+         "b": 1,
+         "c": "rd",
+         "k": "txt",
+         "s": "α/2",
+         "x": -2.75,
+         "y": 0.1
+        },
+        {
+         "b": 1,
+         "c": "rd",
+         "k": "txt",
+         "s": "α/2",
+         "x": 2.75,
+         "y": 0.1
+        },
+        {
+         "k": "txt",
+         "s": "no rechazar H₀",
+         "x": 0,
+         "y": 0.13
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -3.8,
+        3.8
+       ],
+       "xt": [
+        [
+         -1.96,
+         "−1,96"
+        ],
+        [
+         0,
+         "μ = 100"
+        ],
+        [
+         1.96,
+         "1,96"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "H_0:\\mu=100\\qquad H_1:\\mu\\neq100"
+      }
+     ]
+    },
+    {
+     "title": "Errores tipo I y tipo II",
+     "body": "El error de tipo I consiste en rechazar H0 siendo cierta; su probabilidad máxima es α. El error de tipo II consiste en no rechazar H0 siendo falsa; su probabilidad es β. Ambos están en tensión: con el tamaño muestral fijo, reducir α aumenta β. Por ejemplo, en un cribado médico, un falso positivo y un falso negativo tienen costes distintos, y α debería reflejarlo, no ser un 0,05 automático.",
+     "vis": [
+      {
+       "cap": "Mover el límite a la derecha baja α y sube β",
+       "h": 185,
+       "items": [
+        {
+         "at": 0,
+         "c": "mu",
+         "f": "normal(x)",
+         "k": "fn",
+         "label": "H₀"
+        },
+        {
+         "at": 2.8,
+         "c": "bl",
+         "f": "normal(x,2.8,1)",
+         "k": "fn",
+         "label": "H₁"
+        },
+        {
+         "c": "or",
+         "f": "normal(x,2.8,1)",
+         "fill": [
+          -3,
+          1.645
+         ],
+         "k": "fn",
+         "noline": true,
+         "op": 0.6
+        },
+        {
+         "c": "rd",
+         "f": "normal(x)",
+         "fill": [
+          1.645,
+          6
+         ],
+         "k": "fn",
+         "noline": true,
+         "op": 0.85
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "x": 1.645
+        },
+        {
+         "b": 1,
+         "c": "ink",
+         "k": "txt",
+         "s": "β",
+         "x": 1.05,
+         "y": 0.05
+        },
+        {
+         "b": 1,
+         "c": "ink",
+         "k": "txt",
+         "s": "α",
+         "x": 2.05,
+         "y": 0.026
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -3.4,
+        6.2
+       ],
+       "xt": false
+      }
+     ]
+    },
+    {
+     "title": "Potencia: 1 − β",
+     "body": "La potencia es la probabilidad de rechazar H0 cuando una alternativa concreta es cierta. Depende de α, del tamaño del efecto, de la variabilidad σ y de n. Para un contraste z bilateral de una media, con efecto δ = μ1 − μ0, la potencia se calcula con la normal desplazada: δ√n/σ. Aumenta con n y con el efecto. Una potencia habitual de diseño es 0,80, pero es una convención, no una norma.",
+     "vis": [
+      {
+       "h": 190,
+       "items": [
+        {
+         "c": "ac",
+         "f": "cdf(0.5*sqrt(x)-1.96)",
+         "k": "fn"
+        },
+        {
+         "a": "start",
+         "c": "or",
+         "k": "h",
+         "label": "0,80",
+         "y": 0.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           32,
+           0.807
+          ]
+         ],
+         "k": "pts",
+         "r": 6
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "or",
+         "k": "txt",
+         "s": "n = 32",
+         "x": 35,
+         "y": 0.7
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        80
+       ],
+       "xl": "tamaño de la muestra",
+       "xt": [
+        0,
+        20,
+        40,
+        60,
+        80
+       ],
+       "y": [
+        0,
+        1.08
+       ],
+       "yl": "potencia (δ = 0,5σ)",
+       "yt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.5,
+         "0,5"
+        ],
+        [
+         1,
+         "1"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "\\text{Potencia}\\approx\\Phi\\!\\left(\\frac{\\delta\\sqrt n}{\\sigma}-z_{1-\\alpha/2}\\right)"
+      }
+     ]
+    },
+    {
+     "title": "Calcular el tamaño muestral",
+     "body": "Para un contraste z unilateral de una media, n = ((z₁₋α + z₁₋β)·σ / δ)². Con α = 0,05, potencia 0,80 (z = 1,645 y 0,842), σ = 10 y δ = 5: n = ((2,487)·2)² ≈ 24,7, así que se necesitan 25 observaciones. Si el efecto real es la mitad, n se multiplica por cuatro. Por eso conviene fijar un efecto mínimo relevante, no uno optimista.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "n=\\left(\\frac{(z_{1-\\alpha}+z_{1-\\beta})\\,\\sigma}{\\delta}\\right)^{2}"
+      },
+      {
+       "t": "formula",
+       "tex": "\\left(\\frac{2{,}487\\cdot 10}{5}\\right)^{2}\\approx 24{,}7\\to \\textcolor{#C6F432}{25}"
+      },
+      {
+       "d": [
+        [
+         "Efecto 5",
+         25
+        ],
+        [
+         "Efecto 2,5",
+         99
+        ]
+       ],
+       "hi": [
+        1
+       ],
+       "horiz": true,
+       "t": "bars",
+       "unit": " obs."
+      }
+     ]
+    },
+    {
+     "title": "Criticar el p-valor",
+     "body": "El p-valor es la probabilidad, bajo H0, de obtener un estadístico tan extremo o más que el observado. No es la probabilidad de que H0 sea cierta, ni mide el tamaño o la importancia del efecto. Con n enorme, efectos triviales dan p minúsculos; con n pequeño, efectos relevantes pueden no ser significativos. Conviene acompañarlo de estimaciones del efecto, intervalos y potencia, y evitar el dicotómico «significativo / no significativo».",
+     "vis": [
+      {
+       "cap": "El p-valor no mide la importancia del efecto",
+       "head": [
+        "Efecto",
+        "n",
+        "p-valor"
+       ],
+       "hi": [
+        "0,2",
+        "1,2"
+       ],
+       "rows": [
+        [
+         "0,02 σ (trivial)",
+         "100.000",
+         "< 0,0001"
+        ],
+        [
+         "0,5 σ (relevante)",
+         "10",
+         "0,11"
+        ]
+       ],
+       "t": "table"
+      },
+      {
+       "h": 110,
+       "items": [
+        {
+         "a": 0.0138,
+         "at": 2,
+         "b": 0.0262,
+         "c": "ac",
+         "k": "int",
+         "m": 0.02,
+         "r": 4
+        },
+        {
+         "a": -0.12,
+         "at": 1,
+         "b": 1.12,
+         "c": "or",
+         "k": "int",
+         "m": 0.5
+        },
+        {
+         "c": "mu",
+         "k": "v",
+         "x": 0
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "n = 100.000",
+         "x": 0.1,
+         "y": 2
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "or",
+         "k": "txt",
+         "s": "n = 10",
+         "x": 0.72,
+         "y": 1.55
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -0.3,
+        1.3
+       ],
+       "xl": "efecto estimado, con su IC del 95 %",
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.5,
+         "0,5 σ"
+        ],
+        [
+         1,
+         "1 σ"
+        ]
+       ],
+       "y": [
+        0.4,
+        2.6
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "La probabilidad de que H0 sea cierta una vez observados los datos del estudio, que vale 0,03",
+      "La probabilidad de obtener un resultado tan extremo o más si H0 fuera cierta, que vale 0,03",
+      "La probabilidad de que el efecto observado sea producto del azar, que vale 0,97",
+      "La probabilidad de que el contraste cometa un error de tipo II, que vale 0,03"
+     ],
+     "q": "¿Qué es exactamente un p-valor de 0,03?",
+     "why": "El p-valor se calcula suponiendo H0 cierta y es la probabilidad de un estadístico igual o más extremo; no es la probabilidad de H0 ni de un error de tipo II."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "Se vuelve exactamente 1, porque el efecto es real",
+      "Aumenta, porque disminuye el error típico del estadístico",
+      "Permanece igual, porque depende solo de α",
+      "Disminuye, porque aumenta la probabilidad de error de tipo I"
+     ],
+     "q": "Si se mantiene fijo α y se duplica el tamaño muestral, ¿qué ocurre con la potencia para un efecto real fijo?",
+     "why": "Un mayor n reduce el error típico, de modo que la distribución bajo la alternativa se separa más de la de H0 y β disminuye; la potencia sube, aunque no llega a 1 salvo en el límite."
+    },
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "El resultado es inválido, porque los p-valores no pueden ser tan pequeños",
+      "H0 es falsa con probabilidad 0,999, por lo que conviene actuar cuanto antes sobre la diferencia",
+      "Hay significación estadística, pero conviene valorar el tamaño del efecto y su relevancia",
+      "El efecto es grande, porque un p tan pequeño indica gran magnitud"
+     ],
+     "q": "En un estudio con muestra muy grande se obtiene p = 0,001 para una diferencia mínima e irrelevante en la práctica. ¿Qué conclusión es más adecuada?",
+     "why": "Con n grande se detectan diferencias minúsculas; el p-valor no mide la magnitud, por lo que hay que informar el efecto estimado y su importancia práctica."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "Sube α y baja β",
+      "Baja α y sube β",
+      "Bajan α y β a la vez"
+     ],
+     "q": "La zona naranja es β y la roja, α. ¿Qué ocurre si mueves el límite hacia la derecha?",
+     "vis": [
+      {
+       "h": 175,
+       "items": [
+        {
+         "at": 0,
+         "c": "mu",
+         "f": "normal(x)",
+         "k": "fn",
+         "label": "H₀"
+        },
+        {
+         "at": 2.8,
+         "c": "bl",
+         "f": "normal(x,2.8,1)",
+         "k": "fn",
+         "label": "H₁"
+        },
+        {
+         "c": "or",
+         "f": "normal(x,2.8,1)",
+         "fill": [
+          -3.4,
+          1.645
+         ],
+         "k": "fn",
+         "noline": true,
+         "op": 0.6
+        },
+        {
+         "c": "rd",
+         "f": "normal(x)",
+         "fill": [
+          1.645,
+          6
+         ],
+         "k": "fn",
+         "noline": true,
+         "op": 0.85
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "x": 1.645
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -3.4,
+        6.2
+       ],
+       "xt": false
+      }
+     ],
+     "why": "Al exigir más para rechazar H0 hay menos falsos positivos, pero se escapan más efectos reales. Para bajar los dos hace falta más muestra."
+    },
+    {
+     "answer": 85,
+     "lvl": 1,
+     "q": "Un contraste tiene β = 0,15. ¿Cuál es su potencia, en porcentaje?",
+     "t": "num",
+     "tol": 0,
+     "unit": "%",
+     "why": "Potencia = 1 − β = 0,85: detecta el 85 % de los efectos reales de ese tamaño."
+    }
+   ]
+  },
+  {
+   "title": "Regresión lineal: supuestos y diagnóstico",
+   "goal": "Sabrás ajustar un modelo, comprobar sus supuestos y detectar multicolinealidad y valores influyentes.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El modelo y su ajuste",
+     "body": "El modelo lineal supone y = Xβ + ε, con errores de media cero. Los mínimos cuadrados ordinarios (MCO) eligen los coeficientes que minimizan la suma de cuadrados de los residuos. Cada coeficiente se interpreta como el cambio medio en y al subir una unidad esa variable, manteniendo constantes las demás. Ejemplo: si el precio de un piso sube 1.200 € por cada m² adicional, es a igualdad del resto de variables incluidas en el modelo.",
+     "vis": [
+      {
+       "h": 175,
+       "items": [
+        {
+         "c": "or",
+         "d": [
+          [
+           45,
+           114.3761
+          ],
+          [
+           45,
+           122.4425
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           55,
+           140.9572
+          ],
+          [
+           55,
+           132.3508
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           62,
+           147.8719
+          ],
+          [
+           62,
+           139.2866
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           70,
+           138.3866
+          ],
+          [
+           70,
+           147.2132
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           78,
+           150.3223
+          ],
+          [
+           78,
+           155.1398
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           85,
+           156.1988
+          ],
+          [
+           85,
+           162.0756
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           92,
+           176.667
+          ],
+          [
+           92,
+           169.0114
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           100,
+           179.3833
+          ],
+          [
+           100,
+           176.938
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           110,
+           200.2157
+          ],
+          [
+           110,
+           186.8462
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           120,
+           183.6794
+          ],
+          [
+           120,
+           196.7545
+          ]
+         ],
+         "k": "line",
+         "sw": 1.8
+        },
+        {
+         "c": "ac",
+         "d": [
+          [
+           40,
+           117.4884
+          ],
+          [
+           125,
+           201.7086
+          ]
+         ],
+         "k": "line"
+        },
+        {
+         "c": "bl",
+         "d": [
+          [
+           45,
+           114.376
+          ],
+          [
+           55,
+           140.957
+          ],
+          [
+           62,
+           147.872
+          ],
+          [
+           70,
+           138.387
+          ],
+          [
+           78,
+           150.322
+          ],
+          [
+           85,
+           156.199
+          ],
+          [
+           92,
+           176.667
+          ],
+          [
+           100,
+           179.383
+          ],
+          [
+           110,
+           200.216
+          ],
+          [
+           120,
+           183.679
+          ]
+         ],
+         "k": "pts",
+         "r": 4.5
+        }
+       ],
+       "t": "plot",
+       "x": [
+        40,
+        125
+       ],
+       "xl": "m²",
+       "xt": [
+        50,
+        75,
+        100,
+        125
+       ],
+       "y": [
+        80,
+        235
+       ],
+       "yl": "precio en miles de € (ejemplo)"
+      },
+      {
+       "t": "formula",
+       "tex": "y=X\\beta+\\varepsilon\\qquad \\textcolor{#C6F432}{\\hat\\beta=(X^\\top X)^{-1}X^\\top y}"
+      }
+     ]
+    },
+    {
+     "title": "Los supuestos clave",
+     "body": "Para que la inferencia sea válida se requiere: linealidad en la relación media, independencia de los errores, homocedasticidad (varianza constante) y, para intervalos y contrastes exactos en muestras pequeñas, normalidad de los errores. Los coeficientes MCO pueden seguir siendo insesgados aunque falle la normalidad, pero la heterocedasticidad o la dependencia distorsionan los errores típicos y, con ellos, los p-valores y los intervalos.",
+     "vis": [
+      {
+       "head": [
+        "Supuesto",
+        "Si falla"
+       ],
+       "rows": [
+        [
+         "Linealidad",
+         "Coeficientes engañosos"
+        ],
+        [
+         "Independencia",
+         "Errores típicos falsos"
+        ],
+        [
+         "Homocedasticidad",
+         "p-valores poco fiables"
+        ],
+        [
+         "Normalidad",
+         "Afecta sobre todo con n pequeño"
+        ]
+       ],
+       "t": "table"
+      }
+     ]
+    },
+    {
+     "title": "Diagnóstico con residuos",
+     "body": "Los gráficos de residuos son la herramienta principal. Residuos frente a valores ajustados: una curva sugiere falta de linealidad y un embudo indica heterocedasticidad. El gráfico Q-Q de residuos estandarizados evalúa la normalidad. Si los datos son temporales, conviene examinar la autocorrelación de los residuos. Un patrón visible suele aconsejar transformar variables (por ejemplo, el logaritmo de y), añadir términos o cambiar de modelo.",
+     "vis": [
+      {
+       "b": [
+        {
+         "items": [
+          {
+           "c": "rd",
+           "d": [
+            [
+             8.167,
+             0.226
+            ],
+            [
+             5.491,
+             -1.811
+            ],
+            [
+             9.809,
+             2.96
+            ],
+            [
+             2.045,
+             -0.72
+            ],
+            [
+             5.537,
+             -1.727
+            ],
+            [
+             4.836,
+             -1.784
+            ],
+            [
+             3.533,
+             -2.188
+            ],
+            [
+             5.916,
+             -1.711
+            ],
+            [
+             2.353,
+             -0.686
+            ],
+            [
+             8.022,
+             0.1
+            ],
+            [
+             8.673,
+             0.545
+            ],
+            [
+             1.288,
+             0.75
+            ],
+            [
+             4.671,
+             -1.858
+            ],
+            [
+             2.771,
+             -1.313
+            ],
+            [
+             0.831,
+             1.685
+            ],
+            [
+             8.959,
+             1.099
+            ],
+            [
+             4.299,
+             -1.729
+            ],
+            [
+             1.477,
+             0.3
+            ],
+            [
+             6.734,
+             -1.019
+            ],
+            [
+             2.022,
+             -0.015
+            ],
+            [
+             9.014,
+             1.161
+            ],
+            [
+             2.171,
+             -0.179
+            ],
+            [
+             0.331,
+             2.801
+            ],
+            [
+             2.008,
+             0.418
+            ],
+            [
+             3.457,
+             -2.075
+            ],
+            [
+             4.689,
+             -1.672
+            ],
+            [
+             9.061,
+             1.462
+            ],
+            [
+             6.974,
+             -1.254
+            ],
+            [
+             3.393,
+             -1.836
+            ],
+            [
+             0.169,
+             3.108
+            ],
+            [
+             1.598,
+             -0.127
+            ],
+            [
+             9.964,
+             3.127
+            ],
+            [
+             4.597,
+             -1.512
+            ],
+            [
+             6.91,
+             -1.83
+            ]
+           ],
+           "k": "pts",
+           "r": 2.6
+          }
+         ],
+         "t": "plot",
+         "title": "Curva",
+         "x": [
+          0,
+          10
+         ],
+         "xt": false,
+         "y": [
+          -3.4,
+          3.4
+         ]
+        },
+        {
+         "items": [
+          {
+           "c": "or",
+           "d": [
+            [
+             8.167,
+             1.025
+            ],
+            [
+             5.491,
+             0.441
+            ],
+            [
+             9.809,
+             1.875
+            ],
+            [
+             2.045,
+             -0.545
+            ],
+            [
+             5.537,
+             0.68
+            ],
+            [
+             4.836,
+             0.583
+            ],
+            [
+             3.533,
+             -1.249
+            ],
+            [
+             5.916,
+             0.411
+            ],
+            [
+             2.353,
+             -0.118
+            ],
+            [
+             8.022,
+             1.254
+            ],
+            [
+             8.673,
+             -0.762
+            ],
+            [
+             1.288,
+             -0.005
+            ],
+            [
+             4.671,
+             0.32
+            ],
+            [
+             2.771,
+             -0.486
+            ],
+            [
+             0.831,
+             0.1
+            ],
+            [
+             8.959,
+             -0.188
+            ],
+            [
+             4.299,
+             0.423
+            ],
+            [
+             1.477,
+             -0.154
+            ],
+            [
+             6.734,
+             1.463
+            ],
+            [
+             2.022,
+             0.245
+            ],
+            [
+             9.014,
+             -0.321
+            ],
+            [
+             2.171,
+             0.274
+            ],
+            [
+             0.331,
+             0.083
+            ],
+            [
+             2.008,
+             0.719
+            ],
+            [
+             3.457,
+             -1.088
+            ],
+            [
+             4.689,
+             0.828
+            ],
+            [
+             9.061,
+             0.843
+            ],
+            [
+             6.974,
+             -0.131
+            ],
+            [
+             3.393,
+             -0.683
+            ],
+            [
+             0.169,
+             0.042
+            ],
+            [
+             1.598,
+             -0.403
+            ],
+            [
+             9.964,
+             1.13
+            ],
+            [
+             4.597,
+             1.197
+            ],
+            [
+             6.91,
+             -2.211
+            ]
+           ],
+           "k": "pts",
+           "r": 2.6
+          }
+         ],
+         "t": "plot",
+         "title": "Embudo",
+         "x": [
+          0,
+          10
+         ],
+         "xt": false,
+         "y": [
+          -3.4,
+          3.4
+         ]
+        },
+        {
+         "items": [
+          {
+           "c": "mu",
+           "d": [
+            [
+             -2.4,
+             -2.4
+            ],
+            [
+             2.4,
+             2.4
+            ]
+           ],
+           "k": "line"
+          },
+          {
+           "c": "bl",
+           "d": [
+            [
+             -2.07,
+             -1.691
+            ],
+            [
+             -1.574,
+             -1.183
+            ],
+            [
+             -1.304,
+             -1.162
+            ],
+            [
+             -1.105,
+             -0.746
+            ],
+            [
+             -0.942,
+             -0.57
+            ],
+            [
+             -0.801,
+             -0.536
+            ],
+            [
+             -0.674,
+             -0.486
+            ],
+            [
+             -0.558,
+             -0.412
+            ],
+            [
+             -0.448,
+             -0.364
+            ],
+            [
+             -0.344,
+             -0.074
+            ],
+            [
+             -0.243,
+             -0.021
+            ],
+            [
+             -0.145,
+             0.089
+            ],
+            [
+             -0.048,
+             0.337
+            ],
+            [
+             0.048,
+             0.383
+            ],
+            [
+             0.145,
+             0.409
+            ],
+            [
+             0.243,
+             0.521
+            ],
+            [
+             0.344,
+             0.611
+            ],
+            [
+             0.448,
+             0.625
+            ],
+            [
+             0.558,
+             0.707
+            ],
+            [
+             0.674,
+             0.829
+            ],
+            [
+             0.801,
+             0.913
+            ],
+            [
+             0.942,
+             1.205
+            ],
+            [
+             1.105,
+             1.229
+            ],
+            [
+             1.304,
+             1.498
+            ],
+            [
+             1.574,
+             1.664
+            ],
+            [
+             2.07,
+             3.736
+            ]
+           ],
+           "k": "pts",
+           "r": 2.6
+          }
+         ],
+         "t": "plot",
+         "title": "Q-Q",
+         "x": [
+          -2.4,
+          2.4
+         ],
+         "xt": false,
+         "y": [
+          -4.6,
+          4.6
+         ]
+        }
+       ],
+       "t": "row"
+      },
+      {
+       "head": null,
+       "rows": [
+        [
+         "No es lineal",
+         "Varianza no constante",
+         "Colas: no normal"
+        ]
+       ],
+       "t": "table"
+      }
+     ]
+    },
+    {
+     "title": "Multicolinealidad y VIF",
+     "body": "Hay multicolinealidad cuando los predictores están muy correlacionados entre sí. No sesga los coeficientes, pero infla sus errores típicos: estimaciones inestables y variables aparentemente no significativas pese a un buen ajuste global. El factor de inflación de la varianza (VIF) la mide: VIFj = 1/(1 − Rj²), donde Rj² sale de regresar el predictor j sobre los demás. Valores muy altos, como por encima de 10 según una regla orientativa, alertan del problema.",
+     "vis": [
+      {
+       "h": 180,
+       "items": [
+        {
+         "c": "ac",
+         "f": "min(1/(1.0001-x),40)",
+         "k": "fn"
+        },
+        {
+         "a": "start",
+         "c": "or",
+         "k": "h",
+         "label": "VIF = 10",
+         "y": 10
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           0.9,
+           10
+          ]
+         ],
+         "k": "pts",
+         "r": 6
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        1
+       ],
+       "xl": "R² del predictor j con los demás",
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.5,
+         "0,5"
+        ],
+        [
+         0.9,
+         "0,9"
+        ]
+       ],
+       "y": [
+        0,
+        20
+       ],
+       "yt": [
+        1,
+        5,
+        10,
+        20
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "VIF_j=\\frac{1}{1-R_j^2}"
+      }
+     ]
+    },
+    {
+     "title": "Valores influyentes",
+     "body": "Un punto atípico en y tiene residuo grande; uno con palanca alta (leverage) está lejos del resto en el espacio de predictores. Es influyente si, al quitarlo, cambia notablemente el ajuste. La distancia de Cook combina ambas ideas y resume ese efecto. Ejemplo: un único piso de lujo con superficie enorme puede inclinar toda la recta. Conviene investigarlo, no eliminarlo automáticamente: puede ser un dato correcto e informativo.",
+     "vis": [
+      {
+       "h": 205,
+       "items": [
+        {
+         "c": "mu",
+         "d": [
+          [
+           40,
+           151.5612
+          ],
+          [
+           200,
+           308.6705
+          ]
+         ],
+         "dash": true,
+         "k": "line"
+        },
+        {
+         "c": "ac",
+         "d": [
+          [
+           40,
+           179.1043
+          ],
+          [
+           200,
+           210.767
+          ]
+         ],
+         "k": "line"
+        },
+        {
+         "c": "bl",
+         "d": [
+          [
+           50,
+           169.099
+          ],
+          [
+           58,
+           162.932
+          ],
+          [
+           66,
+           178.723
+          ],
+          [
+           75,
+           181.271
+          ],
+          [
+           82,
+           186.788
+          ],
+          [
+           90,
+           203.168
+          ],
+          [
+           98,
+           215.221
+          ],
+          [
+           106,
+           214.777
+          ]
+         ],
+         "k": "pts",
+         "r": 4.5
+        },
+        {
+         "c": "rd",
+         "d": [
+          [
+           190,
+           190
+          ]
+         ],
+         "k": "pts",
+         "r": 7
+        },
+        {
+         "b": 1,
+         "c": "rd",
+         "k": "txt",
+         "s": "piso de lujo",
+         "x": 181,
+         "y": 171
+        },
+        {
+         "b": 1,
+         "c": "mu",
+         "k": "txt",
+         "s": "sin él",
+         "x": 150,
+         "y": 292
+        },
+        {
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "con él",
+         "x": 133,
+         "y": 176
+        }
+       ],
+       "t": "plot",
+       "x": [
+        40,
+        206
+       ],
+       "xl": "m²",
+       "xt": [
+        50,
+        100,
+        150,
+        200
+       ],
+       "y": [
+        120,
+        320
+       ],
+       "yl": "precio (ejemplo)"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "Falta de normalidad exclusivamente en las colas de y",
+      "Heterocedasticidad, es decir, varianza de los errores no constante",
+      "Autocorrelación positiva de los errores a lo largo del tiempo",
+      "Multicolinealidad severa entre los predictores del modelo"
+     ],
+     "q": "En un gráfico de residuos frente a valores ajustados aparece forma de embudo: la dispersión crece al aumentar el valor ajustado. ¿Qué sugiere?",
+     "why": "El embudo indica que la varianza de los residuos cambia con el nivel ajustado, lo que viola la homocedasticidad. Afecta a los errores típicos y a la inferencia."
+    },
+    {
+     "answer": 3,
+     "lvl": 2,
+     "options": [
+      "Hace que los residuos dejen de tener media cero",
+      "Sesga sistemáticamente todos los coeficientes estimados",
+      "Invalida el supuesto de linealidad de la relación media",
+      "Infla los errores típicos y vuelve inestables los coeficientes"
+     ],
+     "q": "¿Cuál es el principal efecto de la multicolinealidad en un modelo de regresión lineal?",
+     "why": "La multicolinealidad no introduce sesgo, pero aumenta la varianza de las estimaciones, lo que genera coeficientes inestables e intervalos más anchos."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "El estadístico F global de significación del modelo",
+      "La distancia de Cook asociada a esa observación",
+      "El factor de inflación de la varianza de cada predictor",
+      "El coeficiente de determinación R² del modelo completo"
+     ],
+     "q": "Un punto tiene palanca alta y un residuo grande. ¿Qué medida resume mejor su influencia sobre el ajuste?",
+     "why": "La distancia de Cook combina el tamaño del residuo y la palanca para medir cuánto cambiaría el modelo si se excluyera esa observación."
+    },
+    {
+     "answer": 10,
+     "lvl": 2,
+     "q": "Al explicar un predictor con los demás obtienes R² = 0,9. ¿Cuánto vale su VIF?",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "VIF = 1 ÷ (1 − R²) = 1 ÷ 0,1 = 10, un valor que ya suele considerarse alto."
+    },
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "La homocedasticidad",
+      "La normalidad",
+      "La linealidad"
+     ],
+     "q": "¿Qué supuesto falla según estos residuos?",
+     "vis": [
+      {
+       "h": 165,
+       "items": [
+        {
+         "c": "mu",
+         "k": "h",
+         "y": 0
+        },
+        {
+         "c": "rd",
+         "d": [
+          [
+           0.6,
+           2.5
+          ],
+          [
+           1.2,
+           1.6
+          ],
+          [
+           1.8,
+           1.3
+          ],
+          [
+           2.4,
+           0.3
+          ],
+          [
+           3,
+           0.1
+          ],
+          [
+           3.6,
+           -1
+          ],
+          [
+           4.2,
+           -1.1
+          ],
+          [
+           4.8,
+           -1.6
+          ],
+          [
+           5.4,
+           -1.3
+          ],
+          [
+           6,
+           -1.4
+          ],
+          [
+           6.6,
+           -0.7
+          ],
+          [
+           7.2,
+           -0.5
+          ],
+          [
+           7.8,
+           0.5
+          ],
+          [
+           8.4,
+           1
+          ],
+          [
+           9,
+           1.9
+          ],
+          [
+           9.5,
+           2.6
+          ]
+         ],
+         "k": "pts"
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        10
+       ],
+       "xl": "valor ajustado",
+       "xt": false,
+       "y": [
+        -3.2,
+        3.2
+       ],
+       "yl": "residuo"
+      }
+     ],
+     "why": "Los residuos dibujan una curva alrededor de cero: queda un patrón que la recta no recoge. Suele arreglarse con un término cuadrático o una transformación."
+    }
+   ]
+  },
+  {
+   "title": "Modelos lineales generalizados: logística y Poisson",
+   "goal": "Sabrás modelar respuestas binarias y de conteo mediante funciones de enlace.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Por qué salir de la regresión lineal",
+     "body": "Una regresión lineal asume una respuesta continua con varianza constante. Pero una respuesta binaria (compra o no compra) o un conteo (llamadas por hora) viola esos supuestos: las predicciones pueden salir fuera de rango y la varianza depende de la media. Los GLM resuelven esto con tres piezas: una distribución de la familia exponencial, un predictor lineal η = Xβ y una función de enlace g que conecta la media con η.",
+     "vis": [
+      {
+       "h": 180,
+       "items": [
+        {
+         "c": "rd",
+         "d": [
+          [
+           0,
+           -0.2365
+          ],
+          [
+           10,
+           1.1846
+          ]
+         ],
+         "dash": true,
+         "k": "line"
+        },
+        {
+         "c": "ac",
+         "f": "logistic(1.6*(x-5))",
+         "k": "fn"
+        },
+        {
+         "c": "mu",
+         "k": "h",
+         "y": 1
+        },
+        {
+         "c": "bl",
+         "d": [
+          [
+           3.11,
+           0
+          ],
+          [
+           1.546,
+           0
+          ],
+          [
+           5.876,
+           0
+          ],
+          [
+           0.576,
+           0
+          ],
+          [
+           1.95,
+           0
+          ],
+          [
+           3.295,
+           0
+          ],
+          [
+           0.172,
+           0
+          ],
+          [
+           0.929,
+           0
+          ],
+          [
+           4.796,
+           0
+          ],
+          [
+           4.703,
+           0
+          ],
+          [
+           3.822,
+           0
+          ],
+          [
+           9.411,
+           1
+          ],
+          [
+           8.533,
+           1
+          ],
+          [
+           5.793,
+           1
+          ],
+          [
+           7.869,
+           1
+          ],
+          [
+           6.04,
+           1
+          ],
+          [
+           8.499,
+           1
+          ],
+          [
+           6.309,
+           1
+          ],
+          [
+           4.919,
+           1
+          ],
+          [
+           9.259,
+           1
+          ],
+          [
+           8.142,
+           1
+          ],
+          [
+           8.468,
+           1
+          ]
+         ],
+         "k": "pts",
+         "r": 4
+        },
+        {
+         "b": 1,
+         "c": "rd",
+         "k": "txt",
+         "s": "la recta se sale",
+         "x": 7.2,
+         "y": 1.24
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        10
+       ],
+       "xt": false,
+       "y": [
+        -0.3,
+        1.45
+       ],
+       "yl": "compra (1) o no (0)",
+       "yt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         1,
+         "1"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "g\\big(E[Y]\\big)=\\eta=X\\beta"
+      }
+     ]
+    },
+    {
+     "title": "Regresión logística y el logit",
+     "body": "Para una respuesta binaria, Y ~ Bernoulli(p) y el enlace es el logit: log(p/(1−p)) = β₀ + β₁x. Así, p siempre queda entre 0 y 1. Los coeficientes se expresan en log-odds. Ejemplo: si β₁ = 0,7 para las horas de estudio, cada hora adicional multiplica los odds de aprobar por e^0,7 ≈ 2,01, es decir, los duplica aproximadamente.",
+     "vis": [
+      {
+       "h": 165,
+       "items": [
+        {
+         "c": "ac",
+         "f": "logistic(x)",
+         "k": "fn"
+        },
+        {
+         "c": "mu",
+         "k": "h",
+         "y": 0.5
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -6,
+        6
+       ],
+       "xl": "β₀ + β₁x",
+       "xt": false,
+       "y": [
+        0,
+        1.1
+       ],
+       "yl": "probabilidad p",
+       "yt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.5,
+         "0,5"
+        ],
+        [
+         1,
+         "1"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "\\log\\frac{p}{1-p}=\\beta_0+\\beta_1x\\qquad e^{0{,}7}\\approx \\textcolor{#C6F432}{2{,}01}"
+      }
+     ]
+    },
+    {
+     "title": "Interpretar odds ratios con cuidado",
+     "body": "El odds ratio e^β es multiplicativo sobre los odds, no sobre la probabilidad. El efecto en probabilidad depende del punto de partida: pasar de p = 0,01 a 0,02 y de 0,50 a 0,67 pueden corresponder al mismo odds ratio cercano a 2. Además, odds y riesgo relativo solo se parecen cuando el evento es raro. Para comunicar resultados, conviene calcular probabilidades predichas para casos concretos.",
+     "vis": [
+      {
+       "cap": "El mismo odds ratio, saltos muy distintos",
+       "head": [
+        "Probabilidad",
+        "Odds",
+        "Odds ratio"
+       ],
+       "hi": [
+        "0,2",
+        "1,2"
+       ],
+       "rows": [
+        [
+         "0,01 → 0,02",
+         "0,010 → 0,020",
+         "2,02"
+        ],
+        [
+         "0,50 → 0,67",
+         "1,00 → 2,03",
+         "2,03"
+        ]
+       ],
+       "t": "table"
+      },
+      {
+       "cs": [
+        "bl",
+        "ac"
+       ],
+       "d": [
+        [
+         "Desde 0,01",
+         1
+        ],
+        [
+         "Desde 0,50",
+         17
+        ]
+       ],
+       "horiz": true,
+       "t": "bars",
+       "unit": " puntos"
+      }
+     ]
+    },
+    {
+     "title": "Regresión de Poisson y enlace log",
+     "body": "Para conteos, Y ~ Poisson(μ) con enlace logarítmico: log(μ) = β₀ + β₁x. Esto garantiza μ > 0. Los coeficientes actúan de forma multiplicativa sobre la media: e^β es la razón de tasas. Ejemplo: si β₁ = 0,2 para un tratamiento, el número esperado de eventos se multiplica por e^0,2 ≈ 1,22, un 22 % más. Si los sujetos tienen distinta exposición, se añade un offset log(tiempo).",
+     "vis": [
+      {
+       "cs": [
+        "bl",
+        "ac"
+       ],
+       "d": [
+        [
+         "Control",
+         100
+        ],
+        [
+         "Tratamiento",
+         122
+        ]
+       ],
+       "h": 140,
+       "t": "bars",
+       "xl": "eventos esperados por cada 100"
+      },
+      {
+       "t": "formula",
+       "tex": "\\log\\mu=\\beta_0+\\beta_1x\\qquad e^{0{,}2}\\approx \\textcolor{#C6F432}{1{,}22}"
+      }
+     ]
+    },
+    {
+     "title": "Ajuste y diagnóstico en GLM",
+     "body": "Los GLM se estiman por máxima verosimilitud, normalmente con mínimos cuadrados reponderados iterativamente. Se compara el ajuste con la devianza, que sustituye a la suma de cuadrados. En Poisson, la media y la varianza son iguales; si los residuos muestran mayor variabilidad (sobredispersión), los errores estándar quedan subestimados. Entonces se recurre a quasi-Poisson o a una binomial negativa. En logística conviene revisar también la calibración de las probabilidades.",
+     "vis": [
+      {
+       "cap": "Sobredispersión: la varianza real supera a la de Poisson",
+       "h": 195,
+       "items": [
+        {
+         "c": "or",
+         "f": "(x+1)/9*(2/3)^x",
+         "k": "bars",
+         "op": 0.75
+        },
+        {
+         "c": "ac",
+         "f": "poisson(x,4)",
+         "k": "pts",
+         "r": 4.5
+        },
+        {
+         "c": "mu",
+         "k": "v",
+         "label": "media 4 en las dos",
+         "x": 4
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "Poisson (varianza 4)",
+         "x": 8.6,
+         "y": 0.145
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "or",
+         "k": "txt",
+         "s": "Bin. negativa (varianza 12)",
+         "x": 8.6,
+         "y": 0.115
+        }
+       ],
+       "t": "plot",
+       "x": [
+        -0.7,
+        16.7
+       ],
+       "xt": [
+        0,
+        4,
+        8,
+        12,
+        16
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 2,
+     "lvl": 2,
+     "options": [
+      "La probabilidad aumenta 0,5 puntos porcentuales",
+      "La probabilidad se multiplica por e^0,5",
+      "Los odds se multiplican por e^0,5",
+      "Los odds aumentan en 0,5 unidades"
+     ],
+     "q": "En una regresión logística, el coeficiente β₁ = 0,5 de una variable x indica que, al aumentar x una unidad:",
+     "why": "β es el cambio en log-odds por unidad de x, de modo que los odds se multiplican por e^β. El efecto sobre la probabilidad no es constante."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "Identidad",
+      "Logaritmo",
+      "Logit",
+      "Raíz cuadrada"
+     ],
+     "q": "¿Qué función de enlace canónica se usa en la regresión de Poisson?",
+     "why": "El enlace log asegura que la media μ sea positiva y hace que los efectos sean multiplicativos (razones de tasas)."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "Que el modelo ajusta perfectamente los datos",
+      "Sobredispersión y errores estándar subestimados",
+      "Infradispersión y errores estándar sobreestimados",
+      "Que el enlace logit sería más adecuado"
+     ],
+     "q": "Ajustas un modelo de Poisson y la devianza residual es mucho mayor que los grados de libertad. ¿Qué sugiere esto?",
+     "why": "Una devianza muy superior a los grados de libertad indica más variabilidad que la que permite Poisson, por lo que conviene usar quasi-Poisson o binomial negativa."
+    },
+    {
+     "answer": 3,
+     "lvl": 2,
+     "q": "Una probabilidad de 0,75, ¿a cuántos odds equivale?",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "Odds = p ÷ (1 − p) = 0,75 ÷ 0,25 = 3, es decir, 3 a 1."
+    },
+    {
+     "answer": 22,
+     "lvl": 3,
+     "q": "En una regresión de Poisson, β = 0,2. ¿En qué porcentaje aumenta el número esperado de eventos por cada unidad de x? Sin decimales.",
+     "t": "num",
+     "tol": 0.6,
+     "unit": "%",
+     "why": "El efecto es multiplicativo: e^0,2 ≈ 1,22, un 22 % más."
+    }
+   ]
+  },
+  {
+   "title": "Inferencia bayesiana: priors, posteriors y conjugadas",
+   "goal": "Sabrás actualizar creencias con datos y comparar el enfoque bayesiano con el frecuentista.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El teorema de Bayes en acción",
+     "body": "La inferencia bayesiana trata los parámetros como variables aleatorias con una distribución que refleja nuestra incertidumbre. Se actualiza con la fórmula: posterior ∝ verosimilitud × prior. Ejemplo: antes de ver datos creemos que la proporción de clientes que compran es probablemente baja; tras observar ventas reales, esa creencia se desplaza hacia lo que indican los datos. El resultado no es un único valor, sino una distribución completa sobre el parámetro.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "\\textcolor{#C6F432}{\\text{posterior}}\\;\\propto\\;\\textcolor{#FF8A4C}{\\text{verosimilitud}}\\times\\textcolor{#8FA9FF}{\\text{prior}}"
+      },
+      {
+       "h": 185,
+       "items": [
+        {
+         "at": 0.06,
+         "c": "bl",
+         "f": "beta(x,2,8)",
+         "k": "fn",
+         "label": "prior"
+        },
+        {
+         "at": 0.47,
+         "c": "or",
+         "f": "beta(x,8,14)",
+         "k": "fn",
+         "label": "datos"
+        },
+        {
+         "at": 0.28,
+         "c": "ac",
+         "f": "beta(x,9,21)",
+         "fill": [
+          0,
+          0.8
+         ],
+         "k": "fn",
+         "label": "posterior",
+         "op": 0.25
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        0.8
+       ],
+       "xl": "proporción de clientes que compran",
+       "xt": false
+      }
+     ]
+    },
+    {
+     "title": "Priors: informativos y débiles",
+     "body": "El prior codifica lo que sabemos antes de ver los datos. Un prior informativo incorpora conocimiento previo, por ejemplo estudios anteriores. Uno débilmente informativo solo descarta valores absurdos, como una tasa de conversión del 99 %. Un prior uniforme no siempre es 'neutral': depende de la parametrización. Con muchos datos, la verosimilitud domina y priors razonables distintos suelen dar posteriors parecidos. Conviene hacer un análisis de sensibilidad al prior elegido.",
+     "vis": [
+      {
+       "h": 190,
+       "items": [
+        {
+         "at": 0.34,
+         "c": "ac",
+         "f": "beta(x,20,60)",
+         "k": "fn",
+         "label": "informativo"
+        },
+        {
+         "at": 0.52,
+         "c": "or",
+         "f": "beta(x,1.5,4)",
+         "k": "fn",
+         "label": "débil"
+        },
+        {
+         "at": 0.86,
+         "c": "bl",
+         "f": "beta(x,1,1)",
+         "k": "fn",
+         "label": "uniforme"
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        1
+       ],
+       "xl": "tasa de conversión",
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.25,
+         "0,25"
+        ],
+        [
+         0.5,
+         "0,5"
+        ],
+        [
+         1,
+         "1"
+        ]
+       ],
+       "y": [
+        0,
+        9.5
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Conjugadas: beta-binomial",
+     "body": "Un prior es conjugado si el posterior pertenece a la misma familia. Con datos binomiales y prior Beta(a, b), tras observar k éxitos en n ensayos el posterior es Beta(a + k, b + n − k). Ejemplo: con Beta(2, 8) y 7 éxitos en 20 ensayos, el posterior es Beta(9, 21), cuya media es 9/30 = 0,30. Los parámetros del prior actúan como 'éxitos y fracasos previos' imaginarios.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "\\text{Beta}(2,8)\\ \\xrightarrow{\\;7\\text{ de }20\\;}\\ \\textcolor{#C6F432}{\\text{Beta}(9,21)}"
+      },
+      {
+       "h": 165,
+       "items": [
+        {
+         "at": 0.07,
+         "c": "bl",
+         "f": "beta(x,2,8)",
+         "k": "fn",
+         "label": "Beta(2, 8)"
+        },
+        {
+         "at": 0.4,
+         "c": "ac",
+         "f": "beta(x,9,21)",
+         "fill": [
+          0,
+          0.8
+         ],
+         "k": "fn",
+         "label": "",
+         "op": 0.25
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "Beta(9, 21)",
+         "x": 0.45,
+         "y": 3.2
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "x": 0.3
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        0.8
+       ],
+       "xt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.3,
+         "media 0,30"
+        ],
+        [
+         0.6,
+         "0,6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Resumir el posterior",
+     "body": "Del posterior se obtienen estimaciones puntuales: la media, la mediana o la moda (estimador MAP). Para cuantificar incertidumbre se usa el intervalo de credibilidad: un intervalo del 95 % contiene el parámetro con probabilidad 0,95 según el modelo y el prior. También se calculan probabilidades directas, como P(θ > 0,25 | datos). Cuando no hay forma cerrada se recurre a métodos computacionales como MCMC, que generan muestras del posterior.",
+     "vis": [
+      {
+       "h": 190,
+       "items": [
+        {
+         "c": "ac",
+         "f": "beta(x,9,21)",
+         "fill": [
+          0.153,
+          0.472
+         ],
+         "k": "fn",
+         "op": 0.4
+        },
+        {
+         "a": "start",
+         "c": "or",
+         "k": "v",
+         "label": "media 0,30",
+         "up": 2,
+         "x": 0.3
+        },
+        {
+         "a": "end",
+         "c": "bl",
+         "k": "v",
+         "label": "MAP 0,29",
+         "up": 2,
+         "x": 0.2857
+        },
+        {
+         "b": 1,
+         "c": "ink",
+         "k": "txt",
+         "s": "95 %",
+         "x": 0.295,
+         "y": 1.9
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        0.7
+       ],
+       "xl": "intervalo de credibilidad",
+       "xt": [
+        [
+         0.153,
+         "0,15"
+        ],
+        [
+         0.472,
+         "0,47"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Bayesiano frente a frecuentista",
+     "body": "El frecuentista considera el parámetro fijo y los datos aleatorios; la probabilidad describe la frecuencia a largo plazo de un procedimiento. El bayesiano considera el parámetro incierto y condiciona en los datos observados; la probabilidad expresa grado de creencia. El enfoque bayesiano responde directamente '¿qué probabilidad hay de que θ esté en este rango?', pero exige elegir un prior. Con mucha información y priors débiles, ambos enfoques suelen coincidir numéricamente.",
+     "vis": [
+      {
+       "d": [
+        [
+         "Frecuentista",
+         "θ es fijo",
+         "Los datos son aleatorios",
+         "Probabilidad = frecuencia a largo plazo",
+         "Intervalo de confianza"
+        ],
+        [
+         "Bayesiano",
+         "θ es incierto",
+         "Se condiciona en los datos",
+         "Probabilidad = grado de creencia",
+         "Intervalo de credibilidad"
+        ]
+       ],
+       "t": "cmp"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "Beta(7, 8)",
+      "Beta(7, 13)",
+      "Beta(2, 3)",
+      "Beta(5, 5)"
+     ],
+     "q": "Con un prior Beta(2, 3) y 5 éxitos en 10 ensayos binomiales, ¿cuál es el posterior?",
+     "why": "El posterior es Beta(a + k, b + n − k) = Beta(2 + 5, 3 + 5) = Beta(7, 8)."
+    },
+    {
+     "answer": 3,
+     "lvl": 2,
+     "options": [
+      "Es siempre idéntico al intervalo de confianza con cualquier prior",
+      "Se calcula sin necesidad de especificar ningún prior",
+      "Cubre el parámetro en el 95 % de las muestras que se obtendrían al repetir el estudio",
+      "Da la probabilidad 0,95 de contener el parámetro, dados el modelo, el prior y los datos"
+     ],
+     "q": "¿Qué distingue a un intervalo de credibilidad del 95 % bayesiano?",
+     "why": "El intervalo de credibilidad es una afirmación probabilística sobre el parámetro condicionada en los datos observados y en el prior."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "El posterior se vuelve idéntico al prior",
+      "La verosimilitud domina y el posterior depende poco del prior",
+      "El parámetro pasa a ser una constante conocida y deja de haber incertidumbre",
+      "El posterior deja de ser una distribución válida"
+     ],
+     "q": "Si el tamaño muestral crece mucho y el prior es débilmente informativo, ¿qué suele ocurrir?",
+     "why": "Al acumular datos, la verosimilitud pesa más que el prior y priors razonables distintos convergen a posteriors similares."
+    },
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "La verde",
+      "La naranja",
+      "La azul"
+     ],
+     "q": "¿Cuál de las tres curvas es el posterior?",
+     "vis": [
+      {
+       "h": 170,
+       "items": [
+        {
+         "c": "bl",
+         "f": "beta(x,2,8)",
+         "k": "fn"
+        },
+        {
+         "c": "or",
+         "f": "beta(x,8,14)",
+         "k": "fn"
+        },
+        {
+         "c": "ac",
+         "f": "beta(x,9,21)",
+         "fill": [
+          0,
+          0.8
+         ],
+         "k": "fn",
+         "op": 0.25
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        0.8
+       ],
+       "xt": false
+      }
+     ],
+     "why": "El posterior queda entre el prior (azul) y los datos (naranja), y es más estrecho porque suma la información de los dos."
+    },
+    {
+     "answer": 0.67,
+     "lvl": 3,
+     "q": "Prior Beta(1, 1) y 7 éxitos en 10 ensayos. ¿Cuál es la media del posterior? Da dos decimales.",
+     "t": "num",
+     "tol": 0.006,
+     "unit": "",
+     "why": "El posterior es Beta(8, 4), y su media es 8 ÷ 12 ≈ 0,67. Queda algo por debajo del 0,7 observado porque el prior tira hacia 0,5."
+    }
+   ]
+  },
+  {
+   "title": "Remuestreo: bootstrap y validación cruzada",
+   "goal": "Sabrás estimar incertidumbre y error predictivo sin depender de supuestos paramétricos fuertes.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "La idea del remuestreo",
+     "body": "Si no conoces la distribución de un estimador, usa los propios datos como sustituto de la población. Remuestrear consiste en generar muchas muestras nuevas a partir de la muestra observada y recalcular el estadístico en cada una. Así aproximas su variabilidad sin fórmulas cerradas ni supuestos paramétricos fuertes. Es especialmente útil con medianas, cocientes, percentiles o estadísticos complejos, donde la teoría asintótica es difícil o poco fiable.",
+     "vis": [
+      {
+       "cap": "En verde, los datos que salieron repetidos",
+       "rows": [
+        {
+         "d": [
+          3,
+          5,
+          7,
+          9
+         ],
+         "hi": [],
+         "name": "Muestra original",
+         "note": "media 6"
+        },
+        {
+         "d": [
+          5,
+          5,
+          9,
+          3
+         ],
+         "hi": [
+          0,
+          1
+         ],
+         "name": "Remuestra 1",
+         "note": "media 5,5"
+        },
+        {
+         "d": [
+          7,
+          9,
+          9,
+          3
+         ],
+         "hi": [
+          1,
+          2
+         ],
+         "name": "Remuestra 2",
+         "note": "media 7"
+        },
+        {
+         "d": [
+          3,
+          5,
+          3,
+          7
+         ],
+         "hi": [
+          0,
+          2
+         ],
+         "name": "Remuestra 3",
+         "note": "media 4,5"
+        }
+       ],
+       "t": "nums"
+      }
+     ]
+    },
+    {
+     "title": "Bootstrap no paramétrico",
+     "body": "Con una muestra de tamaño n, extraes n observaciones con reemplazo, calculas el estadístico y repites B veces (por ejemplo, 2000 o más). La desviación típica de las B réplicas estima el error estándar. Ejemplo: para la mediana de 50 tiempos de espera, remuestreas 2000 veces y observas cuánto varía la mediana. Los percentiles 2,5 y 97,5 de esas réplicas dan un intervalo percentil.",
+     "vis": [
+      {
+       "cap": "2.000 remuestras simuladas de 50 tiempos de espera",
+       "h": 195,
+       "items": [
+        {
+         "c": "ac",
+         "d": [
+          [
+           5.25,
+           3
+          ],
+          [
+           5.75,
+           6
+          ],
+          [
+           6.25,
+           20
+          ],
+          [
+           6.75,
+           26
+          ],
+          [
+           7.25,
+           35
+          ],
+          [
+           7.75,
+           336
+          ],
+          [
+           8.25,
+           482
+          ],
+          [
+           8.75,
+           399
+          ],
+          [
+           9.25,
+           400
+          ],
+          [
+           9.75,
+           206
+          ],
+          [
+           10.25,
+           69
+          ],
+          [
+           10.75,
+           14
+          ],
+          [
+           11.25,
+           4
+          ],
+          [
+           11.75,
+           0
+          ]
+         ],
+         "hi": [
+          6.75,
+          7.25,
+          7.75,
+          8.25,
+          8.75,
+          9.25,
+          9.75,
+          10.25
+         ],
+         "k": "bars",
+         "step": 0.5,
+         "tight": true
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "label": "2,5 %",
+         "up": 2,
+         "x": 6.95
+        },
+        {
+         "c": "or",
+         "k": "v",
+         "label": "97,5 %",
+         "up": 2,
+         "x": 10.3
+        }
+       ],
+       "t": "plot",
+       "x": [
+        5,
+        12
+       ],
+       "xl": "mediana de cada remuestra (minutos)"
+      }
+     ]
+    },
+    {
+     "title": "Cuándo falla el bootstrap",
+     "body": "El bootstrap no es magia: depende de que la muestra represente bien a la población. Funciona mal con muestras muy pequeñas, con estadísticos extremos como el máximo o el mínimo, y con distribuciones de colas muy pesadas. Tampoco respeta la dependencia: si tus datos son series temporales o están agrupados, remuestrear observaciones sueltas rompe la estructura y subestima la incertidumbre. Hay variantes por bloques o por clústeres para esos casos.",
+     "vis": [
+      {
+       "cap": "Simulación: el máximo se repite casi siempre; no refleja la incertidumbre",
+       "d": [
+        [
+         "14,3",
+         1
+        ],
+        [
+         "14,8",
+         3
+        ],
+        [
+         "19,5",
+         8
+        ],
+        [
+         "21,1",
+         24
+        ],
+        [
+         "22,1",
+         64
+        ]
+       ],
+       "h": 160,
+       "hi": [
+        4
+       ],
+       "t": "bars",
+       "unit": " %",
+       "xl": "máximo de cada remuestra"
+      }
+     ]
+    },
+    {
+     "title": "Validación cruzada k-fold",
+     "body": "Evaluar un modelo con los mismos datos con que se ajustó es demasiado optimista. En la validación cruzada k-fold divides los datos en k partes, entrenas con k-1 y validas en la restante, rotando k veces. El promedio de los errores estima el error predictivo fuera de muestra. Valores habituales son k=5 o k=10. El caso extremo, k=n, es la validación dejando uno fuera (leave-one-out).",
+     "vis": [
+      {
+       "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 146\" font-family=\"-apple-system,Inter,Arial,sans-serif\" font-size=\"12\" text-anchor=\"middle\"><text x=\"28\" y=\"27\" fill=\"#B9BCC5\" font-size=\"11\">Vuelta 1</text><rect x=\"60\" y=\"12\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#C6F432\"/><text x=\"85.5\" y=\"27\" fill=\"#0E0F13\" font-size=\"11\" font-weight=\"600\">validar</text><rect x=\"115\" y=\"12\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"140.5\" y=\"27\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"170\" y=\"12\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"195.5\" y=\"27\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"225\" y=\"12\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"250.5\" y=\"27\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"280\" y=\"12\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"305.5\" y=\"27\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><text x=\"28\" y=\"53\" fill=\"#B9BCC5\" font-size=\"11\">Vuelta 2</text><rect x=\"60\" y=\"38\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"85.5\" y=\"53\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"115\" y=\"38\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#C6F432\"/><text x=\"140.5\" y=\"53\" fill=\"#0E0F13\" font-size=\"11\" font-weight=\"600\">validar</text><rect x=\"170\" y=\"38\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"195.5\" y=\"53\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"225\" y=\"38\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"250.5\" y=\"53\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"280\" y=\"38\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"305.5\" y=\"53\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><text x=\"28\" y=\"79\" fill=\"#B9BCC5\" font-size=\"11\">Vuelta 3</text><rect x=\"60\" y=\"64\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"85.5\" y=\"79\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"115\" y=\"64\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"140.5\" y=\"79\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"170\" y=\"64\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#C6F432\"/><text x=\"195.5\" y=\"79\" fill=\"#0E0F13\" font-size=\"11\" font-weight=\"600\">validar</text><rect x=\"225\" y=\"64\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"250.5\" y=\"79\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"280\" y=\"64\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"305.5\" y=\"79\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><text x=\"28\" y=\"105\" fill=\"#B9BCC5\" font-size=\"11\">Vuelta 4</text><rect x=\"60\" y=\"90\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"85.5\" y=\"105\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"115\" y=\"90\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"140.5\" y=\"105\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"170\" y=\"90\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"195.5\" y=\"105\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"225\" y=\"90\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#C6F432\"/><text x=\"250.5\" y=\"105\" fill=\"#0E0F13\" font-size=\"11\" font-weight=\"600\">validar</text><rect x=\"280\" y=\"90\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"305.5\" y=\"105\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><text x=\"28\" y=\"131\" fill=\"#B9BCC5\" font-size=\"11\">Vuelta 5</text><rect x=\"60\" y=\"116\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"85.5\" y=\"131\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"115\" y=\"116\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"140.5\" y=\"131\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"170\" y=\"116\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"195.5\" y=\"131\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"225\" y=\"116\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#2F333E\"/><text x=\"250.5\" y=\"131\" fill=\"#A2A5AE\" font-size=\"11\">entrenar</text><rect x=\"280\" y=\"116\" width=\"51\" height=\"21\" rx=\"5\" fill=\"#C6F432\"/><text x=\"305.5\" y=\"131\" fill=\"#0E0F13\" font-size=\"11\" font-weight=\"600\">validar</text></svg>",
+       "t": "svg"
+      },
+      {
+       "t": "formula",
+       "tex": "\\text{Error}=\\frac1k\\sum_{i=1}^{k}\\text{Error}_i"
+      }
+     ]
+    },
+    {
+     "title": "Errores típicos al validar",
+     "body": "La fuga de información es el fallo más grave: si estandarizas, seleccionas variables o ajustas hiperparámetros usando todos los datos antes de dividir, la estimación del error queda sesgada a la baja. Todo el preprocesado debe repetirse dentro de cada pliegue. Con clases desbalanceadas conviene estratificar los pliegues, y con datos temporales hay que respetar el orden, entrenando siempre con el pasado y validando con el futuro.",
+     "vis": [
+      {
+       "d": [
+        [
+         "Mal",
+         "1. Estandarizar con todos los datos",
+         "2. Dividir en pliegues",
+         "3. Validar",
+         "Error demasiado bajo"
+        ],
+        [
+         "Bien",
+         "1. Dividir en pliegues",
+         "2. Estandarizar solo con entrenamiento",
+         "3. Validar",
+         "Error realista"
+        ]
+       ],
+       "t": "cmp"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "Extrayendo n observaciones de la muestra original sin reemplazo",
+      "Extrayendo n observaciones de la muestra original con reemplazo",
+      "Eliminando una observación distinta en cada réplica",
+      "Simulando datos desde una normal con la media muestral"
+     ],
+     "q": "En el bootstrap no paramétrico, ¿cómo se genera cada muestra remuestreada?",
+     "why": "Cada remuestra tiene el mismo tamaño n que la original y se obtiene con reemplazo, de modo que algunas observaciones se repiten y otras no aparecen."
+    },
+    {
+     "answer": 3,
+     "lvl": 2,
+     "options": [
+      "El sesgo del estimador de máxima verosimilitud",
+      "El error estándar de la media muestral",
+      "La potencia del contraste de hipótesis",
+      "El error predictivo del modelo en datos no vistos"
+     ],
+     "q": "¿Qué estima principalmente la validación cruzada k-fold?",
+     "why": "Al validar siempre en datos que no se usaron para entrenar, el promedio de errores aproxima el rendimiento fuera de muestra."
+    },
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "Hay fuga de información y el error se subestima",
+      "Aumenta la varianza del bootstrap",
+      "Obliga a usar leave-one-out en lugar de k-fold",
+      "Impide usar más de cinco pliegues"
+     ],
+     "q": "Estandarizas todas las variables con la media y desviación de todo el conjunto y después haces validación cruzada. ¿Cuál es el problema?",
+     "why": "El preprocesado ha usado información de los pliegues de validación; debe ajustarse solo con los datos de entrenamiento de cada pliegue."
+    },
+    {
+     "items": [
+      "Partir de la muestra original",
+      "Extraer una remuestra con reemplazo",
+      "Calcular el estadístico en la remuestra",
+      "Repetirlo miles de veces",
+      "Usar la distribución de los resultados"
+     ],
+     "lvl": 1,
+     "q": "Ordena los pasos del bootstrap.",
+     "t": "order",
+     "why": "La variación entre remuestras imita la que habría entre muestras reales, y de ahí salen el error típico y los intervalos."
+    },
+    {
+     "answer": 160,
+     "lvl": 2,
+     "q": "Con 200 observaciones y validación cruzada de 5 pliegues, ¿con cuántas entrenas en cada vuelta?",
+     "t": "num",
+     "tol": 0,
+     "unit": "",
+     "why": "Cada pliegue tiene 40 observaciones. Uno se reserva para validar y se entrena con los otros cuatro: 160."
+    }
+   ]
+  },
+  {
+   "title": "Comparaciones múltiples y control de falsos descubrimientos",
+   "goal": "Sabrás aplicar Bonferroni y Benjamini-Hochberg para evitar conclusiones espurias al hacer muchos contrastes.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El problema de muchos contrastes",
+     "body": "Si realizas un contraste con α = 0,05, aceptas un 5 % de falsos positivos. Pero si haces 20 contrastes independientes con todas las hipótesis nulas ciertas, la probabilidad de al menos un falso positivo es 1 − 0,95^20 ≈ 0,64. Cuantas más pruebas, más hallazgos «significativos» aparecen por puro azar. Esto ocurre al comparar muchos grupos, variables o genes, y genera conclusiones espurias si no se corrige.",
+     "vis": [
+      {
+       "h": 190,
+       "items": [
+        {
+         "c": "ac",
+         "f": "1-0.95^x",
+         "k": "fn"
+        },
+        {
+         "c": "or",
+         "d": [
+          [
+           20,
+           0.641
+          ]
+         ],
+         "k": "pts",
+         "r": 6
+        },
+        {
+         "a": "start",
+         "b": 1,
+         "c": "or",
+         "k": "txt",
+         "s": "20 pruebas: 0,64",
+         "x": 22,
+         "y": 0.55
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0,
+        60
+       ],
+       "xl": "número de contrastes",
+       "xt": [
+        0,
+        20,
+        40,
+        60
+       ],
+       "y": [
+        0,
+        1.1
+       ],
+       "yl": "P(algún falso positivo)",
+       "yt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.5,
+         "0,5"
+        ],
+        [
+         1,
+         "1"
+        ]
+       ]
+      },
+      {
+       "t": "formula",
+       "tex": "1-0{,}95^{20}\\approx \\textcolor{#C6F432}{0{,}64}"
+      }
+     ]
+    },
+    {
+     "title": "FWER frente a FDR",
+     "body": "Hay dos formas de medir el error global. La FWER (tasa de error por familia) es la probabilidad de cometer al menos un falso positivo; es muy estricta. La FDR (tasa de falsos descubrimientos) es la proporción esperada de falsos positivos entre los rechazos. Si declaras 100 hallazgos y controlas la FDR al 5 %, esperas unos 5 falsos de media. La FDR es más permisiva y gana potencia con miles de pruebas.",
+     "vis": [
+      {
+       "c": "rd",
+       "cols": 20,
+       "hi": [
+        7,
+        33,
+        52,
+        68,
+        91
+       ],
+       "n": 100,
+       "t": "dots",
+       "title": "100 hallazgos con FDR del 5 %: unos 5 falsos"
+      },
+      {
+       "head": [
+        "FWER",
+        "FDR"
+       ],
+       "rows": [
+        [
+         "P(al menos un falso positivo)",
+         "Proporción de falsos entre los hallazgos"
+        ],
+        [
+         "Muy estricta",
+         "Más permisiva"
+        ]
+       ],
+       "t": "table"
+      }
+     ]
+    },
+    {
+     "title": "Bonferroni: simple y conservador",
+     "body": "Para controlar la FWER en α con m contrastes, rechaza solo si p ≤ α/m. Con 50 contrastes y α = 0,05, el umbral es 0,001. Equivalentemente, multiplica cada p-valor por m (con tope en 1). Funciona sin suponer independencia, pero pierde mucha potencia cuando m es grande: puedes pasar por alto efectos reales. Es ideal con pocas pruebas y cuando un solo falso positivo resulta costoso.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "p\\le\\frac{\\alpha}{m}=\\frac{0{,}05}{50}=\\textcolor{#C6F432}{0{,}001}"
+      },
+      {
+       "cap": "Probabilidad de algún falso positivo en 50 pruebas independientes",
+       "cs": [
+        "rd",
+        "ac"
+       ],
+       "d": [
+        [
+         "Sin corregir",
+         92.3
+        ],
+        [
+         "Bonferroni",
+         4.9
+        ]
+       ],
+       "horiz": true,
+       "t": "bars",
+       "unit": " %"
+      }
+     ]
+    },
+    {
+     "title": "Benjamini-Hochberg paso a paso",
+     "body": "Controla la FDR al nivel q. Ordena los m p-valores de menor a mayor: p(1) ≤ … ≤ p(m). Busca el mayor k tal que p(k) ≤ (k/m)·q. Rechaza las hipótesis desde la 1 hasta la k. Ejemplo: m = 10, q = 0,05; el umbral del 3.º es 0,015 y el del 10.º es 0,05. Garantiza el control con pruebas independientes o con ciertas formas de dependencia positiva.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "p_{(k)}\\le\\frac{k}{m}\\,q"
+      },
+      {
+       "h": 190,
+       "items": [
+        {
+         "c": "or",
+         "d": [
+          [
+           0.5,
+           0.0025
+          ],
+          [
+           6.6,
+           0.033
+          ]
+         ],
+         "k": "line"
+        },
+        {
+         "c": "ac",
+         "d": [
+          [
+           1,
+           0.001
+          ],
+          [
+           2,
+           0.008
+          ],
+          [
+           3,
+           0.012
+          ],
+          [
+           4,
+           0.019
+          ]
+         ],
+         "k": "pts",
+         "r": 6
+        },
+        {
+         "c": "mu",
+         "d": [
+          [
+           5,
+           0.03
+          ],
+          [
+           6,
+           0.041
+          ]
+         ],
+         "k": "pts",
+         "r": 6
+        },
+        {
+         "b": 1,
+         "c": "or",
+         "k": "txt",
+         "s": "(k/m)·q",
+         "x": 6.1,
+         "y": 0.026
+        },
+        {
+         "b": 1,
+         "c": "ac",
+         "k": "txt",
+         "s": "se rechazan",
+         "x": 2.4,
+         "y": 0.026
+        },
+        {
+         "b": 1,
+         "c": "mu",
+         "k": "txt",
+         "s": "no se rechazan",
+         "x": 4.9,
+         "y": 0.0385
+        }
+       ],
+       "t": "plot",
+       "x": [
+        0.5,
+        6.6
+       ],
+       "xl": "posición k del p-valor (m = 10, q = 0,05)",
+       "xt": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "y": [
+        0,
+        0.046
+       ],
+       "yt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         0.02,
+         "0,02"
+        ],
+        [
+         0.04,
+         "0,04"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Cómo elegir y comunicar",
+     "body": "Elige según el coste del error. Si buscas confirmar unas pocas hipótesis decisivas, usa Bonferroni u otro control de la FWER. Si exploras miles de candidatos y luego los validarás, Benjamini-Hochberg suele ser mejor. Declara siempre cuántos contrastes hiciste y qué corrección aplicaste. Ocultar las pruebas que no salieron significativas es una forma de sesgo que ninguna corrección arregla.",
+     "vis": [
+      {
+       "end": "Declara cuántas pruebas hiciste",
+       "kids": [
+        {
+         "e": "pocas hipótesis decisivas",
+         "kids": [
+          "controla la FWER"
+         ],
+         "s": "Bonferroni"
+        },
+        {
+         "e": "explorar miles",
+         "kids": [
+          "controla la FDR"
+         ],
+         "s": "Benjamini-Hochberg"
+        }
+       ],
+       "root": "¿Qué buscas?",
+       "t": "tree"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "lvl": 2,
+     "options": [
+      "0,002",
+      "0,0125",
+      "0,05",
+      "0,01"
+     ],
+     "q": "Con 25 contrastes y α = 0,05, ¿cuál es el umbral de Bonferroni para cada p-valor?",
+     "why": "Bonferroni divide α entre m: 0,05/25 = 0,002."
+    },
+    {
+     "answer": 1,
+     "lvl": 2,
+     "options": [
+      "La probabilidad de cometer al menos un falso positivo entre todos los contrastes",
+      "La proporción esperada de falsos positivos entre los rechazos",
+      "La potencia de cada contraste individual",
+      "El tamaño del efecto de las hipótesis rechazadas"
+     ],
+     "q": "¿Qué controla el procedimiento de Benjamini-Hochberg?",
+     "why": "Benjamini-Hochberg controla la FDR, es decir, la proporción esperada de falsos descubrimientos entre las hipótesis rechazadas."
+    },
+    {
+     "answer": 3,
+     "lvl": 2,
+     "options": [
+      "No corregir, porque luego se validará",
+      "Quedarse solo con el menor p-valor",
+      "Bonferroni, para evitar cualquier falso positivo",
+      "Benjamini-Hochberg, para conservar más potencia"
+     ],
+     "q": "Exploras 5000 variables en busca de candidatas para un estudio posterior. ¿Qué enfoque suele convenir más?",
+     "why": "En exploraciones masivas, controlar la FDR con Benjamini-Hochberg mantiene más potencia que Bonferroni y tolera algunos falsos positivos."
+    },
+    {
+     "items": [
+      "Ordenar los p-valores de menor a mayor",
+      "Calcular el umbral (k/m)·q de cada uno",
+      "Buscar el mayor k cuyo p-valor no lo supera",
+      "Rechazar esa hipótesis y todas las anteriores"
+     ],
+     "lvl": 2,
+     "q": "Ordena los pasos del método de Benjamini-Hochberg.",
+     "t": "order",
+     "why": "Se rechazan todas hasta ese k, aunque alguna intermedia quedara por encima de su propio umbral."
+    },
+    {
+     "answer": 64,
+     "lvl": 3,
+     "q": "Haces 20 contrastes independientes con α = 0,05 y todas las H0 son ciertas. ¿Qué probabilidad hay de al menos un falso positivo? Sin decimales.",
+     "t": "num",
+     "tol": 0.6,
+     "unit": "%",
+     "why": "1 − 0,95²⁰ ≈ 1 − 0,36 = 0,64: lo raro sería no encontrar nada."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+privado/
+sitio/
+node_modules/
+pruebas/test-results/
+pruebas/test-sitio/
+pruebas/playwright-report/

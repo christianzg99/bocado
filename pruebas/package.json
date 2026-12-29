@@ -1,0 +1,6 @@
+{
+  "name": "bocado-pruebas",
+  "private": true,
+  "scripts": { "test": "node --test nucleo.test.js && playwright test" },
+  "devDependencies": { "@playwright/test": "^1.66.1" }
+}

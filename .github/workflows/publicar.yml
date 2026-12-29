@@ -1,0 +1,51 @@
+# main: revisa y publica.  claude/**: si solo trae temas y están bien, los une a main y publica.
+name: Publicar
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unir-temas:
+    if: startsWith(github.ref, 'refs/heads/claude/')
+    runs-on: ubuntu-latest
+    concurrency: { group: unir-temas, cancel-in-progress: false }
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Mirar qué trae la rama
+        id: rama
+        run: |
+          otros=$(git diff --name-status origin/main...HEAD | grep -vE '^[AM][[:space:]]+temas/[a-z0-9-]+\.json$' || true)
+          cambios=$(git diff --name-only origin/main...HEAD | wc -l)
+          if [ -n "$otros" ] || [ "$cambios" -eq 0 ]; then echo "Trae más que temas: se queda en la rama para revisarla."; echo "unir=no" >> "$GITHUB_OUTPUT"; else echo "unir=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Unir a main y publicar
+        if: steps.rama.outputs.unir == 'si'
+        env: { GH_TOKEN: "${{ github.token }}", RAMA: "${{ github.ref_name }}" }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout main && git pull --ff-only
+          git merge --no-commit --no-ff "origin/$RAMA"
+          BASE=origin/main node herramientas/revisar.js
+          git commit -m "Temas nuevos desde $RAMA" && git push origin main
+          gh workflow run publicar.yml --ref main
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: { group: pages, cancel-in-progress: true }
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.web.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node herramientas/revisar.js && node --test pruebas/nucleo.test.js && node herramientas/construir.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: sitio, include-hidden-files: true }
+      - id: web
+        uses: actions/deploy-pages@v5
