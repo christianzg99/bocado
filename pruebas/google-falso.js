@@ -10,7 +10,7 @@ function crearScript() {
     HUELLA: createHash("sha256").update(CLAVE).digest("hex"),
     ScriptApp: { getOAuthToken: () => "t" },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props.get(k) ?? null, setProperty: (k, v) => props.set(k, v) }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props.get(k) ?? null, setProperty: (k, v) => props.set(k, v), deleteProperty: k => props.delete(k), getProperties: () => Object.fromEntries(props) }) },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: t => ({ t, setMimeType() { return this; } }) },
     Utilities: {
       formatDate: (d, z, f) => { const p = Object.fromEntries(new Intl.DateTimeFormat("sv", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(hoy.v || d).map(x => [x.type, x.value])); return f.replace("yyyy", p.year).replace("MM", p.month).replace("dd", p.day).replace("HH", p.hour).replace("mm", p.minute).replace("ss", p.second); },
@@ -55,6 +55,6 @@ async function arrancar() {
   const origenGoogle = await oir(google);
   // Cambia las direcciones de Google por las de mentira en una copia de la app
   const retocar = dir => { for (const f of ["index.html", "drive.js"]) { const r = path.join(dir, f); fs.writeFileSync(r, fs.readFileSync(r, "utf8").replaceAll("https://script.google.com", origenGoogle).replaceAll("https://script.googleusercontent.com", origenContenido)); } };
-  return { script, estado, retocar, codigo: `BC1.${ID}.${CLAVE}`, cerrar: () => [google, contenido].forEach(s => { s.closeAllConnections(); s.close(); }) };
+  return { script, estado, retocar, origen: origenGoogle, codigo: `BC1.${ID}.${CLAVE}`, cerrar: () => [google, contenido].forEach(s => { s.closeAllConnections(); s.close(); }) };
 }
 module.exports = { crearScript, arrancar, CLAVE, ID };

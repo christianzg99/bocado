@@ -11,6 +11,7 @@ var SUBIDA = "https://www.googleapis.com/upload/drive/v3/files";
 var CARPETA = "application/vnd.google-apps.folder", JSONM = "application/json";
 var DIARIA = /^\d{4}-\d\d-\d\d\.json$/;
 var PARTES = ["progreso", "dias"];
+var ENCENDIDO = 180000, MIRANDO = 300000, DIA = 86400000, MAX_TRABAJOS = 20;
 
 function doGet() { return salida_({ ok: true, app: "Bocado" }); }
 
@@ -22,7 +23,8 @@ function doPost(e) {
     p = JSON.parse(cuerpo);
   } catch (err) { return salida_({ ok: false, error: "peticion" }); }
   if (!p || !claveBuena_(p.clave)) return salida_({ ok: false, error: "clave" });
-  var acciones = { leer: leer_, guardar: guardar_, copias: copias_, copia: copia_ };
+  var acciones = { leer: leer_, guardar: guardar_, copias: copias_, copia: copia_,
+    encargar: encargar_, trabajos: trabajos_, cancelar: cancelar_, turno: turno_, avance: avance_ };
   if (!Object.prototype.hasOwnProperty.call(acciones, p.accion)) return salida_({ ok: false, error: "accion" });
   try { return salida_(conCerrojo_(function () { return acciones[p.accion](p); })); }
   catch (err) {
@@ -63,6 +65,87 @@ function copias_() {
 function copia_(p) {
   var f = lista_().filter(function (f) { return f.id === p.id; })[0];
   return f ? { ok: true, datos: pedir_("get", API + "/" + f.id + "?alt=media") } : { ok: false, error: "copia" };
+}
+
+// ---------- buzón entre la app y el ordenador ----------
+// Cada encargo es una propiedad del script («T_» y su número). No toca datos.json.
+// La app usa encargar, trabajos y cancelar; el ordenador, turno y avance, que además dicen que está encendido.
+
+function encargar_(p) {
+  var t = trabajoValido_(p.trabajo), props = PropertiesService.getScriptProperties();
+  if (!t) return { ok: false, error: "trabajo" };
+  var hay = leerTrabajo_(props, t.id);
+  if (hay && hay.estado !== "error") return { ok: true, encendido: encendido_(props), trabajo: hay }; // el mismo envío, repetido
+  if (!encendido_(props)) return { ok: true, encendido: false };
+  if (!hay && todos_(props).length >= MAX_TRABAJOS) return { ok: false, error: "muchos" };
+  t.estado = "espera"; t.paso = ""; t.txt = ""; t.creado = hay ? hay.creado : Date.now(); t.hora = Date.now();
+  props.setProperty("T_" + t.id, JSON.stringify(t));
+  props.setProperty("APP", String(Date.now()));
+  return { ok: true, encendido: true, trabajo: t };
+}
+
+function trabajos_() {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty("APP", String(Date.now()));
+  return { ok: true, encendido: encendido_(props), trabajos: todos_(props) };
+}
+
+function cancelar_(p) {
+  if (/^[a-z0-9]{8,40}$/.test(p.id || "")) PropertiesService.getScriptProperties().deleteProperty("T_" + p.id);
+  return { ok: true };
+}
+
+function turno_() {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty("LATIDO", String(Date.now()));
+  return { ok: true, mirando: Date.now() - Number(props.getProperty("APP") || 0) < MIRANDO,
+    trabajos: todos_(props).filter(function (t) { return t.estado === "espera" || t.estado === "haciendo"; }) };
+}
+
+function avance_(p) {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty("LATIDO", String(Date.now()));
+  var t = /^[a-z0-9]{8,40}$/.test(p.id || "") && leerTrabajo_(props, p.id);
+  if (!t) return { ok: true, cancelado: true };
+  if (["haciendo", "hecho", "error"].indexOf(p.estado) < 0) return { ok: false, error: "trabajo" };
+  t.estado = p.estado; t.paso = texto_(p.paso, 80); t.txt = texto_(p.txt, 2500); t.hora = Date.now();
+  if (p.tema && /^[a-z0-9][a-z0-9-]{2,59}$/.test(p.tema)) t.tema = p.tema;
+  if (t.tipo === "duda" && t.estado === "hecho") t.pregunta = ""; // ya no hace falta y ocupa
+  props.setProperty("T_" + t.id, JSON.stringify(t));
+  return { ok: true };
+}
+
+function encendido_(props) { return Date.now() - Number(props.getProperty("LATIDO") || 0) < ENCENDIDO; }
+function texto_(x, n) { return typeof x === "string" ? x.trim().slice(0, n) : ""; }
+function leerTrabajo_(props, id) { try { return JSON.parse(props.getProperty("T_" + id) || "null"); } catch (e) { return null; } }
+
+// Del más antiguo al más nuevo. Quita los acabados hace 3 días y los que llevan 14 sin moverse.
+function todos_(props) {
+  var g = props.getProperties(), r = [];
+  Object.keys(g).forEach(function (k) {
+    if (k.slice(0, 2) !== "T_") return;
+    var t = null; try { t = JSON.parse(g[k]); } catch (e) { /* se quita */ }
+    var edad = t ? Date.now() - t.hora : Infinity, vivo = t && (t.estado === "espera" || t.estado === "haciendo");
+    if (edad > (vivo ? 14 : 3) * DIA) props.deleteProperty(k); else r.push(t);
+  });
+  return r.sort(function (a, b) { return a.creado - b.creado; });
+}
+
+// Solo pasa lo que se espera, con su tamaño (cada propiedad admite 9 KB)
+function trabajoValido_(t) {
+  if (!t || typeof t !== "object" || !/^[a-z0-9]{8,40}$/.test(t.id || "")) return null;
+  var tema = /^[a-z0-9][a-z0-9-]{2,59}$/.test(t.tema || "") ? t.tema : "";
+  if (t.tipo === "tema") { var q = texto_(t.q, 120); return q ? { id: t.id, tipo: "tema", q: q, lv: ["basico", "intermedio", "avanzado"].indexOf(t.lv) < 0 ? "auto" : t.lv } : null; }
+  if (t.tipo === "preguntas") {
+    var lecs = (Array.isArray(t.lecciones) ? t.lecciones : []).filter(function (n) { return typeof n === "number" && n >= 0 && n < 14 && n % 1 === 0; }).slice(0, 14);
+    var rep = (Array.isArray(t.repaso) ? t.repaso : []).filter(function (k) { return /^\d{1,2}-\d{1,3}$/.test(k); }).slice(0, 12);
+    return tema && lecs.length ? { id: t.id, tipo: "preguntas", tema: tema, dif: ["suave", "media", "exigente"].indexOf(t.dif) < 0 ? "media" : t.dif, lecciones: lecs, repaso: rep } : null;
+  }
+  if (t.tipo === "duda") {
+    var pregunta = texto_(t.pregunta, 3500), clave = /^\d{1,2}-q?\d{1,3}$/.test(t.clave || "") ? t.clave : "";
+    return tema && clave && pregunta ? { id: t.id, tipo: "duda", tema: tema, clave: clave, pregunta: pregunta } : null;
+  }
+  return null;
 }
 
 // ---------- datos ----------

@@ -86,7 +86,7 @@ const Sincro = (() => {
   }
   async function desconectar() { clearTimeout(reloj); con = null; await Almacen.meta('drive', null); await Almacen.meta('sincro', null); estado = { tipo: 'sin', texto: '', hora: 0 }; yo.avisar(); }
   return {
-    iniciar, sincronizar, conectar, desconectar, estado: () => estado, conectado: () => !!con,
+    iniciar, sincronizar, conectar, desconectar, estado: () => estado, conectado: () => !!con, conexion: () => con,
     cambio: () => { if (activo) repetir = true; else if (con && estado.tipo === 'bien') avisar('pendiente'); programar(document.hidden ? 0 : 1200); },
     pedir: (accion, datos) => Drive.pedir(con, accion, datos),
     // Impone en Drive lo que se acaba de poner aquí; doc: lo que hay que poner (o nada, si ya está puesto)

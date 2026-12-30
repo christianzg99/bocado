@@ -19,6 +19,7 @@ const Drive = (() => {
     sin: 'Este dispositivo no está conectado a tu Drive.', red: 'No se ha podido llegar a Google. Lo intentaré otra vez.', tiempo: 'Google ha tardado demasiado. Lo intentaré otra vez.',
     respuesta: 'Google ha contestado algo inesperado. Puede que falte dar el permiso al script.', clave: 'La clave ya no vale. Desconecta y vuelve a leer el código QR.', servidor: 'El script de Google ha fallado. Lo intentaré otra vez.',
     tamano: 'Tu progreso ocupa demasiado para copiarlo.', datos: 'Google no ha aceptado los datos.', faltan: 'He parado la copia porque faltaban datos que sí están en Drive.', copia: 'Esa copia ya no está en Drive.',
+    muchos: 'Hay demasiados encargos en marcha.', trabajo: 'Tu ordenador no puede con ese encargo.',
     roto: 'El archivo de Drive está dañado y no lo he tocado. Recupera una copia de otro día.', nuevo: 'Otro dispositivo usa una versión más nueva de Bocado. Actualiza la app en este.'
   };
   return { leerCodigo, pedir, explicar: e => MENSAJES[e && e.tipo] || 'Ha fallado la copia: ' + (e && e.message) };

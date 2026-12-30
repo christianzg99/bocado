@@ -22,3 +22,18 @@ test('copias: una por día, las 30 últimas y la última de cada mes; no se lee 
   const L = p('copias').copias.map(c => c.nombre); assert.equal(L[0], '2026-04-10'); assert.equal(L[29], '2026-03-12'); assert.deepEqual(L.slice(30), ['2026-02-28', '2026-01-31']);
   const datos = [...s.archivos].find(([, f]) => f.name === 'datos.json')[0]; assert.equal(p('copia', { id: datos }).error, 'copia');
 });
+test('buzón: sin ordenador no encarga; repetir no duplica; avanza, se cancela y se limpia', () => {
+  const s = crearScript(), p = con(s), id = 'trabajo001', trabajo = { id, tipo: 'tema', q: ' Volcanes ', lv: 'raro', sobra: 'x' };
+  assert.equal(p('encargar', { trabajo }).encendido, false); assert.deepEqual(p('trabajos').trabajos, []);
+  assert.deepEqual(p('turno').trabajos, []); const r = p('encargar', { trabajo }); assert.equal(r.encendido, true); assert.deepEqual([r.trabajo.q, r.trabajo.lv, r.trabajo.sobra, r.trabajo.estado], ['Volcanes', 'auto', undefined, 'espera']);
+  p('encargar', { trabajo }); assert.equal(p('trabajos').trabajos.length, 1); assert.equal(p('turno').mirando, true);
+  p('avance', { id, estado: 'haciendo', paso: 'Lección 1 de 3' }); p('encargar', { trabajo }); assert.equal(p('trabajos').trabajos[0].paso, 'Lección 1 de 3'); // repetir no lo reinicia
+  s.props.set('LATIDO', String(Date.now() - 181000)); assert.equal(p('trabajos').encendido, false);
+  p('avance', { id, estado: 'error', txt: 'mal' }); assert.equal(p('turno').trabajos.length, 0); assert.equal(p('encargar', { trabajo }).trabajo.estado, 'espera'); // reintentar
+  p('avance', { id, estado: 'hecho', tema: 'volcanes' }); assert.equal(p('trabajos').trabajos[0].tema, 'volcanes');
+  s.props.set('T_' + id, JSON.stringify({ ...JSON.parse(s.props.get('T_' + id)), hora: Date.now() - 4 * 864e5 })); assert.equal(p('trabajos').trabajos.length, 0);
+  p('encargar', { trabajo }); p('cancelar', { id }); assert.equal(p('avance', { id, estado: 'haciendo' }).cancelado, true); assert.equal(p('trabajos').trabajos.length, 0);
+  for (const malo of [null, {}, { ...trabajo, id: '../x' }, { ...trabajo, q: ' ' }, { id, tipo: 'preguntas', tema: 'volcanes', lecciones: [-1, 'x'] }, { id, tipo: 'duda', tema: 'volcanes', clave: 'x', pregunta: 'a' }]) assert.equal(p('encargar', { trabajo: malo }).error, 'trabajo');
+  const larga = { id: 'duda000001', tipo: 'duda', tema: 'volcanes', clave: '0-q2', pregunta: 'ñ'.repeat(9000) }; p('encargar', { trabajo: larga }); assert.ok(Buffer.byteLength(s.props.get('T_duda000001')) < 9000);
+  for (let i = 0; i < 30; i++) p('encargar', { trabajo: { ...trabajo, id: 'relleno' + (100 + i) } }); assert.equal(p('trabajos').trabajos.length, 20); assert.equal(s.accesos.length, 0);
+});

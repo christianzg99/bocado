@@ -87,15 +87,58 @@ async function bajarTemas(aviso) {
   finally { bajando = false; }
 }
 
-/* ---------- pedir temas a Claude Code ---------- */
+/* ---------- pedir temas: a tu ordenador si está encendido; si no, a Claude Code ---------- */
 const paraClaudeCode = q => `https://claude.ai/code/new?repo=${encodeURIComponent(REPO)}&branch=main&q=${encodeURIComponent(q)}`;
 const encargo = p => `/nuevo-tema ${p.q}\nNivel: ${LEVELS[p.lv] || 'el que me encaje según lo que ya tengo'}`;
+const deTema = q => Encargos.lista().find(t => t.tipo === 'tema' && t.estado !== 'hecho' && norm(t.q) === norm(q));
 function createTopic(q, lv) {
   q = q.trim().replace(/\s+/g, ' ').slice(0, 120); if (!q) return;
   if (temas.some(t => norm(t.title) === norm(q) || norm(t.query || '') === norm(q))) return flash('Ese tema ya está en tu biblioteca.');
   const i = document.getElementById('q'); if (i) i.value = '';
-  if (!meta.pedidos.some(p => norm(p.q) === norm(q))) apuntar('pedidos', [...meta.pedidos, { q, lv: lv || 'auto', d: today() }]);
+  let p = meta.pedidos.find(p => norm(p.q) === norm(q));
+  if (!p && !deTema(q)) apuntar('pedidos', [...meta.pedidos, p = { q, lv: lv || 'auto', d: today(), id: Encargos.azar() }]);
   S.view = 'home'; S.msg = ''; render(); scrollTo(0, 0);
+  if (p && Sincro.conectado() && enLinea()) alOrdenador(p);
+}
+let enviando = ''; // el pedido por el que se está preguntando
+async function alOrdenador(p) {
+  if (enviando) return; enviando = p.q; S.msg = ''; render();
+  try {
+    if (!p.id) { p = { ...p, id: Encargos.azar() }; await apuntar('pedidos', meta.pedidos.map(x => norm(x.q) === norm(p.q) ? p : x)); }
+    if (await Encargos.encargar({ id: p.id, tipo: 'tema', q: p.q, lv: p.lv }) === 'ok') await apuntar('pedidos', meta.pedidos.filter(x => norm(x.q) !== norm(p.q)));
+  } catch (e) { S.msg = 'No he podido hablar con tu ordenador. Prueba otra vez o usa Claude Code.'; }
+  enviando = ''; bg();
+}
+// Pasa a Claude Code lo que iba a hacer el ordenador. Antes se cancela allí, para no tener el tema dos veces.
+async function aClaudeCode(id) {
+  const t = Encargos.lista().find(x => x.id === id); if (!t) return;
+  try { await Encargos.quitar(id); } catch (e) { return flash('No he podido cancelarlo en tu ordenador. Prueba otra vez.'); }
+  if (t.tipo === 'tema') await apuntar('pedidos', [...meta.pedidos.filter(p => norm(p.q) !== norm(t.q)), { q: t.q, lv: t.lv, d: today(), id: Encargos.azar() }]);
+  bg();
+}
+const quitarEncargo = id => Encargos.quitar(id).then(bg, () => flash('No se ha podido quitar. Prueba otra vez.'));
+const reintentar = id => { const t = Encargos.lista().find(x => x.id === id); if (t) Encargos.encargar(t).then(r => r === 'apagado' ? flash('Tu ordenador está apagado o suspendido.') : bg(), () => flash('No he podido hablar con tu ordenador. Prueba otra vez.')); };
+function encargoHtml(t) {
+  const mal = t.estado === 'error', off = !Encargos.encendido(), titulo = t.tipo === 'tema' ? t.q : 'Preguntas nuevas';
+  const dice = mal ? t.txt || 'No ha salido bien.' : !enLinea() ? 'Tu ordenador lo sigue preparando. Sin internet no puedo ver cómo va.' : off ? (Encargos.apagado() ? 'Tu ordenador está apagado o suspendido. Seguirá por donde iba cuando lo enciendas.' : 'Mirando cómo va…') : t.estado === 'espera' ? 'En cola. Empieza en menos de un minuto.' : (t.paso || 'Empezando') + '…';
+  return `<div class="card" style="gap:10px" data-encargo="${esc(t.id)}"><div><span class="tag" style="color:var(${mal ? '--or' : '--bl'})">${mal ? 'No ha salido' : 'Lo prepara tu ordenador'}</span><h2 style="font-size:18px;margin-top:4px">${esc(titulo)}</h2></div>
+    <span class="mu sm" role="status">${esc(dice)}${mal || off ? '' : ' Puedes cerrar la app.'}</span>
+    <div class="row wrap">${mal ? `<button class="btn sm" data-act="reint" data-id="${esc(t.id)}">Volver a intentarlo</button>` : ''}${t.tipo === 'tema' && enLinea() && (mal || Encargos.apagado()) ? `<button class="btn alt sm" data-act="acode" data-id="${esc(t.id)}">Pasar a Claude Code</button>` : ''}<button class="link" style="color:var(--mu)" data-act="quitaenc" data-id="${esc(t.id)}">${mal ? 'Quitar' : 'Cancelar'}</button></div></div>`;
+}
+const encargosHtml = (tipo, tema) => Encargos.lista().filter(t => t.tipo === tipo && (!tema || t.tema === tema) && t.estado !== 'hecho').map(encargoHtml).join('');
+// Ha cambiado la lista de encargos: se guarda, se avisa de lo que acaba de terminar y se baja
+function encargosCambian(antes) {
+  const L = Encargos.lista(), era = Object.fromEntries(antes.map(t => [t.id, t.estado])), nuevos = L.filter(t => t.estado === 'hecho' && era[t.id] !== 'hecho');
+  if (!Nucleo.igual(L, antes)) apuntar('encargos', L);
+  const quedan = meta.pedidos.filter(p => !L.some(t => t.id === p.id)); if (quedan.length !== meta.pedidos.length) apuntar('pedidos', quedan); // llegó, aunque se perdiera la respuesta
+  if (nuevos.some(t => t.tipo !== 'duda')) bajarTemas().then(() => { const t = nuevos.find(t => t.tipo === 'preguntas'), m = t && getT(t.tema); if (m) flash(`Ya tienes preguntas nuevas en ${m.title}.`); });
+  if (S.help) { if (!Nucleo.igual(L, antes)) render(); } else bg();
+}
+function pedirPreguntas(tid) {
+  const t = getT(tid); if (!t) return;
+  const repaso = Object.entries(prog(t).review || {}).filter(([, r]) => r.miss).map(([k]) => k).slice(0, 12);
+  Encargos.encargar({ id: Encargos.azar(), tipo: 'preguntas', tema: tid, dif: TNAME[TARGET(accOf(t))], lecciones: prog(t).done || [], repaso })
+    .then(r => r === 'apagado' ? flash('Tu ordenador está apagado o suspendido. Puedes pedirlas en Claude Code.') : bg(), () => flash('No he podido hablar con tu ordenador. Prueba otra vez.'));
 }
 async function copiar(texto, dicho) { try { await navigator.clipboard.writeText(texto); flash(dicho); } catch (e) { flash('No se ha podido copiar.'); } }
 
@@ -126,16 +169,32 @@ function helpCtx() {
   const q = curQ(), a = curA();
   return `Pregunta que acaba de responder: ${q.q}\n${q.options ? 'Opciones: ' + q.options.join(' / ') + '\n' : ''}Respuesta correcta: ${rightText(q)}\nSu respuesta: ${q.t === 'num' ? a.val : q.t === 'order' ? a.seq.map(k => q.items[k]).join(' → ') : q.options[a.picked]} (${a.ok ? 'correcta' : 'incorrecta'})\nExplicación que ya ha leído: ${q.why}`;
 }
-const paraClaude = k => `https://claude.ai/new?q=${encodeURIComponent(`Estoy aprendiendo con tarjetas y no he entendido esto.\n\n${helpCtx()}\n\n${HELP[k]}, en español, en 60-130 palabras y sin repetir lo que ya he leído. Si no estás seguro de un dato, dímelo.`)}`;
+const textoDuda = k => `Estoy aprendiendo con tarjetas y no he entendido esto.\n\n${helpCtx()}\n\n${HELP[k]}, en español, en 60-130 palabras y sin repetir lo que ya he leído. Si no estás seguro de un dato, dímelo.`;
+const paraClaude = k => `https://claude.ai/new?q=${encodeURIComponent(textoDuda(k))}`;
 const notaClave = () => S.view === 'review' ? S.rv.items[S.rv.i].l + '-q' + S.rv.items[S.rv.i].q : S.phase === 'cards' ? S.l + '-' + S.card : S.l + '-q' + S.qs[S.qi];
 const notaTema = () => S.view === 'review' ? S.rv.items[S.rv.i].tid : S.topicId;
-function closeHelp() { S.help = null; render(); }
+const miDuda = () => Encargos.lista().filter(t => t.tipo === 'duda' && t.tema === notaTema() && t.clave === notaClave()).pop();
+function preguntarDuda(k) {
+  const otra = miDuda(); if (otra && Encargos.vivo(otra)) return;
+  Encargos.encargar({ id: Encargos.azar(), tipo: 'duda', tema: notaTema(), clave: notaClave(), pregunta: textoDuda(k) })
+    .then(r => { S.duda = r === 'ok' ? '' : 'Tu ordenador está apagado o suspendido. Puedes abrir Claude.'; }, () => { S.duda = 'No he podido hablar con tu ordenador. Prueba otra vez o abre Claude.'; }).then(() => { if (S.help) render(); });
+}
+function dudaHtml() {
+  const NOM = { facil: 'Más fácil', ejemplo: 'Otro ejemplo', pasos: 'Paso a paso' }, d = miDuda(), espera = d && Encargos.vivo(d);
+  const fuera = `<div class="row wrap">${Object.keys(HELP).map(k => `<a class="chip" style="display:inline-flex;align-items:center" target="_blank" rel="noopener noreferrer" href="${esc(paraClaude(k))}">${NOM[k]}</a>`).join('')}</div>`;
+  const res = d && d.estado === 'hecho' ? `<div class="mine" id="explica" style="white-space:pre-line"><b>Explicación</b>${esc(d.txt)}<button class="link" style="display:block" data-act="dudanota">Guardar en mi nota</button></div>` : '';
+  if (espera) return `<span class="mu sm" role="status">${Encargos.apagado() ? 'Tu ordenador se ha apagado. Contestará cuando lo enciendas.' : 'Tu ordenador lo está pensando. Suele tardar un minuto; puedes seguir y volver luego.'}</span>${Encargos.apagado() ? '<span class="mu sm">O pregúntalo en Claude:</span>' + fuera : `<a class="link" target="_blank" rel="noopener noreferrer" href="${esc(paraClaude('facil'))}">Abrir Claude</a>`}`;
+  const mal = S.duda || (d && d.estado === 'error' ? d.txt : '');
+  if (!Encargos.encendido()) return `${res}${mal ? `<span class="mu sm" role="status">${esc(mal)}</span>` : ''}<span class="mu sm">Se abre Claude con la pregunta ya escrita. Solo tienes que enviarla.</span>${fuera}`;
+  return `${res}${mal ? `<span class="mu sm" role="status">${esc(mal)}</span>` : ''}<span class="mu sm">${res ? '¿Sigue sin quedar claro?' : 'Te contesta aquí tu ordenador.'}</span>
+    <div class="row wrap">${Object.keys(HELP).map(k => `<button class="chip" data-act="duda" data-k="${k}">${NOM[k]}</button>`).join('')}</div><a class="link" target="_blank" rel="noopener noreferrer" href="${esc(paraClaude('facil'))}">Abrir Claude</a>`;
+}
+function closeHelp() { S.duda = ''; S.help = null; render(); }
 function vHelp() {
   if (!S.help) return '';
   return `<div class="shade" data-act="helpx"></div><section class="sheet" role="dialog" aria-label="Pedir ayuda">
     <div class="row sp"><h2 style="font-size:19px">¿Qué no ha quedado claro?</h2><button class="sx" style="flex:none" data-act="helpx" aria-label="Cerrar ayuda">✕</button></div>
-    ${enLinea() ? `<span class="mu sm">Se abre Claude con la pregunta ya escrita. Solo tienes que enviarla.</span>
-    <div class="row wrap">${Object.keys(HELP).map(k => `<a class="chip" style="display:inline-flex;align-items:center" target="_blank" rel="noopener noreferrer" href="${esc(paraClaude(k))}">${{ facil: 'Más fácil', ejemplo: 'Otro ejemplo', pasos: 'Paso a paso' }[k]}</a>`).join('')}</div>` : '<span class="off"><i></i>Para preguntar a Claude hace falta internet. Puedes apuntarte la duda aquí.</span>'}
+    ${enLinea() ? dudaHtml() : '<span class="off"><i></i>Para preguntar a Claude hace falta internet. Puedes apuntarte la duda aquí.</span>'}
     <div data-send id="notaf" style="display:flex;flex-direction:column;gap:10px"><label class="mu sm" for="nota">Tu nota: una duda o la explicación que te haya servido</label>
     <textarea id="nota" maxlength="1500">${esc((prog(getT(notaTema())).extra || {})[notaClave()] || '')}</textarea><button type="button" class="btn" data-act="send">Guardar nota</button></div></section>`;
 }
@@ -270,11 +329,12 @@ function vHome() {
       <select id="lv" name="lv" style="flex:1"><option value="auto">Nivel a mi medida</option><option value="basico">Nivel básico</option><option value="intermedio">Intermedio</option><option value="avanzado">Avanzado</option></select>
       <button type="button" data-act="send" class="btn">Pedir tema</button>
     </div>
-    <div class="row sp"><span class="mu sm">Claude Code prepara el curso entero</span><button type="button" class="link" style="white-space:nowrap;flex:none" data-act="go" data-v="discover">Sugiéreme uno</button></div>
+    <div class="row sp"><span class="mu sm">${Encargos.encendido() ? 'Tu ordenador prepara el curso entero' : 'Claude prepara el curso entero'}</span><button type="button" class="link" style="white-space:nowrap;flex:none" data-act="go" data-v="discover">Sugiéreme uno</button></div>
   </div>
+  ${encargosHtml('tema')}
   ${meta.pedidos.map((p, i) => `<div class="card" style="gap:10px"><div><span class="tag" style="color:var(--bl)">Tema pedido</span><h2 style="font-size:18px;margin-top:4px">${esc(p.q)}</h2></div>
-    <span class="mu sm">${enLinea() ? 'Envíaselo a Claude Code. Cuando lo tenga listo, aparecerá solo en tu biblioteca.' : 'Guardado. Podrás enviarlo cuando vuelva internet.'}</span>
-    <div class="row wrap">${enLinea() ? `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(paraClaudeCode(encargo(p)))}">Abrir Claude Code</a>` : ''}<button class="btn alt sm" data-act="copiaped" data-k="${i}">Copiar encargo</button><button class="link" style="color:var(--mu)" data-act="quitaped" data-k="${i}">Quitar</button></div></div>`).join('')}
+    <span class="mu sm">${!enLinea() ? 'Guardado. Podrás enviarlo cuando vuelva internet.' : enviando === p.q ? 'Mirando si tu ordenador está encendido…' : Encargos.encendido() ? 'Tu ordenador está encendido y puede hacerlo.' : (Encargos.apagado() ? 'Tu ordenador está apagado o suspendido. ' : '') + 'Envíaselo a Claude Code. Cuando lo tenga listo, aparecerá solo en tu biblioteca.'}</span>
+    <div class="row wrap">${enLinea() && enviando !== p.q ? `${Encargos.encendido() ? `<button class="btn sm" data-act="alpc" data-k="${i}">Hacerlo en mi ordenador</button>` : ''}<a class="btn ${Encargos.encendido() ? 'alt ' : ''}sm" target="_blank" rel="noopener noreferrer" href="${esc(paraClaudeCode(encargo(p)))}">Abrir Claude Code</a>` : ''}<button class="btn alt sm" data-act="copiaped" data-k="${i}">Copiar encargo</button><button class="link" style="color:var(--mu)" data-act="quitaped" data-k="${i}">Quitar</button></div></div>`).join('')}
   ${cont ? `<button class="card" style="text-align:left" data-act="lesson" data-id="${esc(cont.id)}" data-l="${nextL(cont)}">
       <span class="tag">Sigue donde lo dejaste</span>
       <span class="row sp"><span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 20px 'Space Grotesk',sans-serif">${esc(cont.title)}</span><span class="mu sm">Lección ${nextL(cont) + 1} de ${cont.lessons.length} · ${esc(cont.lessons[nextL(cont)].title)}</span></span>
@@ -311,7 +371,8 @@ function vTopic() {
     ${nx >= 0 ? `<button class="btn" style="flex:2" data-act="lesson" data-id="${esc(t.id)}" data-l="${nx}">${posOf(t, nx) || d ? 'Continuar' : 'Empezar'} lección ${nx + 1}</button>` : (n && d === n ? '<span class="btn alt" style="flex:2">Tema completado</span>' : '')}
   </div>
   ${d ? `<div class="card" style="gap:10px"><div><h2 style="font-size:17px">Reto</h2><span class="mu sm">${unseen(t).length ? '5 preguntas, primero las que aún no has visto.' : '5 preguntas de las que más te cuestan.'} Dificultad ${TNAME[TARGET(accOf(t))]}, según tus aciertos.</span></div>
-    <div class="row wrap"><button class="btn alt sm" data-act="practice" data-id="${esc(t.id)}">Empezar el reto</button>${!unseen(t).length && enLinea() ? `<a class="btn alt sm" target="_blank" rel="noopener noreferrer" href="${esc(paraClaudeCode(encargoReto(t)))}">Pedir preguntas nuevas</a>` : ''}</div></div>` : ''}
+    <div class="row wrap"><button class="btn alt sm" data-act="practice" data-id="${esc(t.id)}">Empezar el reto</button>${unseen(t).length || !enLinea() || Encargos.lista().some(e => e.tipo === 'preguntas' && e.tema === t.id && e.estado !== 'hecho') ? '' : Encargos.encendido() ? `<button class="btn alt sm" data-act="masp" data-id="${esc(t.id)}">Pedir preguntas nuevas</button>` : `<a class="btn alt sm" target="_blank" rel="noopener noreferrer" href="${esc(paraClaudeCode(encargoReto(t)))}">Pedir preguntas nuevas</a>`}</div></div>` : ''}
+  ${encargosHtml('preguntas', t.id)}
   ${srcs ? '<span class="mu sm">Lecciones comprobadas en internet. Las fuentes están al final de cada una.</span>' : ''}
   <div class="row sp" style="margin-top:8px">${S.confirmDel ? `<span class="mu sm">¿Quitar este tema? Podrás recuperarlo en Ajustes.</span><span class="row"><button class="btn alt sm" data-act="nodel">No</button><button class="btn sm" style="background:var(--rd)" data-act="del">Quitar</button></span>` : `<button class="link" style="color:var(--mu)" data-act="askdel">Quitar tema</button>`}</div>`;
 }
@@ -327,7 +388,7 @@ function qBody(q, a) {
   return `<h1 style="font-size:${q.q.length > 130 ? 20 : 23}px;line-height:1.25">${esc(q.q.replace(/_{2,}/g, '_____'))}</h1>${q.vis ? fig(q.vis, 'Imagen de la pregunta') : ''}${inner}
   ${dn ? `<div class="card why" style="background:rgba(255,255,255,.06);border-color:${a.ok ? '#3DDC84' : '#FF8A4C'}" role="status"><b>${a.ok ? 'Correcto' : esc(right)}</b><span style="color:#D6D8DD">${esc(q.why)}</span></div>` : ''}`;
 }
-const helpBtn = () => '<button class="mid" data-act="help">No lo entiendo</button>';
+const helpBtn = () => { const d = miDuda(); return `<button class="mid" data-act="help">${d && d.estado === 'hecho' ? 'Ver explicación' : 'No lo entiendo'}</button>`; };
 const notaHtml = (t, k) => { const n = (prog(t).extra || {})[k]; return n ? `<div class="mine"><b>Tu nota</b>${esc(n)}<button class="link" style="display:block;color:var(--mu);font-weight:500" data-act="unkeep" data-k="${k}">Quitar</button></div>` : ''; };
 
 function vLesson() {
@@ -467,7 +528,7 @@ async function conectarDrive(texto) {
   const vaciar = () => { const i = document.getElementById('codigo'); if (i) i.value = ''; }; // si se queda el malo, el siguiente se pega detrás
   if (!Drive.leerCodigo(texto)) { vaciar(); return flash('Ese código no es de Bocado o está incompleto.'); }
   flash('Conectando…');
-  try { await Sincro.conectar(texto); copiasDrive = volver = null; vaciar(); flash('Conectado a tu Drive.'); } catch (e) { if (e.tipo === 'clave') vaciar(); flash(Drive.explicar(e)); }
+  try { await Sincro.conectar(texto); Encargos.mirar(); copiasDrive = volver = null; vaciar(); flash('Conectado a tu Drive.'); } catch (e) { if (e.tipo === 'clave') vaciar(); flash(Drive.explicar(e)); }
 }
 // El lector de QR solo se carga si se usa. La cámara va fuera de #app para que ningún redibujo la corte.
 let pararQR = null;
@@ -643,9 +704,16 @@ function onTap(e) {
   else if (a === 'vercopia') verCopia(copiasDrive[Number(b.dataset.k)]);
   else if (a === 'volversi') volverA();
   else if (a === 'volverno') { volver = null; render(); }
-  else if (a === 'descon') { S.confirmDel = false; Sincro.desconectar().then(() => { copiasDrive = volver = null; render(); }); }
+  else if (a === 'descon') { S.confirmDel = false; Sincro.desconectar().then(() => { Encargos.mirar(); copiasDrive = volver = null; render(); }); }
   else if (a === 'deshacer') deshacer();
   else if (a === 'version') buscarVersion();
+  else if (a === 'alpc') alOrdenador(meta.pedidos[Number(b.dataset.k)]);
+  else if (a === 'reint') reintentar(b.dataset.id);
+  else if (a === 'acode') aClaudeCode(b.dataset.id);
+  else if (a === 'quitaenc') quitarEncargo(b.dataset.id);
+  else if (a === 'masp') pedirPreguntas(b.dataset.id);
+  else if (a === 'duda') preguntarDuda(b.dataset.k);
+  else if (a === 'dudanota') { const d = miDuda(), k = notaClave(); if (d) { const ya = (prog(getT(notaTema())).extra || {})[k], v = ((ya ? ya + '\n\n' : '') + d.txt).slice(0, 1500); upd(notaTema(), p => { p.extra = { ...(p.extra || {}), [k]: v }; }); closeHelp(); } }
   else if (a === 'copiaped') copiar(encargo(meta.pedidos[Number(b.dataset.k)]), 'Encargo copiado. Pégalo en Claude Code, en el proyecto Bocado.');
   else if (a === 'quitaped') { apuntar('pedidos', meta.pedidos.filter((_, i) => i !== Number(b.dataset.k))); render(); }
   else if (a === 'next') {
@@ -687,7 +755,7 @@ async function cargar() {
   let g, c; do { c = cola; await c; g = await Almacen.leer(); } while (c !== cola); // si entre medias se ha guardado algo, se lee otra vez
   const ids = new Set(g.temas.map(t => t.id));
   temas = g.temas; days = g.dias; sueltos = Object.fromEntries(Object.entries(g.progreso).filter(([id]) => !ids.has(id)));
-  meta = { pedidos: g.meta.pedidos || [], ocultos: g.meta.ocultos || [], copia: g.meta.copia || 0, mirado: g.meta.mirado || 0, hayAntes: g.meta.hayAntes === true };
+  meta = { pedidos: g.meta.pedidos || [], ocultos: g.meta.ocultos || [], copia: g.meta.copia || 0, mirado: g.meta.mirado || 0, hayAntes: g.meta.hayAntes === true, encargos: g.meta.encargos || [] };
 }
 // Drive u otra ventana ha cambiado algo: se vuelve a leer, pero nunca a mitad de una lección o un repaso
 let porLeer = false;
@@ -722,7 +790,7 @@ async function init() {
   loaded = true; render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   bajarTemas();
-  if (!memMode) Sincro.iniciar({ aplicado: () => { if (canal) canal.postMessage('cambio'); return releer(); }, avisar: pintarDrive }).then(bg);
+  if (!memMode) Sincro.iniciar({ aplicado: () => { if (canal) canal.postMessage('cambio'); return releer(); }, avisar: pintarDrive }).then(() => { Encargos.iniciar({ cambio: encargosCambian, conexion: Sincro.conexion, pendiente: () => meta.pedidos.length > 0 }, meta.encargos); bg(); });
 }
 init();
 }

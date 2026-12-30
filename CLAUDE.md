@@ -15,6 +15,7 @@ App personal de Christian para aprender de lo que quiera en lecciones de 4 a 6 m
 - Es de uso personal y **no usa sus datos** para elegir ni escribir temas: aprende de lo que quiera, cuando quiera.
 - Da un tema y se prepara **el curso entero de golpe**; los temas se acumulan y hay estadísticas propias.
 - Tarjetas a pantalla completa como las historias de Instagram, **sin tiempo por pantalla**: tocar a la derecha avanza, a la izquierda vuelve.
+- **Que no le saque de la app.** Con su ordenador encendido, los temas, las preguntas nuevas y «No lo entiendo» los hace Claude allí, con su suscripción y sin API. Apagado, se abre Claude Code o el chat.
 - Colores: oscuro y verde lima. Probó un color por tema y no le gustó.
 - **Primero el texto y luego la imagen.** La imagen es la gráfica, fórmula o esquema exacto de lo que explica la tarjeta. Nunca iconos ni dibujos genéricos: si ninguna ayuda, la tarjeta va sin imagen.
 
@@ -27,23 +28,37 @@ HTML, CSS y JavaScript normales, sin instalar nada ni `type="module"`. Solo se p
   - `nucleo.js`: reglas sin pantalla que comparten app, herramientas y pruebas: qué es un tema o una pregunta válida, unir progresos y leer copias. Si cambia una regla, aquí.
   - `almacen.js`: guardado en IndexedDB (`temas`, `progreso`, `dias`, `meta`). El contenido va aparte del progreso.
   - `drive.js` y `sincro.js`: la copia en Drive y el mismo progreso en todos los dispositivos. `drive.js` habla con el script de Google; `sincro.js` decide cuándo copiar y cómo unir. `qr/` lee el código para conectar.
+  - `encargos.js`: lo que se pide al ordenador y cómo va. Las tarjetas las pinta `app.js`.
   - `vis.js`: dibuja las imágenes a partir de datos (`Vis.render`); devuelve '' si algo no se puede dibujar. `katex/` pone las fórmulas.
   - `ideas.js`: banco de ideas de «Sugiéreme» y «Sorpréndeme»; funcionan sin internet. Amplíalo cuando se quede corto.
   - `sw.js`: permite abrirla sin internet. Guarda la app entera; una versión nueva se descarga y espera a que él toque «Actualizar».
 - `temas/<id>.json`: un archivo por tema. Formato en `docs/formato-tema.md`.
 - `herramientas/`: `revisar.js` (valida temas), `construir.js` (crea `sitio/`, el índice de temas y la versión), `servir.js` (la abre en el ordenador).
+- `ordenador/`: lo que trabaja en su PC. `vigilante.js` (una tarea de Windows lo arranca cada minuto), `crear.js` (escribe y revisa), `claude.js` (llama a Claude Code), `publicar.js` (sube el tema) e `instalar.ps1`.
 - `servidor/`: el script que vive en su cuenta de Google (`Codigo.js`, sacado del de Gym Zeta) y `publicar.js`, que lo sube siempre a la misma dirección. No se publica en la web.
 - `.github/workflows/publicar.yml`: publica `main` en GitHub Pages. En una rama `claude/**` que **solo** añade o cambia temas válidos, los une a `main` y publica sin preguntar; si trae algo más, no toca nada.
 - `privado/`: copias con su progreso, la clave de Drive y la dirección del script. **Nunca entra en Git.**
 
-### Cómo llega un tema al iPhone
+### Cómo llega un tema con el ordenador encendido
+
+1. La app lo deja en el buzón del script de Google (`encargar`). El ordenador cuenta como encendido si ha llamado (`turno`, `avance`) hace menos de 3 minutos.
+2. El vigilante lo recoge: temario, lecciones de tres en tres y repaso del tema entero. Cada respuesta la revisa el programa, que hace las cuentas (`calc`) y se la devuelve a Claude hasta dos veces.
+3. Lo publica desde `~/.bocado/repo`, una copia aparte: solo un archivo de `temas/` y solo si `revisar.js` da el visto bueno. Avisa a la app cuando la web ya lo tiene.
+
+- Las reglas de escritura salen de los puntos numerados de `.claude/skills/nuevo-tema` y `mas-preguntas`. Si cambias esos números, cambia `crear.js`.
+- Lo que va haciendo está en `~/.bocado/vigilante.log`. Si se apaga, sigue por la lección en la que iba (`~/.bocado/trabajo`).
+- Claude solo puede contestar texto y mirar páginas de internet: ni archivos ni terminal. No se lo abras: una página podría darle órdenes.
+- El modelo se cambia en `claude.js` (`modelo = 'opus'`) y `crear.js` (`sonnet` para las dudas).
+- **El ordenador también publica en `main`: haz `git pull` antes de trabajar.**
+
+### Cómo llega un tema con el ordenador apagado
 
 1. En la app escribe un tema. Se guarda como pedido, también sin internet.
 2. «Abrir Claude Code» abre `claude.ai/code/new` con este repositorio y `/nuevo-tema …` ya escrito.
 3. La sesión crea `temas/<id>.json`, lo revisa y sube su rama. GitHub la une y publica.
 4. Al abrir la app con internet, `bajarTemas()` compara `temas/indice.json` con lo que hay en el dispositivo y baja lo nuevo.
 
-«No lo entiendo» abre el chat de Claude con la pregunta escrita; no hay claves de API ni se gastan fuera de su suscripción. No añadas ninguna clave a la app: el repositorio es público.
+Apagado, «No lo entiendo» abre el chat de Claude con la pregunta escrita. No hay claves de API ni se gastan fuera de su suscripción. No añadas ninguna clave a la app: el repositorio es público.
 
 ### Cómo se copia en Drive
 
@@ -78,7 +93,7 @@ Si cambia `servidor/Codigo.js`: `cd servidor && npm install && node publicar.js`
 ## Reglas
 
 - Antes de un cambio grande, enséñale el plan y espera su sí. Un tema pedido no es un cambio grande: hazlo entero.
-- Antes de cada commit: `node herramientas/revisar.js` y `cd pruebas && npm test` (usa el Chrome del ordenador y datos inventados; la primera vez, `npm install` en `pruebas` y en `servidor`). Si tocas la sincronización, además `sh deprisa.sh 10`: sus fallos salen a ratos. Si solo cambian temas, basta con `revisar.js`. Si añades algo, añade su prueba.
+- Antes de cada commit: `node herramientas/revisar.js` y `cd pruebas && npm test` (usa el Chrome del ordenador y datos inventados; la primera vez, `npm install` en `pruebas` y en `servidor`). Si tocas la sincronización o `servidor/Codigo.js`, además `sh deprisa.sh 10`: sus fallos salen a ratos. Si solo cambian temas, basta con `revisar.js`. Si añades algo, añade su prueba.
 - Prueba cada cambio en 390×844 y 1440×900 antes de decirle que está. Para verla: `node herramientas/servir.js`.
 - Commit con el mensaje en español y `git push`.
 - No inventes datos suyos: si falta uno, pregúntaselo.
