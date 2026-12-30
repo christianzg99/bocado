@@ -65,3 +65,7 @@ test('el publicador no deja mover lo publicado, ni salirse de temas/', () => {
     console.log(JSON.stringify([prueba('../app/app',()=>t),prueba(t.id,()=>({...t,lessons:t.lessons.slice(1)})),prueba(t.id,()=>({...t,lessons:t.lessons.map(l=>({...l,quiz:[...l.quiz].reverse()}))})),prueba(t.id,()=>{fs.writeFileSync(process.env.BOCADO_CASA+'/repo/app/app.js','x');return {...t,summary:'otro'}})]))`;
   assert.deepEqual(JSON.parse(execFileSync(process.execPath, ['-e', guion], { env, encoding: 'utf8' })), ['mal', 'mal', 'mal', 'mal']); assert.equal(git(D + '/origen.git', 'rev-list', '--count', 'main'), '1');
 });
+test('las fuentes: solo se visitan webs públicas', async () => {
+  const { publica } = require('../ordenador/crear');
+  for (const u of ['http://example.org/', 'https://127.0.0.1/', 'https://192.168.1.1/', 'https://[::1]/', 'https://localhost/', 'https://example.org:8443/', 'https://a:b@example.org/', 'file:///C:/x', 'nada', 'https://2130706433/']) assert.equal(await publica(u), false, u);
+});

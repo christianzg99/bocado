@@ -61,7 +61,7 @@ async function atender(t, estado) {
     try { return await claude.en(estado, () => hacer(t, estado)); }
     catch (e) {
       if (estado.cancelado) { anotar(`${t.id}: cancelado`); fs.rmSync(path.join(CASA, 'trabajo', t.id), { recursive: true, force: true }); return; }
-      anotar(`${t.id}: ${e.tipo || 'error'} ${e.detalle || (e.tipo ? '' : e.message)}`);
+      anotar(`${t.id}: ha fallado (${e.tipo || e.code || e.name}) en «${estado.paso || 'inicio'}»`); // sin el detalle: puede llevar lo que ha escrito
       if (vez < 3 && (!e.tipo || ['claude', 'tiempo', 'subir'].includes(e.tipo))) { await dormir(RITMO * 4 * vez); if (estado.cancelado) return; continue; } // un corte de red o al salir de suspensión
       await estado.avisos; return insistir('avance', { id: t.id, estado: 'error', txt: e.tipo === 'aviso' ? e.detalle : MENSAJES[e.tipo] || 'Algo ha fallado en el ordenador. Vuelve a intentarlo.' }).catch(() => {});
     }

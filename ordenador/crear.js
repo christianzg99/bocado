@@ -1,6 +1,7 @@
 // Escribe un tema, preguntas nuevas o una explicación: Claude propone y este programa lo revisa todo antes de darlo por bueno.
 // Las reglas de escritura son las de las skills y docs/formato-tema.md; aquí solo se añade cómo tiene que contestar.
 const { fs, path, RAIZ, Vis, Nucleo, dibuja } = require('../herramientas/comun'), { preguntar, fallo } = require('./claude');
+const dns = require('dns').promises, net = require('net');
 const leer = (...r) => fs.readFileSync(path.join(RAIZ, ...r), 'utf8').replace(/\r/g, '');
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const A_LA_VEZ = Number(process.env.BOCADO_A_LA_VEZ) || 3, SIN_RED = process.env.BOCADO_SIN_FUENTES === '1';
@@ -46,10 +47,16 @@ function cuentas(quiz, donde) {
 }
 const sinCalc = quiz => quiz.map(({ calc, ...q }) => q);
 // Una fuente inventada suele dar «no existe». Si la página no deja entrar a programas, se da por buena.
+// Las direcciones las escribe Claude: solo se visitan webs públicas, nunca este ordenador ni la red de casa, y sin seguir redirecciones.
+const publica = async u => {
+  let d; try { d = new URL(u); } catch { return false; }
+  if (d.protocol !== 'https:' || d.port || d.username || net.isIP(d.hostname.replace(/[[\]]/g, ''))) return false;
+  return (await dns.lookup(d.hostname, { all: true })).every(x => x.family === 4 ? !/^(0|10|127|169\.254|192\.168|172\.(1[6-9]|2\d|3[01])|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])|22[4-9]|2[3-5]\d)\./.test(x.address) : /^[23]/.test(x.address));
+};
 async function fuenteMal(u) {
   if (SIN_RED) return false;
-  try { const r = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'Mozilla/5.0' } }); if (r.body) r.body.cancel().catch(() => {}); return r.status === 404 || r.status === 410; }
-  catch (e) { return /ENOTFOUND/.test(String(e.cause && e.cause.code)); }
+  try { if (!await publica(u)) return true; const r = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'Mozilla/5.0' } }); if (r.body) r.body.cancel().catch(() => {}); return r.status === 404 || r.status === 410; }
+  catch (e) { return /ENOTFOUND/.test(String(e.code || (e.cause && e.cause.code))); }
 }
 const largas = quiz => { const test = quiz.filter(q => Array.isArray(q.options)); return test.filter(q => { const n = q.options.map(o => String(o).length), m = Math.max(...n); return n[q.answer] === m && n.filter(x => x === m).length === 1; }).length > Math.max(1, test.length / 2); };
 async function revisarLeccion(l, web) {
@@ -124,4 +131,4 @@ async function duda(t, { apuntar }) {
   const r = await preguntar({ modelo: 'sonnet', minutos: 4, entrada: t.pregunta, sistema: 'Christian está aprendiendo con tarjetas en el móvil y no ha entendido algo. Explícaselo en español de España, en 60-130 palabras, claro y sin repetir lo que ya ha leído. Contesta solo con la explicación, en texto normal: sin títulos, sin asteriscos, sin LaTeX. Si no estás seguro de un dato, dilo.' });
   apuntar(r.uso); const x = r.texto.trim(); if (!x) throw fallo('claude', 'vacío'); return x.slice(0, 2500);
 }
-module.exports = { tema, preguntas, duda, cuentas, sacarJSON, reglas, norm, revisarLeccion };
+module.exports = { tema, preguntas, duda, cuentas, sacarJSON, reglas, norm, revisarLeccion, fuenteMal, publica };

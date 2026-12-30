@@ -1,3 +1,4 @@
+﻿# Este archivo se guarda en UTF-8 con BOM: sin él, Windows PowerShell rompe los acentos.
 # Programa el vigilante de Bocado en Windows: cada minuto, solo con la sesión iniciada, sin ventana.
 # Se puede volver a ejecutar sin problema (sustituye la tarea). Para quitarlo:
 #   Unregister-ScheduledTask -TaskName "Bocado - vigilante" -Confirm:$false
