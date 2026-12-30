@@ -52,12 +52,15 @@ function guardar(hacer) { // los cambios se escriben en orden
   return cola = cola.then(hacer).then(() => { if (canal) canal.postMessage('cambio'); return true; }).catch(e => { flash('No se ha podido guardar: ' + (e && e.message || e)); return false; });
 }
 const clon = o => structuredClone(o);
-function upd(tid, fn) { const t = getT(tid); if (!t) return Promise.resolve(false); const p = clon(prog(t)); fn(p); p.at = Date.now(); t.progress = p; return guardar(() => Almacen.progreso(tid, clon(p))); }
+function upd(tid, fn) { const t = getT(tid); if (!t) return Promise.resolve(false); const p = clon(prog(t)); fn(p); const at = p.at = Date.now(); t.progress = p;
+  return guardar(() => Almacen.progreso(tid, g => { const q = g || Nucleo.progresoVacio(); fn(q); q.at = at; return q; })).then(copiarLuego); }
+const copiarLuego = ok => { if (ok) Sincro.cambio(); return ok; };
 function apuntar(k, v) { meta = { ...meta, [k]: v }; return guardar(() => Almacen.meta(k, clon(v))); }
 function logDay(delta) {
   const d = today(), cur = { minutes: 0, lessons: 0, answered: 0, correct: 0, ...(days[d] || {}) };
   for (const k in delta) cur[k] = (cur[k] || 0) + delta[k];
-  days = { ...days, [d]: cur }; guardar(() => Almacen.dia(d, cur));
+  days = { ...days, [d]: cur };
+  guardar(() => Almacen.dia(d, g => { const v = { minutes: 0, lessons: 0, answered: 0, correct: 0, ...(g || {}) }; for (const k in delta) v[k] = (v[k] || 0) + delta[k]; return v; })).then(copiarLuego);
 }
 
 /* ---------- temas publicados: se bajan solos cuando hay internet ---------- */
@@ -73,9 +76,8 @@ async function bajarTemas(aviso) {
       const mio = getT(e.id); if (mio && mio.huella === e.huella) continue;
       const x = await fetch(`temas/${e.id}.json?v=${encodeURIComponent(e.huella)}`, { cache: 'no-store' }); if (!x.ok) continue;
       const t = await x.json(); if (t.id !== e.id || Nucleo.fallosTema(t, fig).length) continue; // un tema roto no sustituye a nada
-      const c = Nucleo.contenido({ ...t, huella: e.huella }), pr = (getT(e.id) || {}).progress || sueltos[e.id];
-      const n = { ...c, ...(pr ? { progress: pr } : {}) };
-      if (await guardar(() => Almacen.tema(n))) { temas = [...temas.filter(y => y.id !== n.id), n]; if (!mio) nuevos.push(n); }
+      const n = Nucleo.contenido({ ...t, huella: e.huella });
+      if (await guardar(() => Almacen.tema(n))) { const pr = (getT(e.id) || {}).progress || sueltos[e.id]; if (pr) n.progress = pr; temas = [...temas.filter(y => y.id !== n.id), n]; if (!mio) nuevos.push(n); }
     }
     if (nuevos.length) { const hechos = nuevos.map(t => norm(t.query || t.title)); await apuntar('pedidos', meta.pedidos.filter(p => !hechos.includes(norm(p.q)))); }
     await apuntar('mirado', Date.now());
@@ -209,12 +211,12 @@ function setReview(rev, key, ok) {
 function finishLesson() {
   if (!getT(S.topicId)) return;
   posJob = null;
-  const right = S.results.filter(Boolean).length;
+  const res = [...S.results], qs = [...S.qs], l = S.l, right = res.filter(Boolean).length, ahora = Date.now(); // copias: el guardado va después y S puede cambiar
   upd(S.topicId, p => {
-    p.done = Array.from(new Set([...(p.done || []), S.l]));
-    p.review = p.review || {}; p.pos = p.pos || {}; p.pos[S.l] = null;
-    S.results.forEach((ok, k) => setReview(p.review, S.l + '-' + S.qs[k], ok));
-    p.answered = (p.answered || 0) + S.results.length; p.correct = (p.correct || 0) + right; p.lastAt = Date.now();
+    p.done = Array.from(new Set([...(p.done || []), l]));
+    p.review = p.review || {}; p.pos = p.pos || {}; p.pos[l] = null;
+    res.forEach((ok, k) => setReview(p.review, l + '-' + qs[k], ok));
+    p.answered = (p.answered || 0) + res.length; p.correct = (p.correct || 0) + right; p.lastAt = ahora;
   });
   logDay({ lessons: 1, minutes: minutesSince(S.start), answered: S.results.length, correct: right });
   S.phase = 'done'; render();
@@ -258,7 +260,7 @@ function vHome() {
   const cont = ts.find(t => nextL(t) >= 0 && (prog(t).done || []).length > 0) || ts.find(t => nextL(t) >= 0);
   const due = ts.flatMap(dueItems).length;
   const lessonsTotal = ts.reduce((a, t) => a + (t.lessons || []).length, 0);
-  return `${msgBox()}
+  return `${msgBox()}${avisoDrive()}
   ${enLinea() ? '' : '<span class="off" role="status"><i></i>Sin internet. Tus lecciones y tu repaso funcionan igual.</span>'}
   <div class="card" id="newTopic" data-send role="group" aria-label="Pedir un tema">
     <div class="row sp" style="align-items:flex-start"><label for="q"><h1 style="font-size:28px">¿Qué quieres aprender?</h1></label><button type="button" class="gear" data-act="go" data-v="settings" aria-label="Ajustes"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
@@ -424,7 +426,8 @@ function vSettings() {
   const dias = meta.copia ? Math.floor((Date.now() - meta.copia) / 864e5) : null;
   return `${msgBox()}<div class="row sp"><h1 style="font-size:28px">Ajustes</h1><button class="btn alt sm" data-act="go" data-v="home">← Inicio</button></div>
   ${instalada() ? '' : '<div class="card"><div class="set"><b>Ponla en tu pantalla de inicio</b><span class="mu sm">En el iPhone, abre esta página en Safari, toca Compartir y luego «Añadir a pantalla de inicio». Hazlo antes de traer tu copia: la app instalada guarda sus propios datos.</span></div></div>'}
-  <div class="card"><div class="set"><b>Copia de seguridad</b><span class="mu sm">Tu progreso solo está en este dispositivo. ${dias == null ? 'Aún no has guardado ninguna copia.' : dias === 0 ? 'Última copia: hoy.' : `Última copia: ${fechaEs(meta.copia)}.`}</span></div>
+  ${memMode ? '' : driveHtml()}
+  <div class="card"><div class="set"><b>Copia de seguridad</b><span class="mu sm">${Sincro.conectado() ? 'Un archivo con todo, aparte de la copia de Drive.' : 'Tu progreso solo está en este dispositivo.'} ${dias == null ? 'Aún no has guardado ninguna copia.' : dias === 0 ? 'Última copia: hoy.' : `Última copia: ${fechaEs(meta.copia)}.`}</span></div>
     <button class="btn" data-act="exportar">Guardar una copia</button>
     <label class="btn alt" for="archivo">Traer una copia o un tema</label><input id="archivo" type="file" accept=".json,application/json">
     ${meta.hayAntes ? '<button class="link" data-act="deshacer">Deshacer la última copia que trajiste</button>' : ''}</div>
@@ -432,6 +435,77 @@ function vSettings() {
     <button class="btn alt" data-act="mirar">Buscar temas nuevos</button>
     ${meta.ocultos.length ? `<button class="link" data-act="recuperar">Recuperar ${meta.ocultos.length === 1 ? 'el tema quitado' : `los ${meta.ocultos.length} temas quitados`}</button>` : ''}</div>
   <div class="card"><div class="set"><b>Versión</b><span class="mu sm">${esc(document.querySelector('meta[name=version]').content)}</span></div><button class="btn alt" data-act="version">Buscar actualización</button></div>`;
+}
+
+/* ---------- copia en Drive ---------- */
+let copiasDrive = null, volver = null; // copias de otros días y la que se está a punto de recuperar
+const horaEs = ms => new Date(ms).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+function textoDrive() {
+  const e = Sincro.estado();
+  return e.tipo === 'copiando' ? 'Copiando…' : e.tipo === 'bien' ? 'Todo copiado.' : e.tipo === 'sinred' ? 'Sin conexión con Google. Se copiará cuando vuelva.' : e.tipo === 'error' ? e.texto : 'Pendiente de copiar.';
+}
+const ultimaDrive = () => { const h = Sincro.estado().hora; return h ? ` Última copia: ${horaEs(h)}.` : ''; };
+const nombreCopia = n => { const d = /(\d{4})-(\d\d)-(\d\d)/.exec(n); return d ? `${/^antes/.test(n) ? 'Antes de recuperar, ' : ''}${d[3]}/${d[2]}/${d[1]}` : n; };
+const resumenDoc = d => { const P = Object.values(d.progreso), n = P.reduce((a, p) => a + p.done.length, 0), r = P.reduce((a, p) => a + p.answered, 0); return `${n} ${n === 1 ? 'lección hecha' : 'lecciones hechas'} y ${r} ${r === 1 ? 'respuesta' : 'respuestas'}`; };
+function driveHtml() {
+  if (!Sincro.conectado()) return `<div class="card" id="drive"><div class="set"><b>Copia en Drive</b><span class="mu sm">Conéctalo para que tu progreso se copie solo en tu Drive y sea el mismo en todos tus dispositivos.</span></div>
+    <button class="btn" data-act="qr">Leer el código QR</button>
+    <div data-send id="codigof" style="display:flex;flex-direction:column;gap:8px"><label class="mu sm" for="codigo">O pega aquí el código</label><input id="codigo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn alt" data-act="send">Conectar</button></div></div>`;
+  return `<div class="card" id="drive"><div class="set"><b>Copia en Drive</b><span class="mu sm" id="drivet" role="status">${esc(textoDrive() + ultimaDrive())}</span></div>
+    ${volver ? `<p class="body sm" style="margin:0">¿Volver a la copia del ${esc(volver.nombre)}? Tiene ${resumenDoc(volver.doc)}; ahora tienes ${resumenDoc({ progreso: progresos() })}. Quedará así en todos tus dispositivos. Podrás deshacerlo.</p><button class="btn" data-act="volversi">Volver a esa copia</button><button class="btn alt" data-act="volverno">Cancelar</button>`
+    : `<button class="btn" data-act="copiarya">Copiar ahora</button>
+    ${copiasDrive ? copiasDrive.length ? copiasDrive.map((c, i) => `<button class="btn alt" data-act="vercopia" data-k="${i}">${esc(nombreCopia(c.nombre))}</button>`).join('') : '<span class="mu sm">Aún no hay copias de otros días.</span>' : '<button class="btn alt" data-act="vercopias">Recuperar una copia de otro día</button>'}
+    ${S.confirmDel ? '<span class="mu sm">Lo que tienes se queda aquí y en Drive, pero dejará de copiarse. Para volver a conectar necesitarás el código.</span><button class="btn alt" data-act="descon">Sí, desconectar</button>' : '<button class="link" data-act="askdel">Desconectar este dispositivo</button>'}`}</div>`;
+}
+const avisoDrive = () => Sincro.estado().grave ? `<div class="note" role="alert">Tu progreso no se está copiando. ${esc(Sincro.estado().texto)} <button class="link" data-act="go" data-v="settings">Ver en Ajustes</button></div>` : '';
+let gravePintado = false;
+function pintarDrive() {
+  const e = document.getElementById('drivet'); if (e) e.textContent = textoDrive() + ultimaDrive();
+  const g = !!Sincro.estado().grave; if (g !== gravePintado) { gravePintado = g; bg(); }
+}
+async function conectarDrive(texto) {
+  const vaciar = () => { const i = document.getElementById('codigo'); if (i) i.value = ''; }; // si se queda el malo, el siguiente se pega detrás
+  if (!Drive.leerCodigo(texto)) { vaciar(); return flash('Ese código no es de Bocado o está incompleto.'); }
+  flash('Conectando…');
+  try { await Sincro.conectar(texto); copiasDrive = volver = null; vaciar(); flash('Conectado a tu Drive.'); } catch (e) { if (e.tipo === 'clave') vaciar(); flash(Drive.explicar(e)); }
+}
+// El lector de QR solo se carga si se usa. La cámara va fuera de #app para que ningún redibujo la corte.
+let pararQR = null;
+function cerrarQR() { const d = document.getElementById('qr'); if (d) d.remove(); if (pararQR) pararQR(); pararQR = null; }
+async function abrirQR() {
+  cerrarQR(); const d = document.createElement('div'); d.id = 'qr'; d.className = 'sheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Leer el código QR');
+  d.innerHTML = '<b>Leer el código QR</b><p class="mu sm" role="status" style="margin:0">Apunta a la pantalla del ordenador.</p><video playsinline muted style="width:100%;max-height:50vh;border-radius:14px;background:#000"></video><button class="btn alt" data-act="qrx">Cancelar</button>'; document.body.append(d);
+  const di = t => { d.querySelector('p').textContent = t; };
+  try {
+    if (typeof jsQR === 'undefined') await new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'qr/jsQR.js'; s.onload = ok; s.onerror = () => mal(new Error('lector')); document.head.append(s); });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('cámara');
+    const flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }), v = d.querySelector('video'); let activo = true;
+    const parar = () => { activo = false; flujo.getTracks().forEach(t => t.stop()); v.srcObject = null; };
+    if (!d.isConnected) return parar(); pararQR = parar;
+    v.srcObject = flujo; await v.play(); const l = document.createElement('canvas'), g = l.getContext('2d', { willReadFrequently: true });
+    (function mirar() {
+      if (!activo) return;
+      if (v.videoWidth) {
+        const k = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); l.width = Math.round(v.videoWidth * k); l.height = Math.round(v.videoHeight * k); g.drawImage(v, 0, 0, l.width, l.height);
+        const r = jsQR(g.getImageData(0, 0, l.width, l.height).data, l.width, l.height, { inversionAttempts: 'dontInvert' });
+        if (r && r.data) { if (Drive.leerCodigo(r.data)) { cerrarQR(); return conectarDrive(r.data); } di('Ese código no es el de Bocado.'); }
+      }
+      setTimeout(mirar, 150);
+    })();
+  } catch (e) { if (!d.isConnected) return; if (pararQR) pararQR(); pararQR = null; d.querySelector('video').remove(); di('No he podido abrir la cámara. Dale permiso o pega el código.'); }
+}
+async function verCopias() { try { flash('Buscando copias…'); copiasDrive = (await Sincro.pedir('copias')).copias; S.msg = ''; } catch (e) { S.msg = Drive.explicar(e); } render(); }
+async function verCopia(c) {
+  try {
+    flash('Trayendo la copia…'); const doc = JSON.parse((await Sincro.pedir('copia', { id: c.id })).datos), mal = Nucleo.revisarNube(doc); if (mal) throw { tipo: mal };
+    volver = { nombre: nombreCopia(c.nombre), doc: { progreso: doc.progreso, dias: doc.dias } }; S.msg = '';
+  } catch (e) { S.msg = e instanceof SyntaxError ? 'Esa copia está dañada.' : Drive.explicar(e); }
+  render();
+}
+async function volverA() {
+  const v = volver; volver = null; copiasDrive = null;
+  const antes = { temas: clon(temas), progreso: clon(progresos()), dias: clon(days), ocultos: [...meta.ocultos] };
+  if (await guardar(async () => { await Almacen.meta('antes', antes); await Almacen.meta('hayAntes', true); await Sincro.imponer(v.doc); })) { await cargar(); flash(`Hecho. Todo está como en la copia del ${v.nombre}.`); render(); }
 }
 
 /* ---------- copias ---------- */
@@ -452,7 +526,7 @@ async function importar(archivo) {
   const T = new Map(temas.map(t => [t.id, t])), P = progresos();
   for (const t of c.temas) { const mio = T.get(t.id); T.set(t.id, mio && mio.huella ? mio : Nucleo.contenido(t)); if (t.progress) P[t.id] = Nucleo.unirProgreso(P[t.id], t.progress); }
   const nuevo = { temas: [...T.values()].map(t => Nucleo.contenido(t)), progreso: P, dias: Nucleo.unirDias(days, c.dias) };
-  const ok = await guardar(async () => { await Almacen.meta('antes', antes); await Almacen.meta('hayAntes', true); await Almacen.sustituir(nuevo); });
+  const ok = await guardar(async () => { await Almacen.meta('antes', antes); await Almacen.meta('hayAntes', true); await Almacen.sustituir(nuevo); }).then(copiarLuego);
   if (!ok) return;
   const ids = c.temas.map(t => t.id); meta.hayAntes = true; await apuntar('ocultos', meta.ocultos.filter(x => !ids.includes(x)));
   await cargar(); flash(`Traído: ${c.temas.length} ${c.temas.length === 1 ? 'tema' : 'temas'}${Object.keys(c.dias).length ? ` y ${Object.keys(c.dias).length} días de estadísticas` : ''}. Lo que ya tenías aquí se ha conservado.`);
@@ -460,7 +534,7 @@ async function importar(archivo) {
 }
 async function deshacer() {
   const a = (await Almacen.leer()).meta.antes; if (!a) return;
-  if (await guardar(async () => { await Almacen.sustituir(a); await Almacen.meta('hayAntes', false); await Almacen.meta('ocultos', a.ocultos); await Almacen.meta('antes', null); })) { await cargar(); flash('Hecho. Todo está como antes de traer la copia.'); }
+  if (await guardar(async () => { if (Sincro.conectado()) await Sincro.imponer({ progreso: a.progreso, dias: a.dias }); await Almacen.sustituir(a); await Almacen.meta('hayAntes', false); await Almacen.meta('ocultos', a.ocultos); await Almacen.meta('antes', null); })) { await cargar(); flash('Hecho. Todo está como antes de traer la copia.'); }
 }
 
 
@@ -475,7 +549,7 @@ document.fonts.addEventListener('loadingdone', fitStory);
 
 function render() {
   if (held(2)) return;
-  waiting = 0;
+  waiting = 0; if (porLeer && !estudiando()) releer();
   const v = S.view;
   const f = document.activeElement, keep = [...app.querySelectorAll('input[id]:not([type=file]),select[id],textarea[id]')].map(e => [e.id, e.value]);
   const fid = f && app.contains(f) && f.id, sel = fid && f.selectionStart, oldSt = app.querySelector('.stage'), sk = S.view + S.topicId + S.l + S.phase + S.card + S.qi, top = oldSt && render.sk === sk ? oldSt.scrollTop : 0;
@@ -495,6 +569,7 @@ function send(box) {
   if (!box) return;
   if (box.id === 'notaf') { const k = notaClave(), v = box.querySelector('textarea').value.trim().slice(0, 1500); upd(notaTema(), p => { p.extra = { ...(p.extra || {}), [k]: v }; }); return closeHelp(); }
   const i = box.querySelector('input'), v = i.value.trim();
+  if (box.id === 'codigof') return conectarDrive(v);
   if (box.id === 'newTopic') { if (v) createTopic(v, box.querySelector('select').value || 'auto'); else i.focus(); }
   else {
     const q = curQ(), a = curA(), n = parseNum(v); a.val = v;
@@ -543,7 +618,7 @@ function onTap(e) {
   if (S.view === 'lesson' && (a === 'go' || a === 'topic' || a === 'lesson')) { keepPos(); flushPos(); }
   if (S.view === 'review' && (a === 'go' || a === 'topic')) { closeReview(); S.rv = null; }
   if (a === 'send') return send(b.closest('[data-send]'));
-  if (a === 'go') { S.view = b.dataset.v; S.rv = null; S.confirmDel = false; render(); scrollTo(0, 0); }
+  if (a === 'go') { cerrarQR(); copiasDrive = volver = null; S.view = b.dataset.v; S.rv = null; S.confirmDel = false; render(); scrollTo(0, 0); }
   else if (a === 'clearmsg') { S.msg = ''; render(); }
   else if (a === 'topic') { S.view = 'topic'; S.topicId = b.dataset.id; S.confirmDel = false; render(); scrollTo(0, 0); }
   else if (a === 'lesson') openLesson(b.dataset.id, Number(b.dataset.l));
@@ -561,6 +636,14 @@ function onTap(e) {
   else if (a === 'recuperar') { apuntar('ocultos', []); bajarTemas(true); }
   else if (a === 'mirar') bajarTemas(true);
   else if (a === 'exportar') exportar();
+  else if (a === 'copiarya') Sincro.sincronizar();
+  else if (a === 'qr') abrirQR();
+  else if (a === 'qrx') cerrarQR();
+  else if (a === 'vercopias') verCopias();
+  else if (a === 'vercopia') verCopia(copiasDrive[Number(b.dataset.k)]);
+  else if (a === 'volversi') volverA();
+  else if (a === 'volverno') { volver = null; render(); }
+  else if (a === 'descon') { S.confirmDel = false; Sincro.desconectar().then(() => { copiasDrive = volver = null; render(); }); }
   else if (a === 'deshacer') deshacer();
   else if (a === 'version') buscarVersion();
   else if (a === 'copiaped') copiar(encargo(meta.pedidos[Number(b.dataset.k)]), 'Encargo copiado. Pégalo en Claude Code, en el proyecto Bocado.');
@@ -578,7 +661,7 @@ function onTap(e) {
   else if (a === 'ord') { const x = curA(), k = Number(b.dataset.k), i = x.seq.indexOf(k); if (i >= 0) x.seq.splice(i, 1); else x.seq.push(k); render(); }
   else if (a === 'ordok') { if (curA().seq.length < curQ().items.length) return; answer(curA().seq.every((k, i) => k === i)); }
   else if (a === 'qnext') { if (S.qi < S.qs.length - 1) { S.qi++; S.a = newA(curQ()); keepPos(); render(); } else finishLesson(); }
-  else if (a === 'star') { const k = S.l + '-' + S.card; upd(S.topicId, p => { const s = p.saved || []; p.saved = s.includes(k) ? s.filter(x => x !== k) : [...s, k]; }); render(); }
+  else if (a === 'star') { const k = S.l + '-' + S.card, quita = (prog(getT(S.topicId)).saved || []).includes(k); upd(S.topicId, p => { const s = (p.saved || []).filter(x => x !== k); p.saved = quita ? s : [...s, k]; }); render(); }
   else if (a === 'saved') { S.saved = !S.saved; render(); }
   else if (a === 'card') openCard(b.dataset.id, Number(b.dataset.l), Number(b.dataset.c));
   else if (a === 'practice') practice(b.dataset.id);
@@ -601,11 +684,19 @@ document.addEventListener('keydown', e => {
 });
 
 async function cargar() {
-  const g = await Almacen.leer(), ids = new Set(g.temas.map(t => t.id));
+  let g, c; do { c = cola; await c; g = await Almacen.leer(); } while (c !== cola); // si entre medias se ha guardado algo, se lee otra vez
+  const ids = new Set(g.temas.map(t => t.id));
   temas = g.temas; days = g.dias; sueltos = Object.fromEntries(Object.entries(g.progreso).filter(([id]) => !ids.has(id)));
   meta = { pedidos: g.meta.pedidos || [], ocultos: g.meta.ocultos || [], copia: g.meta.copia || 0, mirado: g.meta.mirado || 0, hayAntes: g.meta.hayAntes === true };
 }
-if (canal) canal.onmessage = () => { if (S.view !== 'lesson' && S.view !== 'review') cola.then(cargar).then(bg).catch(() => {}); };
+// Drive u otra ventana ha cambiado algo: se vuelve a leer, pero nunca a mitad de una lección o un repaso
+let porLeer = false;
+const estudiando = () => S.view === 'lesson' || S.view === 'review';
+function releer() {
+  if (estudiando()) { porLeer = true; return Promise.resolve(); }
+  porLeer = false; return cargar().then(bg).catch(oops);
+}
+if (canal) canal.onmessage = () => releer();
 
 /* ---------- versión nueva: se descarga entera y entra cuando tú lo dices ---------- */
 let sw = null, recargar = false;
@@ -631,6 +722,7 @@ async function init() {
   loaded = true; render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   bajarTemas();
+  if (!memMode) Sincro.iniciar({ aplicado: () => { if (canal) canal.postMessage('cambio'); return releer(); }, avisar: pintarDrive }).then(bg);
 }
 init();
 }

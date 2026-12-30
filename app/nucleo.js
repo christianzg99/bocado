@@ -77,6 +77,51 @@ const Nucleo = (() => {
     for (const d in b) r[d] = Object.fromEntries(CAMPOS_DIA.map(k => [k, Math.max((a[d] || {})[k] || 0, b[d][k] || 0)]));
     return r;
   }
+
+  /* ---------- lo mismo en varios dispositivos ---------- */
+  // Texto que no depende del orden en que se guardaron las cosas
+  const estable = v => Array.isArray(v) ? '[' + v.map(estable).join() + ']' : esObjeto(v) ? '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + estable(v[k])).join() + '}' : JSON.stringify(v === undefined ? null : v);
+  const igual = (a, b) => estable(a) === estable(b);
+  // Dato a dato: vale el lado que lo cambió desde la base; si fueron los dos, lo decide `gano`. Que me falte algo no es haberlo borrado.
+  function unirMapa(b, m, s, gano) {
+    const r = { ...s };
+    for (const k in m) if (!igual(m[k], b[k]) && (gano || !(k in s) || igual(s[k], b[k]))) r[k] = m[k];
+    return r;
+  }
+  const lista = L => Object.fromEntries((L || []).map(x => [x, true]));
+  const sumar = (b, m, s) => (s || 0) + Math.max(0, (m || 0) - (b || 0)); // lo de Drive más lo que he sumado yo
+  function unirTresProgreso(b, m, s) {
+    b = b || progresoVacio(); s = s || progresoVacio();
+    const gano = (m.at || 0) >= (s.at || 0), B = lista(b.saved), M = lista(m.saved), Z = lista(s.saved), answered = sumar(b.answered, m.answered, s.answered);
+    return {
+      ...(gano ? { ...s, ...m } : { ...m, ...s }), done: [...new Set([...(s.done || []), ...(m.done || []).filter(x => !(b.done || []).includes(x))])].sort((x, y) => x - y),
+      answered, correct: Math.min(answered, sumar(b.correct, m.correct, s.correct)),
+      review: unirMapa(b.review || {}, m.review || {}, s.review || {}, gano), extra: unirMapa(b.extra || {}, m.extra || {}, s.extra || {}, gano), pos: unirMapa(b.pos || {}, m.pos || {}, s.pos || {}, gano),
+      saved: [...new Set([...(s.saved || []), ...(m.saved || [])])].filter(x => B[x] ? M[x] && Z[x] : true), // quitar una estrella sí cuenta
+      at: Math.max(m.at || 0, s.at || 0), ...(m.lastAt || s.lastAt ? { lastAt: Math.max(m.lastAt || 0, s.lastAt || 0) } : {})
+    };
+  }
+  // base: cómo estaba todo la última vez que este dispositivo y Drive coincidieron (null si es la primera vez)
+  function unirTres(base, mio, suyo) {
+    if (!base) {
+      const progreso = { ...suyo.progreso }; for (const id in mio.progreso) progreso[id] = unirProgreso(mio.progreso[id], suyo.progreso[id]);
+      return { progreso, dias: unirDias(suyo.dias, mio.dias) };
+    }
+    const progreso = { ...suyo.progreso }, dias = { ...suyo.dias };
+    for (const id in mio.progreso) if (!igual(mio.progreso[id], base.progreso[id])) progreso[id] = unirTresProgreso(base.progreso[id], mio.progreso[id], suyo.progreso[id]);
+    for (const d in mio.dias) if (!igual(mio.dias[d], base.dias[d])) dias[d] = Object.fromEntries(CAMPOS_DIA.map(k => [k, sumar((base.dias[d] || {})[k], mio.dias[d][k], (suyo.dias[d] || {})[k])]));
+    return { progreso, dias };
+  }
+  // Lo que llega de Drive se comprueba entero antes de tocar nada. Devuelve '' si está bien, 'nuevo' o 'roto'.
+  const CLAVE_P = /^\d+-q?\d+$/, mapaDe = (o, k, v) => o == null || (esObjeto(o) && Object.entries(o).every(([a, b]) => k.test(a) && v(b)));
+  function revisarNube(j) {
+    if (!esObjeto(j) || !Number.isInteger(j.formato)) return 'roto';
+    if (j.formato > 1) return 'nuevo';
+    const bien = esObjeto(j.progreso) && esObjeto(j.dias) && (j.envios == null || esObjeto(j.envios)) &&
+      Object.entries(j.progreso).every(([id, p]) => RE_ID.test(id) && !fallosProgreso(p) && (p.at == null || Number.isFinite(p.at)) && (p.lastAt == null || Number.isFinite(p.lastAt)) && (p.saved == null || (Array.isArray(p.saved) && p.saved.every(x => CLAVE_P.test(x)))) && mapaDe(p.extra, CLAVE_P, x => typeof x === 'string') && mapaDe(p.pos, /^\d+$/, x => x == null || (esObjeto(x) && (x.qs == null || Array.isArray(x.qs)) && (x.r == null || Array.isArray(x.r))))) &&
+      Object.entries(j.dias).every(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d) && esObjeto(v) && Object.values(v).every(n => Number.isFinite(n) && n >= 0));
+    return bien ? '' : 'roto';
+  }
   const fallosProgreso = p => {
     if (!esObjeto(p)) return 'no es un progreso';
     if (!Array.isArray(p.done) || p.done.some(x => !Number.isInteger(x) || x < 0)) return 'lecciones hechas';
@@ -98,6 +143,6 @@ const Nucleo = (() => {
     for (const [d, v] of Object.entries(esObjeto(j.dias) ? j.dias : {})) if (/^\d{4}-\d\d-\d\d$/.test(d) && esObjeto(v)) dias[d] = Object.fromEntries(CAMPOS_DIA.map(k => [k, Math.max(0, Number(v[k]) || 0)]));
     return { temas, dias };
   }
-  return { NIVELES, RE_ID, pregunta, fallosTema, contenido, progresoVacio, unirProgreso, unirDias, leerCopia };
+  return { NIVELES, RE_ID, pregunta, fallosTema, contenido, progresoVacio, unirProgreso, unirDias, unirTres, igual, revisarNube, leerCopia };
 })();
 if (typeof module !== 'undefined') module.exports = Nucleo;

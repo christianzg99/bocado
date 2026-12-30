@@ -26,13 +26,15 @@ HTML, CSS y JavaScript normales, sin instalar nada ni `type="module"`. Solo se p
   - `app.js`: pantallas y lógica. `render()` pinta lo que diga `S`; los clics van por `data-act` y llegan a `onTap()`.
   - `nucleo.js`: reglas sin pantalla que comparten app, herramientas y pruebas: qué es un tema o una pregunta válida, unir progresos y leer copias. Si cambia una regla, aquí.
   - `almacen.js`: guardado en IndexedDB (`temas`, `progreso`, `dias`, `meta`). El contenido va aparte del progreso.
+  - `drive.js` y `sincro.js`: la copia en Drive y el mismo progreso en todos los dispositivos. `drive.js` habla con el script de Google; `sincro.js` decide cuándo copiar y cómo unir. `qr/` lee el código para conectar.
   - `vis.js`: dibuja las imágenes a partir de datos (`Vis.render`); devuelve '' si algo no se puede dibujar. `katex/` pone las fórmulas.
   - `ideas.js`: banco de ideas de «Sugiéreme» y «Sorpréndeme»; funcionan sin internet. Amplíalo cuando se quede corto.
   - `sw.js`: permite abrirla sin internet. Guarda la app entera; una versión nueva se descarga y espera a que él toque «Actualizar».
 - `temas/<id>.json`: un archivo por tema. Formato en `docs/formato-tema.md`.
 - `herramientas/`: `revisar.js` (valida temas), `construir.js` (crea `sitio/`, el índice de temas y la versión), `servir.js` (la abre en el ordenador).
+- `servidor/`: el script que vive en su cuenta de Google (`Codigo.js`, sacado del de Gym Zeta) y `publicar.js`, que lo sube siempre a la misma dirección. No se publica en la web.
 - `.github/workflows/publicar.yml`: publica `main` en GitHub Pages. En una rama `claude/**` que **solo** añade o cambia temas válidos, los une a `main` y publica sin preguntar; si trae algo más, no toca nada.
-- `privado/`: copias con su progreso. **Nunca entra en Git.**
+- `privado/`: copias con su progreso, la clave de Drive y la dirección del script. **Nunca entra en Git.**
 
 ### Cómo llega un tema al iPhone
 
@@ -43,11 +45,23 @@ HTML, CSS y JavaScript normales, sin instalar nada ni `type="module"`. Solo se p
 
 «No lo entiendo» abre el chat de Claude con la pregunta escrita; no hay claves de API ni se gastan fuera de su suscripción. No añadas ninguna clave a la app: el repositorio es público.
 
+### Cómo se copia en Drive
+
+1. En su Drive, carpeta «Bocado»: `datos.json` (lo último) y `copias/` (30 días y la última de cada mes). El script solo ve los archivos que crea él.
+2. Cada dispositivo se conecta con el código de `privado/conectar.html` (Ajustes → «Leer el código QR» o pegarlo). La clave se queda en ese dispositivo y en `privado/`; el script solo guarda su huella.
+3. Al unir se compara con `base`, lo último en que coincidieron (`Nucleo.unirTres`). Las cuentas se suman y el repaso se une pregunta a pregunta.
+4. Van progreso y días. No van los temas (ya están publicados), los pedidos ni los quitados.
+
+Si cambia `servidor/Codigo.js`: `cd servidor && npm install && node publicar.js`. Si pierde el móvil o se ve el código: borrar `privado/clave.txt`, `node herramientas/clave.js`, `node servidor/publicar.js`, `node herramientas/qr.js` y volver a conectar sus dispositivos.
+
 ## Datos: lo que no se puede romper
 
-- El progreso solo está en cada dispositivo. No va al repositorio, ni en ejemplos, ni en pruebas, ni en mensajes de commit.
+- El progreso está en cada dispositivo y, si lo conecta, en su Drive. No va al repositorio, ni en ejemplos, ni en pruebas, ni en mensajes de commit.
 - El progreso señala cada pregunta por su sitio (`lección-pregunta`, desde 0). En un tema ya publicado **no muevas ni quites lecciones o preguntas**: se añade al final. `revisar.js` lo comprueba. No cambies el `id` de un tema.
 - `progress.at` es cuándo cambió por última vez; `Nucleo.unirProgreso()` manda lo más reciente y conserva lo que solo está en el otro lado.
+- `Nucleo.unirProgreso()` y `unirDias()` son para traer una copia o conectar por primera vez. Para sincronizar, siempre `unirTres()`: las otras dos pierden repasos y no suman.
+- El progreso se cambia sobre lo guardado (`Almacen.progreso(id, fn)`), no sobre lo que tiene la pantalla. `fn` se ejecuta después: no puede leer `S` dentro.
+- Cada envío a Drive se apunta antes de salir (`pend`). Es lo que evita contar dos veces si se corta la respuesta.
 - No cambies el formato guardado sin una migración que conserve lo que hay (`Almacen.abrir`, versión de la base) y su prueba.
 - Todo texto que venga de un tema o de una copia pasa por `esc()` antes de llegar a la pantalla.
 - Al traer una copia se guarda antes cómo estaba todo (`meta.antes`) y se puede deshacer.
@@ -63,7 +77,7 @@ HTML, CSS y JavaScript normales, sin instalar nada ni `type="module"`. Solo se p
 ## Reglas
 
 - Antes de un cambio grande, enséñale el plan y espera su sí. Un tema pedido no es un cambio grande: hazlo entero.
-- Antes de cada commit: `node herramientas/revisar.js` y `cd pruebas && npm test` (usa el Chrome del ordenador y datos inventados; la primera vez, `npm install`). Si solo cambian temas, basta con `revisar.js`. Si añades algo, añade su prueba.
+- Antes de cada commit: `node herramientas/revisar.js` y `cd pruebas && npm test` (usa el Chrome del ordenador y datos inventados; la primera vez, `npm install` en `pruebas` y en `servidor`). Si tocas la sincronización, además `sh deprisa.sh 10`: sus fallos salen a ratos. Si solo cambian temas, basta con `revisar.js`. Si añades algo, añade su prueba.
 - Prueba cada cambio en 390×844 y 1440×900 antes de decirle que está. Para verla: `node herramientas/servir.js`.
 - Commit con el mensaje en español y `git push`.
 - No inventes datos suyos: si falta uno, pregúntaselo.

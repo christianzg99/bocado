@@ -1,14 +1,14 @@
 const { test, expect } = require('@playwright/test'), fs = require('fs'), path = require('path');
-const { construir, SITIO } = require('../herramientas/construir'), { servir } = require('../herramientas/servir'), { tema, copia } = require('./inventado');
+const { construir } = require('../herramientas/construir'), { servir } = require('../herramientas/servir'), { tema, copia } = require('./inventado');
 const { huella } = require('../herramientas/comun');
 let s, URL_;
-const PUB = path.join(__dirname, 'test-sitio');
+const PUB = path.join(__dirname, 'test-sitio', 'app-' + process.pid);
 const publicar = L => { // solo temas inventados
   fs.rmSync(path.join(PUB, 'temas'), { recursive: true, force: true }); fs.mkdirSync(path.join(PUB, 'temas'));
   for (const t of L) fs.writeFileSync(path.join(PUB, 'temas', t.id + '.json'), JSON.stringify(t));
   fs.writeFileSync(path.join(PUB, 'temas/indice.json'), JSON.stringify(L.map(t => ({ id: t.id, titulo: t.title, huella: huella(t) }))));
 };
-test.beforeAll(async () => { construir(); fs.rmSync(PUB, { recursive: true, force: true }); fs.cpSync(SITIO, PUB, { recursive: true }); s = await servir(0, PUB); URL_ = `http://localhost:${s.address().port}/`; });
+test.beforeAll(async () => { fs.mkdirSync(path.dirname(PUB), { recursive: true }); construir(PUB); s = await servir(0, PUB); URL_ = `http://localhost:${s.address().port}/`; });
 test.afterAll(() => { s.close(); fs.rmSync(PUB, { recursive: true, force: true }); });
 
 let fallos;

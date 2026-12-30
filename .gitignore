@@ -4,3 +4,5 @@ node_modules/
 pruebas/test-results/
 pruebas/test-sitio/
 pruebas/playwright-report/
+servidor/dist/
+servidor/.clasp.json
