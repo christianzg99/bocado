@@ -71,6 +71,7 @@ Si cambia `servidor/Codigo.js`: `cd servidor && npm install && node publicar.js`
 - Copia siempre las listas que vienen de lo guardado antes de cambiarlas (`[...o.r]`). Una lista de solo lectura hizo que «Comprobar» no hiciera nada, y costó tres intentos encontrarlo.
 - No uses `<form>`: hay ventanas que bloquean el envío sin avisar. Botones con `data-act="send"`.
 - Los toques se resuelven al levantar el dedo (`touchend`), no con el `click`: en el iPhone se perdían. Mientras hay un dedo puesto no se redibuja (`held()`).
+- En `servidor/appsscript.json`, el servicio avanzado de Drive parece sobrar porque el código no lo usa, pero es lo que activa Drive en el proyecto de Google. Sin él todo responde 403.
 - Los errores salen en pantalla (`oops`). No los escondas.
 - No des nada por arreglado sin reproducir antes el fallo y ver después que ya no pasa.
 
