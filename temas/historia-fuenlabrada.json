@@ -1,0 +1,2095 @@
+{
+ "id": "historia-fuenlabrada",
+ "title": "Historia de Fuenlabrada",
+ "query": "Historia de Fuenlabrada",
+ "area": "Historia",
+ "level": "basico",
+ "summary": "Aprenderás cómo dos aldeas y una fuente acabaron siendo una ciudad de 190.000 habitantes, y a distinguir lo probado de lo que solo se cuenta.",
+ "web": true,
+ "createdAt": 1798590225486,
+ "lessons": [
+  {
+   "title": "Antes de Fuenlabrada: romanos y visigodos",
+   "goal": "Sabrás quién vivía en estas tierras mil años antes de que existiera el pueblo.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Un pueblo nuevo en tierra vieja",
+     "body": "Fuenlabrada nació en la Edad Media, pero su suelo guarda historias mucho más antiguas. Al construir una nave en la calle Faisán aparecieron fósiles de animales diminutos de hace unos 14 millones de años. Y en Loranca, una antigua aldea del municipio, vivió gente sin interrupción desde el siglo I hasta principios del VII. Esos siglos abarcan el Imperio romano, su final y la época visigoda.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "Hace 14 Ma",
+         "fauna de la calle Faisán"
+        ],
+        [
+         "Siglo I",
+         "empieza a vivir gente en Loranca"
+        ],
+        [
+         "Siglo IV",
+         "primeras tumbas, a finales"
+        ],
+        [
+         "Siglo VII",
+         "acaba esa ocupación"
+        ]
+       ],
+       "cap": "Lo que hubo antes del pueblo"
+      }
+     ]
+    },
+    {
+     "title": "Una zona industrial romana",
+     "body": "Entre 2005 y 2006, las obras del polígono El Bañuelo sacaron a la luz siete hornos romanos. Se cree que tres servían para hacer cal, o cal y ladrillos a la vez. Eran redondos u ovalados y tenían una gran boca por donde se metía el combustible. Otros dos eran rectangulares y estaban apartados. Es una coincidencia curiosa: donde hoy hay naves, hace muchos siglos ya se fabricaban materiales.",
+     "vis": [
+      {
+       "t": "svg",
+       "cap": "Horno de cal, visto de lado (esquema)",
+       "code": "<svg viewBox='0 0 340 190'><path d='M150 150 L150 70 Q200 20 250 70 L250 150 Z' fill='none' stroke='#F2F2F0' stroke-width='2.5'/><path d='M150 118 L70 118 L70 150 L150 150' fill='none' stroke='#FF8A4C' stroke-width='2.5'/><line x1='40' y1='150' x2='300' y2='150' stroke='#F2F2F0' stroke-width='2'/><circle cx='182' cy='92' r='9' fill='none' stroke='#5EE3C1' stroke-width='2'/><circle cx='204' cy='80' r='9' fill='none' stroke='#5EE3C1' stroke-width='2'/><circle cx='222' cy='96' r='9' fill='none' stroke='#5EE3C1' stroke-width='2'/><path d='M165 146 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0' fill='none' stroke='#FF8A4C' stroke-width='2.5'/><text x='108' y='108' font-family='sans-serif' font-size='13' fill='#FF8A4C' text-anchor='middle'>Boca</text><text x='110' y='172' font-family='sans-serif' font-size='13' fill='#FF8A4C' text-anchor='middle'>combustible</text><text x='262' y='80' font-family='sans-serif' font-size='13' fill='#5EE3C1' text-anchor='start'>Piedra</text><text x='200' y='172' font-family='sans-serif' font-size='13' fill='#FF8A4C' text-anchor='middle'>Fuego</text></svg>"
+      }
+     ]
+    },
+    {
+     "title": "Dos cementerios vecinos",
+     "body": "Cerca de los restos romanos se excavaron dos cementerios, separados por unos 200 metros. Se usaron entre finales del siglo IV y principios del VII. El primero tenía 206 tumbas y 217 personas; el segundo, 57 tumbas y 58 personas. Hay más personas que tumbas porque algunas sepulturas guardaban a más de una. Los dos funcionaron a la vez, así que quizá los usaban dos grupos que compartían la zona.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "Cementerio A",
+         206
+        ],
+        [
+         "Cementerio B",
+         57
+        ]
+       ],
+       "hi": [
+        0
+       ],
+       "cap": "Tumbas excavadas",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "title": "Costumbres que no se borran",
+     "body": "En esa época el cristianismo ya era la religión oficial, pero en las tumbas de Loranca hay restos de banquetes funerarios: comer junto al muerto era un rito pagano. Enseña algo útil para leer cualquier época: las creencias no cambian de un día para otro. La gente adopta lo nuevo y mantiene parte de lo viejo durante generaciones, como quien hoy celebra una fiesta sin creer en su origen.",
+     "vis": [
+      {
+       "t": "cmp",
+       "d": [
+        [
+         "Lo nuevo",
+         "religión cristiana"
+        ],
+        [
+         "Lo viejo",
+         "banquetes junto al muerto"
+        ]
+       ],
+       "cap": "Lo que convive en las mismas tumbas"
+      }
+     ]
+    },
+    {
+     "title": "Un hueco de siglos",
+     "body": "Aquella ocupación se acaba a comienzos del siglo VII. Fuenlabrada no aparece hasta unos 700 años después, así que no se puede decir que los romanos fundaran la ciudad. Hubo gente en el mismo suelo, pero no una población continua que sepamos. Cuando oigas que un lugar «tiene dos mil años de historia», pregunta si es la misma comunidad o solo el mismo terreno.",
+     "vis": [
+      {
+       "t": "plot",
+       "x": [
+        0,
+        2000
+       ],
+       "y": [
+        0,
+        1
+       ],
+       "yt": false,
+       "xt": [
+        0,
+        600,
+        1375,
+        2000
+       ],
+       "h": 130,
+       "items": [
+        {
+         "k": "rect",
+         "x": [
+          30,
+          610
+         ],
+         "y": [
+          0.2,
+          0.6
+         ],
+         "s": "Yacimiento"
+        },
+        {
+         "k": "rect",
+         "x": [
+          1375,
+          2000
+         ],
+         "y": [
+          0.2,
+          0.6
+         ],
+         "s": "Pueblo"
+        }
+       ],
+       "xl": "año",
+       "cap": "El hueco entre una ocupación y otra"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "t": "order",
+     "lvl": 1,
+     "q": "Ordena de lo más antiguo a lo más reciente.",
+     "items": [
+      "Fauna fósil de la calle Faisán",
+      "Comienza la vida en Loranca, en el siglo I",
+      "Última etapa de los cementerios, en el siglo VII",
+      "Nace Fuenlabrada"
+     ],
+     "why": "Los fósiles tienen unos 14 millones de años; Loranca estuvo ocupada del siglo I al VII, y el pueblo nació en el XIV."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "En los dos cementerios había 217 y 58 personas, en 206 y 57 tumbas. ¿Cuántas personas más que tumbas había en total?",
+     "answer": 12,
+     "tol": 0,
+     "unit": "personas",
+     "why": "217 + 58 = 275 personas y 206 + 57 = 263 tumbas. La diferencia es 12: algunas tumbas se compartieron."
+    },
+    {
+     "lvl": 2,
+     "q": "¿Por qué se piensa que los dos cementerios pudieron ser de grupos distintos?",
+     "options": [
+      "Se usaron a la vez y estaban separados",
+      "Uno era romano y el otro, medieval y cristiano",
+      "Uno guardaba solo a niños",
+      "Uno sustituyó al otro cuando se llenó del todo"
+     ],
+     "answer": 0,
+     "why": "Si se usaron en los mismos siglos, uno no reemplaza al otro. Eso encaja con dos grupos que compartían territorio."
+    },
+    {
+     "lvl": 3,
+     "q": "Un cartel dice: «Fuenlabrada, fundada por los romanos». ¿Qué le responderías?",
+     "options": [
+      "Hay siglos sin continuidad probada entre ambos",
+      "Es cierto, porque los hornos eran romanos y siguen allí",
+      "Es falso, porque allí nunca hubo romanos",
+      "Es cierto, porque el nombre viene del latín y eso lo prueba"
+     ],
+     "answer": 0,
+     "why": "Hubo ocupación romana, pero acaba en el siglo VII y el pueblo nace en el XIV. Mismo suelo no significa misma comunidad."
+    },
+    {
+     "lvl": 3,
+     "q": "En otra excavación aparece una tumba cristiana con restos de comida ritual. ¿Qué explicación encaja mejor con lo visto?",
+     "options": [
+      "Un rito antiguo siguió vivo bajo la nueva fe",
+      "La tumba es una falsificación moderna",
+      "Los enterrados rechazaban el cristianismo por completo",
+      "Dos tumbas de siglos distintos se mezclaron siempre por error"
+     ],
+     "answer": 0,
+     "why": "En Loranca pasa lo mismo: las costumbres paganas duraron generaciones dentro de una sociedad ya cristiana."
+    }
+   ],
+   "src": [
+    {
+     "t": "Comunidad de Madrid: centro de producción industrial de Loranca",
+     "u": "https://www.comunidad.madrid/node/75152"
+    },
+    {
+     "t": "Comunidad de Madrid: la necrópolis de Loranca",
+     "u": "https://www.comunidad.madrid/node/75160"
+    },
+    {
+     "t": "Comunidad de Madrid: yacimiento de la calle Faisán",
+     "u": "https://www.comunidad.madrid/node/75086"
+    }
+   ]
+  },
+  {
+   "title": "El nacimiento: una fuente y dos aldeas",
+   "goal": "Sabrás cómo, cuándo y por qué surgió Fuenlabrada, y qué parte es tradición.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Hacia 1375",
+     "body": "Fuenlabrada nació a finales del siglo XIV, cuando vecinos de dos aldeas cercanas, Loranca y Fregacedos, se instalaron en un sitio nuevo. No se conserva un acta de fundación. La fecha sale de una declaración de 1576: los vecinos dijeron, porque lo habían oído, que el pueblo tenía unos doscientos años. Si restas, te quedas cerca de 1375. Es una estimación, no un día exacto.",
+     "vis": [
+      {
+       "t": "nums",
+       "rows": [
+        {
+         "d": [
+          "1576",
+          "−",
+          "200",
+          "≈",
+          "1375"
+         ],
+         "hi": [
+          4
+         ],
+         "note": "De ahí sale la fecha"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "La fuente que da el nombre",
+     "body": "El nombre viene de «fuente labrada», es decir, trabajada por la mano del hombre. En 1576 los vecinos contaban que era una fuente antigua, hecha de cal y canto, y la atribuían a los moriscos. Quién la construyó no está probado. Lo importante es la idea: en una tierra seca, un punto de agua fiable decidía dónde se podía vivir. Esa fuente ya no existe, pero sigue en el nombre.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Fuente labrada",
+         "obra de cal y canto"
+        ],
+        [
+         "Vecinos alrededor",
+         "agua cerca"
+        ],
+        [
+         "Fuenlabrada",
+         "se funden las palabras"
+        ]
+       ],
+       "cap": "Del agua al nombre"
+      }
+     ]
+    },
+    {
+     "title": "Por qué se fue la gente de Loranca",
+     "body": "En 1576 se contaba una historia de violencia. Un pastor de Pinto metió su ganado en un prado de Loranca y los vecinos lo mataron. Llegó un juez a investigar, y los pocos habitantes que quedaban se dispersaron. Puede tener una base real, pero se escribió unos dos siglos después y de oídas. Tómala como lo que el pueblo recordaba, no como una crónica del momento.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "El pastor entra",
+         "ganado en prado ajeno"
+        ],
+        [
+         "Lo matan",
+         "los vecinos"
+        ],
+        [
+         "Llega un juez",
+         "investiga"
+        ],
+        [
+         "Se dispersan",
+         "los pocos que quedaban"
+        ]
+       ],
+       "cap": "El relato de 1576"
+      }
+     ]
+    },
+    {
+     "title": "Fregacedos: ganado y malos vecinos",
+     "body": "De Fregacedos y de Alba, otra aldea próxima, se decía que acabaron vacías por los abusos de los pueblos de alrededor, que se quedaban con el ganado que cruzaba sus términos. Para una aldea pequeña, perder animales era perder comida, trabajo y dinero. Juntarse en un pueblo mayor daba más protección. Es un motivo parecido al de Loranca: ser pocos salía caro.",
+     "vis": [
+      {
+       "t": "net",
+       "h": 200,
+       "nodes": [
+        [
+         "a",
+         "Loranca",
+         20,
+         15,
+         "or"
+        ],
+        [
+         "b",
+         "Fregacedos",
+         78,
+         15,
+         "or"
+        ],
+        [
+         "c",
+         "Fuenlabrada",
+         50,
+         85,
+         "ac"
+        ]
+       ],
+       "edges": [
+        [
+         "a",
+         "c",
+         "vecinos"
+        ],
+        [
+         "b",
+         "c",
+         "vecinos"
+        ]
+       ],
+       "cap": "De dos aldeas a un pueblo"
+      }
+     ]
+    },
+    {
+     "title": "No fue de la noche a la mañana",
+     "body": "En 1427, medio siglo después de la fecha tradicional, un clérigo visitó las iglesias de Fuenlabrada, Loranca y Fregacedos: las tres seguían en pie. A finales de ese siglo, un libro de diezmos ya daba Fregacedos por despoblada. Así que lo más razonable es imaginar un traslado lento, con familias que se van poco a poco, y no una mudanza de todos el mismo día.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "h. 1375",
+         "empieza Fuenlabrada"
+        ],
+        [
+         "1427",
+         "visita a tres iglesias"
+        ],
+        [
+         "Finales del XV",
+         "Fregacedos, vacía"
+        ]
+       ],
+       "cap": "El cambio duró generaciones"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿De dónde viene el nombre de Fuenlabrada?",
+     "options": [
+      "De una fuente construida",
+      "De un labrador llamado Fuentes",
+      "De los campos labrados junto a un río",
+      "De una familia noble que mandaba en la zona"
+     ],
+     "answer": 0,
+     "why": "Es la unión de «fuente» y «labrada», es decir, trabajada por alguien."
+    },
+    {
+     "lvl": 2,
+     "q": "¿De dónde sale la fecha de 1375?",
+     "options": [
+      "De restar 200 años a una declaración de 1576",
+      "De un acta de fundación firmada por el rey y conservada",
+      "De una inscripción en la iglesia",
+      "De una moneda hallada en la fuente"
+     ],
+     "answer": 0,
+     "why": "Los vecinos de 1576 dijeron que el pueblo tenía unos doscientos años. La fecha es un cálculo aproximado."
+    },
+    {
+     "t": "fill",
+     "lvl": 2,
+     "q": "La visita de 1427 a tres iglesias sugiere que el abandono de las aldeas fue ___.",
+     "options": [
+      "gradual",
+      "inmediato",
+      "voluntario",
+      "imaginario"
+     ],
+     "answer": 0,
+     "why": "Si en 1427 aún había iglesias que visitar en Loranca y Fregacedos, no se vaciaron de golpe hacia 1375."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Qué hallazgo reforzaría más la historia del pastor de Pinto?",
+     "options": [
+      "El informe del juez que fue a investigar",
+      "Otro texto de 1600 que copia el relato de 1576",
+      "Una canción popular sobre un pastor",
+      "Un cuadro moderno que representa la muerte del pastor"
+     ],
+     "answer": 0,
+     "why": "Un documento hecho en el momento y ajeno al rumor vale más que copias o recreaciones posteriores."
+    },
+    {
+     "lvl": 3,
+     "q": "Un vecino de 1576 habría dicho «unos doscientos años» tanto si eran 180 como 220. ¿Qué fecha es más honesta?",
+     "options": [
+      "La segunda mitad del siglo XIV",
+      "El año 1375 exacto",
+      "Cualquier año anterior a 1576",
+      "El siglo XV, cuando se vació Fregacedos"
+     ],
+     "answer": 0,
+     "why": "Restando 180 y 220 sale entre 1356 y 1396. Ese margen cabe en la segunda mitad del siglo XIV."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikisource: Relaciones topográficas, Fuenlabrada (1576)",
+     "u": "https://es.wikisource.org/wiki/Relaciones_topogr%C3%A1ficas_de_Felipe_II:_Fuenlabrada"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: el origen de Fuenlabrada",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2025/10/el-origen-de-fuenlabrada-su-fundacion.html"
+    },
+    {
+     "t": "Wikipedia: Fregacedos",
+     "u": "https://es.wikipedia.org/wiki/Fregacedos"
+    },
+    {
+     "t": "Wikipedia: Loranca (Madrid)",
+     "u": "https://es.wikipedia.org/wiki/Loranca_(Madrid)"
+    }
+   ]
+  },
+  {
+   "title": "Una foto del pueblo en 1576",
+   "goal": "Sabrás cómo era Fuenlabrada en tiempos de Felipe II y cómo leer una fuente así.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El cuestionario de Felipe II",
+     "body": "Felipe II quería conocer sus reinos y mandó un cuestionario a los pueblos. Hoy se conoce como las Relaciones topográficas. Fuenlabrada contestó el 13 de enero de 1576, en la plaza pública y ante un escribano. Respondieron dos vecinos que conocían bien el lugar, Pedro Montero y Juan Holgado. Gracias a ellos tenemos la primera descripción detallada del pueblo.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "El rey pregunta",
+         "cuestionario a los pueblos"
+        ],
+        [
+         "El pueblo elige",
+         "dos vecinos que saben"
+        ],
+        [
+         "El escribano anota",
+         "plaza, 13/01/1576"
+        ]
+       ],
+       "cap": "Cómo se hizo"
+      }
+     ]
+    },
+    {
+     "title": "350 vecinos no son 350 personas",
+     "body": "El documento habla de unos 350 vecinos. En aquella época «vecino» era el cabeza de una casa, no cada persona. Para calcular habitantes, los historiadores multiplican por una cifra aproximada, a menudo cerca de 4. Aquí saldrían unos 1.400. Las estimaciones publicadas van de unos 1.300 a 1.600. Si olvidas esto, creerás que el pueblo era cuatro veces más pequeño.",
+     "vis": [
+      {
+       "t": "formula",
+       "tex": "350\\ \\text{vecinos}\\times 4\\approx 1400\\ \\text{hab.}",
+       "cap": "El 4 es una aproximación"
+      }
+     ]
+    },
+    {
+     "title": "Casas de adobe y paja",
+     "body": "Para aquellos 350 vecinos había solo unas 250 casas, hechas de adobe y madera y cubiertas de paja o teja. Haz la división: salen 1,4 vecinos por casa, así que muchas familias compartían techo. El adobe es barro secado al sol, con paja. Es barato y se hace con lo que hay en el campo, pero el agua lo deshace y necesita arreglos constantes.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "Vecinos",
+         350
+        ],
+        [
+         "Casas",
+         250
+        ]
+       ],
+       "hi": [
+        0
+       ],
+       "cap": "Más familias que casas (1576)",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "title": "Una aldea de Madrid",
+     "body": "Fuenlabrada no se gobernaba del todo sola: era aldea de la jurisdicción de la villa de Madrid. Y pertenecía al rey, no a un señor. Eso la distinguía de los pueblos de señorío, donde un noble o un monasterio cobraba rentas y nombraba cargos. En lo religioso dependía del arzobispado de Toledo. Tres poderes distintos para un pueblo de labradores.",
+     "vis": [
+      {
+       "t": "tree",
+       "root": "Fuenlabrada",
+       "kids": [
+        {
+         "e": "dueño",
+         "s": "El rey",
+         "kids": [
+          "sin señor"
+         ]
+        },
+        {
+         "e": "justicia",
+         "s": "Villa de Madrid",
+         "kids": [
+          "es su aldea"
+         ]
+        },
+        {
+         "e": "iglesia",
+         "s": "Toledo",
+         "kids": [
+          "arzobispado"
+         ]
+        }
+       ],
+       "cap": "De quién dependía en 1576"
+      }
+     ]
+    },
+    {
+     "title": "Vivir del cereal",
+     "body": "La base era el cultivo de cereal de secano, es decir, sin riego, a merced de la lluvia. Un año seco significaba poco grano, y poco grano, hambre o deudas. Esa economía cambió muy despacio: a principios del siglo XX la mayoría de los vecinos seguían siendo agricultores y jornaleros. Tenlo presente, porque explica lo brusco que será el cambio de los años setenta.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Llueve poco",
+         "campo sin riego"
+        ],
+        [
+         "Poco grano",
+         "menos que comer"
+        ],
+        [
+         "Deudas",
+         "para sembrar otra vez"
+        ]
+       ],
+       "cap": "Un año seco"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "En 1576, ¿qué era un «vecino»?",
+     "options": [
+      "El cabeza de una casa",
+      "Cualquier habitante del pueblo",
+      "Un propietario de tierras",
+      "Un hombre adulto que podía votar al alcalde"
+     ],
+     "answer": 0,
+     "why": "Contaba hogares, no personas. Por eso hay que multiplicar para estimar habitantes."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "Con 350 vecinos y 250 casas, ¿cuántos vecinos había de media por casa? Un decimal.",
+     "answer": 1.4,
+     "tol": 0.05,
+     "unit": "vecinos",
+     "why": "350 entre 250 es 1,4: bastantes familias compartían casa."
+    },
+    {
+     "lvl": 2,
+     "q": "¿Qué significaba que Fuenlabrada fuera del rey y no de un señor?",
+     "options": [
+      "Que ningún noble era su dueño",
+      "Que sus vecinos no pagaban ningún impuesto a nadie",
+      "Que el rey vivía allí parte del año",
+      "Que no dependía de Madrid"
+     ],
+     "answer": 0,
+     "why": "Era tierra del rey, sin señor intermedio, aunque seguía siendo aldea de Madrid y pagaba impuestos."
+    },
+    {
+     "t": "num",
+     "lvl": 3,
+     "q": "Otro pueblo declara 90 vecinos. Un folleto dice que tenía 90 habitantes. Con el factor 4, ¿cuántos habitantes saldrían?",
+     "answer": 360,
+     "tol": 0,
+     "unit": "habitantes",
+     "why": "90 × 4 = 360. El folleto confunde vecinos con personas."
+    },
+    {
+     "lvl": 3,
+     "q": "Los vecinos respondían a un cuestionario del rey, que cobraba impuestos. ¿Qué precaución conviene tener?",
+     "options": [
+      "Pudieron pintarse más pobres de lo que eran",
+      "Todo lo que dijeron tuvo que ser inventado",
+      "Solo vale si coincide con un relato actual",
+      "Ninguna, porque un escribano garantizaba que era verdad"
+     ],
+     "answer": 0,
+     "why": "El escribano certifica lo que se dijo, no que sea cierto. Quien responde a quien le cobra tiene motivos para exagerar su pobreza."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikisource: Relaciones topográficas, Fuenlabrada (1576)",
+     "u": "https://es.wikisource.org/wiki/Relaciones_topogr%C3%A1ficas_de_Felipe_II:_Fuenlabrada"
+    },
+    {
+     "t": "Una ventana desde Madrid: Fuenlabrada",
+     "u": "https://www.unaventanadesdemadrid.com/comunidad-de-madrid/fuenlabrada.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: demografía (1576-1894)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2019/07/demografia-de-fuenlabrada-175-1894.html"
+    }
+   ]
+  },
+  {
+   "title": "Siglos XVII y XVIII: iglesia, agua y cuentas",
+   "goal": "Sabrás qué preocupaba al pueblo durante dos siglos y qué dicen sus censos.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "San Esteban, el centro de todo",
+     "body": "La iglesia de San Esteban era el edificio más importante del pueblo. No sabemos cuándo se construyó la primera: un incendio destruyó el archivo parroquial. Sí hay constancia de una iglesia en 1427. La parte más antigua que se reconoce hoy tiene estilo del siglo XVI, y el edificio se fue completando en el XVII. Como tantas iglesias, es una suma de épocas.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "1427",
+         "ya hay iglesia"
+        ],
+        [
+         "Siglo XVI",
+         "estilo de lo más antiguo"
+        ],
+        [
+         "Siglo XVII",
+         "se completa"
+        ],
+        [
+         "1769",
+         "cae la fachada"
+        ]
+       ],
+       "cap": "San Esteban por etapas"
+      }
+     ]
+    },
+    {
+     "title": "El retablo atribuido a Churriguera",
+     "body": "El retablo mayor, la gran pared tallada que hay tras el altar, se fecha hacia 1707 y se atribuye a José de Churriguera. Se parece al que él hizo para San Esteban de Salamanca. Pero «atribuido» no es «firmado»: no hay ningún documento que lo demuestre. Los expertos comparan formas y proponen un autor. Es una buena hipótesis, no un hecho cerrado.",
+     "vis": [
+      {
+       "t": "cmp",
+       "d": [
+        [
+         "Atribuido",
+         "se parece a su obra"
+        ],
+        [
+         "Documentado",
+         "hay contrato o firma"
+        ]
+       ],
+       "cap": "Dos grados de seguridad"
+      }
+     ]
+    },
+    {
+     "title": "El eterno problema del agua",
+     "body": "La fuente original se quedó corta al crecer el pueblo, y la vista se puso en la de Fregacedos, la aldea abandonada. Hacia 1700 empezó un proyecto para traer su agua por una conducción. No se terminó. En 1774 se intentó otra vez y un informe en contra lo frenó. El agua que hizo nacer al pueblo fue también su límite durante siglos.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "h. 1700",
+         "empieza el proyecto"
+        ],
+        [
+         "1774",
+         "nuevo intento, frenado"
+        ],
+        [
+         "1946",
+         "se aprueba rehacer la red"
+        ]
+       ],
+       "cap": "Traer agua de Fregacedos"
+      }
+     ]
+    },
+    {
+     "title": "Cuántos eran",
+     "body": "Un recuento de 1753 da 440 vecinos, unos 1.760 habitantes. El censo de Aranda, de 1768, cuenta 1.396. ¿Se marchó una quinta parte del pueblo en quince años? Quizá no: el primer número es un cálculo a partir de casas y el segundo cuenta personas. Antes de buscar una catástrofe, comprueba si las dos cifras miden lo mismo.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "1753 (cálculo)",
+         1760
+        ],
+        [
+         "1768 (censo)",
+         1396
+        ]
+       ],
+       "hi": [
+        1
+       ],
+       "cap": "Dos métodos distintos",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "title": "El retrato de 1784",
+     "body": "En 1784 el cardenal Lorenzana, arzobispo de Toledo, mandó otro cuestionario a sus parroquias: catorce preguntas sobre cultivos, aguas, enfermedades y personajes. La respuesta de Fuenlabrada habla de 330 vecinos. También recoge que Adriano VI fue párroco del pueblo antes de ser papa, en 1522. Es una tradición sin comprobar: el cuestionario prueba que se contaba, no que ocurriera.",
+     "vis": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "1576",
+        "1784"
+       ],
+       "rows": [
+        [
+         "Lo pide",
+         "Felipe II",
+         "Lorenzana"
+        ],
+        [
+         "Responde",
+         "vecinos",
+         "el clero"
+        ],
+        [
+         "Vecinos",
+         "350",
+         "330"
+        ]
+       ],
+       "cap": "Dos cuestionarios, dos siglos"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿Quién mandó el cuestionario de 1784?",
+     "options": [
+      "El cardenal Lorenzana",
+      "El rey Felipe II",
+      "El conde de Aranda",
+      "José de Churriguera, el autor del retablo"
+     ],
+     "answer": 0,
+     "why": "Lorenzana era arzobispo de Toledo, de quien dependía la parroquia. El de Felipe II es de dos siglos antes."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "De 1.760 habitantes calculados a 1.396 contados, ¿qué porcentaje de bajada aparece? Un decimal.",
+     "answer": 20.7,
+     "tol": 0.1,
+     "unit": "%",
+     "why": "(1.760 − 1.396) / 1.760 = 20,7 %. Al comparar métodos distintos, puede no ser una bajada real."
+    },
+    {
+     "lvl": 2,
+     "q": "Una guía dice: «Retablo de José de Churriguera, según consta en su contrato». ¿Qué falla?",
+     "options": [
+      "No se conoce ningún documento que lo pruebe",
+      "Churriguera no hizo nunca retablos",
+      "El retablo se hizo en el siglo XVI",
+      "Se sabe con certeza que es de otro autor"
+     ],
+     "answer": 0,
+     "why": "Es una atribución por estilo. El parecido con su obra la apoya, pero no hay contrato conocido."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Qué dato ayudaría más a saber si la población bajó de verdad entre 1753 y 1768?",
+     "options": [
+      "Los bautizos y entierros de esos años",
+      "El número de casas que había en 1576",
+      "La fecha en que se colocó el retablo",
+      "La cifra de vecinos de 1784 multiplicada por cuatro"
+     ],
+     "answer": 0,
+     "why": "Si hubo una crisis, los entierros superarían a los bautizos en ese mismo periodo."
+    },
+    {
+     "lvl": 3,
+     "q": "El texto de 1784 dice que Adriano VI fue párroco del pueblo. ¿Qué demuestra eso con seguridad?",
+     "options": [
+      "Que en 1784 se contaba esa historia",
+      "Que el papa vivió varios años en Fuenlabrada",
+      "Que la iglesia se fundó en 1522",
+      "Que Toledo inventó el dato para dar fama"
+     ],
+     "answer": 0,
+     "why": "Un texto escrito más de 250 años después prueba lo que se creía entonces, no el hecho."
+    }
+   ],
+   "src": [
+    {
+     "t": "Wikipedia: iglesia de San Esteban (Fuenlabrada)",
+     "u": "https://es.wikipedia.org/wiki/Iglesia_de_San_Esteban_(Fuenlabrada)"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: historia de la iglesia de San Esteban",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2018/10/historia-de-la-iglesia-de-san-esteban.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: demografía (1576-1894)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2019/07/demografia-de-fuenlabrada-175-1894.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: relaciones de Lorenzana (1784)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2019/07/respuestas-de-fuenlabrada-al.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: cronología histórica",
+     "u": "https://memoriasfuenlabrada.blogspot.com/p/cronologia-historica.html"
+    }
+   ]
+  },
+  {
+   "title": "Siglo XIX: la guerra y el tren",
+   "goal": "Sabrás qué pasó en 1812, por qué hay que dudar de una cifra y qué trajo el tren.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Un pueblo en medio de la guerra",
+     "body": "Entre 1808 y 1814 España luchó contra la ocupación de Napoleón. Fuenlabrada, a pocos kilómetros de Madrid, estaba en mal sitio: las tropas francesas exigían dinero y comida a los pueblos cercanos. En 1811 el municipio tuvo que vender prados para pagarles. El año siguiente llegó a tener seis alcaldes, señal de lo inestable que era todo.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "1808",
+         "empieza la guerra"
+        ],
+        [
+         "1811",
+         "venden prados para pagar"
+        ],
+        [
+         "1812",
+         "saqueo y seis alcaldes"
+        ],
+        [
+         "1813",
+         "se marchan los franceses"
+        ]
+       ],
+       "cap": "La guerra en el pueblo"
+      }
+     ]
+    },
+    {
+     "title": "El 22 de agosto de 1812",
+     "body": "Ese día las tropas francesas saquearon el pueblo, quemaron casas y mataron a vecinos por no entregar lo que se les pedía. Es el episodio más duro que recuerda la historia local. No fue algo único: en toda España los pueblos quedaban atrapados entre dos fuegos, porque ayudar a un bando traía el castigo del otro, y no pagar, también.",
+     "vis": [
+      {
+       "t": "net",
+       "h": 210,
+       "nodes": [
+        [
+         "f",
+         "Ejército francés",
+         22,
+         15,
+         "rd"
+        ],
+        [
+         "g",
+         "Tropas españolas",
+         78,
+         15,
+         "bl"
+        ],
+        [
+         "p",
+         "El pueblo",
+         50,
+         85,
+         "ac"
+        ]
+       ],
+       "edges": [
+        [
+         "f",
+         "p",
+         "exige"
+        ],
+        [
+         "g",
+         "p",
+         "exige"
+        ]
+       ],
+       "cap": "Atrapados entre dos lados"
+      }
+     ]
+    },
+    {
+     "title": "¿Mataron a medio pueblo?",
+     "body": "Verás escrito que murió casi la mitad de los vecinos. Haz cuentas. Hacia 1801 había unos 1.628 habitantes y tras los saqueos quedaban 1.116. Faltan 512, algo menos de un tercio. Y ahí entran también quienes huyeron. Por tanto, los muertos no pudieron ser la mitad según esos censos. La matanza fue grave; la cifra que se repite no cuadra.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "h. 1801",
+         1628
+        ],
+        [
+         "h. 1813",
+         1116
+        ]
+       ],
+       "hi": [
+        1
+       ],
+       "cap": "Habitantes antes y después",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "title": "Llega el tren",
+     "body": "En junio de 1876 se abrió el tramo de Madrid a Torrijos, y Fuenlabrada tuvo estación. Unas fuentes dicen el 19, con visita de Alfonso XII, y otras el 20. Era el comienzo de una línea pensada para unir Madrid con Portugal por Cáceres, más directa que por Badajoz. Años después paró allí durante un tiempo el Lusitania, el tren de Madrid a Lisboa.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Madrid",
+         "salida"
+        ],
+        [
+         "Fuenlabrada",
+         "estación en 1876"
+        ],
+        [
+         "Torrijos",
+         "fin del primer tramo"
+        ],
+        [
+         "Cáceres",
+         "etapa posterior"
+        ],
+        [
+         "Portugal",
+         "destino final"
+        ]
+       ],
+       "cap": "La línea hacia Portugal"
+      }
+     ]
+    },
+    {
+     "title": "Un tren no hace una ciudad",
+     "body": "El tren no transformó el pueblo. En 1900 vivían allí 2.211 personas, y en 1950, 2.067: medio siglo de estancamiento con estación incluida. Hasta el camino para llegar a ella se arregló tarde, hacia 1891. La vía hacía posible crecer, pero faltaba un motivo para mudarse. Ese motivo, la falta de vivienda barata en Madrid, tardaría casi cien años.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "1900",
+         2211
+        ],
+        [
+         "1950",
+         2067
+        ]
+       ],
+       "hi": [
+        1
+       ],
+       "cap": "Habitantes, con tren desde 1876"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿Qué ocurrió en Fuenlabrada el 22 de agosto de 1812?",
+     "options": [
+      "Un saqueo francés con muertos",
+      "La llegada del primer tren",
+      "Una victoria española que acabó la guerra",
+      "La elección del primer ayuntamiento"
+     ],
+     "answer": 0,
+     "why": "Las tropas francesas saquearon el pueblo y mataron a vecinos por no pagar lo exigido."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "De 1.628 habitantes se pasó a 1.116. ¿Qué porcentaje se perdió? Un decimal.",
+     "answer": 31.4,
+     "tol": 0.1,
+     "unit": "%",
+     "why": "512 / 1.628 = 31,4 %. Es menos de un tercio, y no todos murieron."
+    },
+    {
+     "lvl": 2,
+     "q": "¿Por qué esos censos contradicen que muriera la mitad del pueblo?",
+     "options": [
+      "La pérdida total ya es menor que la mitad",
+      "Los censos de entonces no contaban a los niños",
+      "Los franceses nunca pasaron por allí",
+      "La población subió durante la guerra"
+     ],
+     "answer": 0,
+     "why": "Si entre muertos y huidos faltaba menos de un tercio, los muertos no pueden ser la mitad."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Qué enseña la comparación entre 1900 y 1950?",
+     "options": [
+      "Tener tren no basta para crecer",
+      "El tren hizo que se vaciara el pueblo",
+      "El tren llegó después de 1950",
+      "Los pueblos sin industria pierden siempre a casi toda su gente"
+     ],
+     "answer": 0,
+     "why": "Con tren desde 1876, la población apenas cambió. Hacía falta otro motivo para mudarse."
+    },
+    {
+     "lvl": 3,
+     "q": "Un pueblo pasa de 1.000 a 700 habitantes en una guerra y se sabe que 180 huyeron. ¿Qué es lo máximo atribuible a muertes?",
+     "options": [
+      "120 personas",
+      "300 personas",
+      "180 personas",
+      "480 personas"
+     ],
+     "answer": 0,
+     "why": "Faltan 300; si 180 se fueron, quedan 120. Confundir pérdida total con muertos es el error de 1812."
+    }
+   ],
+   "src": [
+    {
+     "t": "Memorias de Fuenlabrada: Guerra de la Independencia",
+     "u": "https://memoriasfuenlabrada.blogspot.com/p/fuenlabrada-en-la-guerra-de-la.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: demografía (1576-1894)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2019/07/demografia-de-fuenlabrada-175-1894.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: cronología histórica",
+     "u": "https://memoriasfuenlabrada.blogspot.com/p/cronologia-historica.html"
+    },
+    {
+     "t": "Telemadrid: 150 años del ferrocarril en Fuenlabrada",
+     "u": "https://www.telemadrid.es/noticias/madrid/fuenlabrada-conmemora-150-anos-ferrocarril_1_2896670.html"
+    },
+    {
+     "t": "Wikiwand: estación de Fuenlabrada Central",
+     "u": "https://www.wikiwand.com/es/articles/Estaci%C3%B3n_de_Fuenlabrada_Central"
+    },
+    {
+     "t": "Foro-ciudad: habitantes de Fuenlabrada 1900-2024",
+     "u": "https://www.foro-ciudad.com/madrid/fuenlabrada/habitantes.html"
+    }
+   ]
+  },
+  {
+   "title": "Guerra Civil y reconstrucción",
+   "goal": "Sabrás cómo quedó el pueblo tras 1936 y quién lo levantó de nuevo.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El frente pasa por el pueblo",
+     "body": "La Guerra Civil empezó en julio de 1936. A principios de noviembre, el ejército de Franco avanzaba hacia Madrid desde el sur y Fuenlabrada estaba en el camino. Según la historia local, el frente cruzó el municipio hacia el 2 de noviembre, y en los días siguientes hubo bombardeos de los dos bandos. Quien pudo irse, se fue.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "Julio",
+         "empieza la guerra"
+        ],
+        [
+         "2 de nov.",
+         "el frente cruza el pueblo"
+        ],
+        [
+         "3-9 de nov.",
+         "bombardeos"
+        ]
+       ],
+       "cap": "Otoño de 1936"
+      }
+     ]
+    },
+    {
+     "title": "La explosión de 1937",
+     "body": "El 14 de diciembre de 1937, con el frente ya en otro sitio, estalló un depósito de munición en el centro del pueblo. La historia local lo atribuye a un disparo accidental de un soldado. Algunos vecinos creyeron que era un ataque aéreo y huyeron hacia los olivares. La onda dañó mucho la iglesia, sobre todo la fachada. Después, los depósitos se alejaron del centro.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Munición guardada",
+         "en el centro"
+        ],
+        [
+         "Disparo",
+         "accidental"
+        ],
+        [
+         "Estallido",
+         "14/12/1937"
+        ],
+        [
+         "Iglesia dañada",
+         "fachada y nave"
+        ]
+       ],
+       "cap": "Cómo ocurrió"
+      }
+     ]
+    },
+    {
+     "title": "Volver a un pueblo en ruinas",
+     "body": "Los que regresaron encontraron un pueblo destrozado. Un organismo del Estado, Regiones Devastadas, se encargaba de reconstruir los más dañados. Según la historia local, Fuenlabrada entró en la lista por tener más del 75 % destruido. En la misma provincia estaban también Brunete, Majadahonda y Las Rozas, otros lugares por donde había pasado el frente.",
+     "vis": [
+      {
+       "t": "pie",
+       "d": [
+        [
+         "Destruido",
+         75
+        ],
+        [
+         "En pie",
+         25
+        ]
+       ],
+       "cap": "Al menos, según la historia local"
+      }
+     ]
+    },
+    {
+     "title": "Qué se reconstruyó",
+     "body": "Las obras se hicieron entre 1944 y 1952. Primero se retiraron los escombros; luego se rehízo la iglesia, que reabrió hacia 1950, y se amplió el ayuntamiento, en ruinas. En 1949 se levantaron 35 viviendas para labradores y braceros. Y se renovó la conducción que traía agua de Fregacedos, la misma que ya se quería aprovechar en 1700, para abastecer las fuentes públicas.",
+     "vis": [
+      {
+       "t": "table",
+       "head": [
+        "Obra",
+        "Fecha"
+       ],
+       "rows": [
+        [
+         "Quitar escombros",
+         "1944"
+        ],
+        [
+         "Iglesia",
+         "1945 a h. 1950"
+        ],
+        [
+         "35 viviendas",
+         "1949"
+        ]
+       ],
+       "cap": "Obras de posguerra"
+      }
+     ]
+    },
+    {
+     "title": "Un pueblo pequeño otra vez",
+     "body": "En 1950 vivían en Fuenlabrada 2.067 personas, menos que en 1900. La reconstrucción devolvió casas, iglesia y agua, pero no cambió la economía: seguía siendo un pueblo agrícola. En 1960 eran 2.841. Quédate con ese número, porque lo que viene es uno de los crecimientos más rápidos de España, y empieza en una plaza donde casi todos se conocían.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "1900",
+         2211
+        ],
+        [
+         "1950",
+         2067
+        ],
+        [
+         "1960",
+         2841
+        ]
+       ],
+       "hi": [
+        2
+       ],
+       "cap": "Habitantes"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "t": "fill",
+     "lvl": 1,
+     "q": "El organismo que reconstruyó los pueblos más dañados se llamaba Regiones ___.",
+     "options": [
+      "Devastadas",
+      "Unidas",
+      "Agrarias",
+      "Liberadas"
+     ],
+     "answer": 0,
+     "why": "Regiones Devastadas intervino en Fuenlabrada y en otros pueblos por donde pasó el frente."
+    },
+    {
+     "lvl": 2,
+     "q": "¿Por qué hizo tanto daño la explosión de 1937?",
+     "options": [
+      "La munición se guardaba en el centro",
+      "El pueblo estaba siendo bombardeado ese mismo día",
+      "La iglesia se usaba como fábrica de armas",
+      "El frente estaba en la plaza"
+     ],
+     "answer": 0,
+     "why": "El depósito estaba entre las casas. Tras el accidente se llevaron los depósitos lejos."
+    },
+    {
+     "t": "order",
+     "lvl": 2,
+     "q": "Ordena los hechos.",
+     "items": [
+      "El frente cruza el pueblo",
+      "Estalla el polvorín",
+      "Se retiran los escombros",
+      "Se construyen 35 viviendas"
+     ],
+     "why": "1936, 1937, 1944 y 1949."
+    },
+    {
+     "lvl": 3,
+     "q": "Alguien dice: «La iglesia la destruyó un bombardeo aéreo». Según lo visto, ¿qué matiz es el correcto?",
+     "options": [
+      "El daño principal vino de un accidente",
+      "La iglesia no sufrió ningún daño en la guerra",
+      "Fue un bombardeo, pero ocurrido en 1812",
+      "La derribaron para construir viviendas nuevas"
+     ],
+     "answer": 0,
+     "why": "Hubo bombardeos en 1936, pero los grandes destrozos se deben al polvorín de 1937. Algunos vecinos lo confundieron con un ataque."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Por qué la reconstrucción no hizo crecer el pueblo?",
+     "options": [
+      "Devolvió edificios, no nuevas fuentes de trabajo",
+      "Se prohibió que llegaran vecinos de fuera",
+      "Las obras se hicieron antes de acabar la guerra",
+      "Las viviendas nuevas quedaron vacías hasta los años setenta"
+     ],
+     "answer": 0,
+     "why": "La economía siguió siendo agrícola. Sin empleo ni motivo para mudarse, la población apenas se movió."
+    }
+   ],
+   "src": [
+    {
+     "t": "Memorias de Fuenlabrada: la Guerra Civil",
+     "u": "https://memoriasfuenlabrada.blogspot.com/p/la-guerra-civil-1936-39-en-fuenlabrada.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: explosión del polvorín de 1937",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2016/01/explosion-del-polvorin-aerea.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: Regiones Devastadas (1944-52)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2016/07/costes-de-las-obras-de-reconstruccion.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: colonia de Regiones Devastadas (1949)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2018/05/calle-de-la-arena-despues-de-la-guerra.html"
+    },
+    {
+     "t": "Wikipedia: iglesia de San Esteban (Fuenlabrada)",
+     "u": "https://es.wikipedia.org/wiki/Iglesia_de_San_Esteban_(Fuenlabrada)"
+    },
+    {
+     "t": "Foro-ciudad: habitantes de Fuenlabrada 1900-2024",
+     "u": "https://www.foro-ciudad.com/madrid/fuenlabrada/habitantes.html"
+    }
+   ]
+  },
+  {
+   "title": "El gran salto: de 7.000 a 77.000",
+   "goal": "Sabrás por qué la población se multiplicó por diez en once años.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Una curva casi vertical",
+     "body": "En 1970 vivían en Fuenlabrada 7.327 personas. En 1981 eran 77.626, más de diez veces más en solo once años. En 1991 ya eran 144.723. Imagina una clase de 20 alumnos que en once cursos pasa a tener más de 200, con el mismo profesor y la misma aula. Eso le ocurrió al pueblo con las calles, el agua, los médicos y los colegios.",
+     "vis": [
+      {
+       "t": "plot",
+       "x": [
+        1900,
+        2001
+       ],
+       "y": [
+        0,
+        200000
+       ],
+       "xt": [
+        1900,
+        1950,
+        1970,
+        2001
+       ],
+       "yt": [
+        [
+         0,
+         "0"
+        ],
+        [
+         100000,
+         "100.000"
+        ],
+        [
+         200000,
+         "200.000"
+        ]
+       ],
+       "h": 190,
+       "items": [
+        {
+         "k": "line",
+         "d": [
+          [
+           1900,
+           2211
+          ],
+          [
+           1950,
+           2067
+          ],
+          [
+           1960,
+           2841
+          ],
+          [
+           1970,
+           7327
+          ],
+          [
+           1981,
+           77626
+          ],
+          [
+           1991,
+           144723
+          ],
+          [
+           2001,
+           178220
+          ]
+         ],
+         "c": "ac"
+        },
+        {
+         "k": "pts",
+         "d": [
+          [
+           1970,
+           7327
+          ],
+          [
+           1981,
+           77626
+          ],
+          [
+           1991,
+           144723
+          ]
+         ],
+         "c": "or",
+         "r": 4
+        }
+       ],
+       "cap": "Habitantes de Fuenlabrada"
+      }
+     ]
+    },
+    {
+     "title": "De dónde venía la gente",
+     "body": "Desde los años cincuenta, cientos de miles de personas dejaron el campo para buscar trabajo en Madrid, sobre todo desde Castilla, Extremadura y Andalucía. La capital se llenó y la vivienda se encareció. Las familias jóvenes que no podían pagarla miraron al sur. Fuenlabrada ofrecía suelo barato y pisos asequibles a unos 20 kilómetros. Mucha gente llegó, por tanto, en dos pasos: del pueblo a Madrid, y de Madrid aquí.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Campo",
+         "poco trabajo"
+        ],
+        [
+         "Madrid",
+         "empleo, pisos caros"
+        ],
+        [
+         "Fuenlabrada",
+         "pisos que se pueden pagar"
+        ]
+       ],
+       "cap": "Un viaje en dos pasos"
+      }
+     ]
+    },
+    {
+     "title": "La industria también empuja",
+     "body": "No llegaron solo pisos. En 1971 se concedió la mayoría de las licencias del polígono Cobo Calleja, que lleva el nombre de su promotor, Manuel Cobo Calleja. Destacaban el metal, la madera y el mueble. Hacia 1980 había en el municipio 687 establecimientos y 9.324 empleos. Entre 1973 y 1984, el suelo con parcelas edificadas pasó de 90 a 359 hectáreas.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "1973",
+         90
+        ],
+        [
+         "1984",
+         359
+        ]
+       ],
+       "hi": [
+        1
+       ],
+       "cap": "Hectáreas con parcelas edificadas",
+       "unit": " ha"
+      }
+     ]
+    },
+    {
+     "title": "Ciudad dormitorio",
+     "body": "Compara: 9.324 empleos para unos 77.000 habitantes. Aunque muchos fueran niños, no había trabajo para todos, así que miles de personas viajaban cada día a otros municipios y volvían a dormir. Eso es una ciudad dormitorio. No es un insulto, sino una relación entre dónde vives y dónde trabajas. Su consecuencia es que el transporte pasa a ser vital.",
+     "vis": [
+      {
+       "t": "dots",
+       "n": 100,
+       "hi": 12,
+       "title": "12 empleos por cada 100 habitantes",
+       "cap": "9.324 empleos (h. 1980), 77.626 habitantes (1981)"
+      }
+     ]
+    },
+    {
+     "title": "Construir primero, pensar después",
+     "body": "Las casas llegaron antes que los servicios. Se levantaron bloques en medio del campo, y en algunas urbanizaciones faltaban el agua, la luz o las zonas verdes prometidas. El motivo es sencillo: el piso se vende y da dinero enseguida; el colegio y el parque, no. Sin un ayuntamiento que lo exigiera, nadie los hacía. De ese hueco nació la protesta vecinal.",
+     "vis": [
+      {
+       "t": "cmp",
+       "d": [
+        [
+         "Pisos",
+         "se venden enseguida"
+        ],
+        [
+         "Servicios",
+         "alguien debe exigirlos"
+        ]
+       ],
+       "cap": "Dos ritmos distintos"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "t": "fill",
+     "lvl": 1,
+     "q": "Una ciudad donde mucha gente vive pero trabaja en otro sitio se llama ciudad ___.",
+     "options": [
+      "dormitorio",
+      "jardín",
+      "satélite",
+      "industrial"
+     ],
+     "answer": 0,
+     "why": "Es la relación entre dónde se duerme y dónde se trabaja."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "De 7.327 habitantes en 1970 a 77.626 en 1981, ¿por cuánto se multiplicó? Un decimal.",
+     "answer": 10.6,
+     "tol": 0.1,
+     "unit": "veces",
+     "why": "77.626 / 7.327 = 10,6."
+    },
+    {
+     "lvl": 2,
+     "q": "Mira la gráfica. ¿En qué periodo se sumaron más habitantes?",
+     "options": [
+      "1970-1981",
+      "1981-1991",
+      "1991-2001",
+      "1950-1970"
+     ],
+     "answer": 0,
+     "why": "Se sumaron 70.299 personas entre 1970 y 1981, y 67.097 entre 1981 y 1991. Los dos saltos son parecidos, pero gana el primero.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "1950-70",
+         5.3
+        ],
+        [
+         "1970-81",
+         70.3
+        ],
+        [
+         "1981-91",
+         67.1
+        ],
+        [
+         "1991-01",
+         33.5
+        ]
+       ],
+       "hi": [],
+       "cap": "Habitantes que se sumaron (miles)",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "lvl": 3,
+     "q": "Una localidad tiene 50.000 habitantes y 24.000 empleos, casi todos de gente que vive allí. ¿Es una ciudad dormitorio?",
+     "options": [
+      "No: muchos trabajan donde viven",
+      "Sí, porque tiene menos empleos que habitantes",
+      "Sí, porque está cerca de una capital",
+      "No, porque supera los 20.000 habitantes"
+     ],
+     "answer": 0,
+     "why": "Niños y jubilados no trabajan, así que siempre hay menos empleos que habitantes. Importa cuántos salen a trabajar fuera."
+    },
+    {
+     "lvl": 3,
+     "q": "Un promotor dice: «El colegio ya llegará cuando haya vecinos». Según lo que pasó aquí, ¿cuál es el riesgo?",
+     "options": [
+      "Que nadie lo haga si nadie obliga",
+      "Que el colegio se construya demasiado grande",
+      "Que los vecinos se nieguen a usarlo",
+      "Que los pisos se vendan más despacio que las plazas escolares"
+     ],
+     "answer": 0,
+     "why": "El piso da beneficio y el colegio no. Sin una norma o presión, el servicio se retrasa."
+    }
+   ],
+   "src": [
+    {
+     "t": "Foro-ciudad: habitantes de Fuenlabrada 1900-2024",
+     "u": "https://www.foro-ciudad.com/madrid/fuenlabrada/habitantes.html"
+    },
+    {
+     "t": "Wikipedia: Fuenlabrada",
+     "u": "https://es.wikipedia.org/wiki/Fuenlabrada"
+    },
+    {
+     "t": "Estudios Geográficos (CSIC): Fuenlabrada, un espacio industrial periférico",
+     "u": "https://estudiosgeograficos.revistas.csic.es/index.php/estudiosgeograficos/article/view/825"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: historia del Cobo Calleja",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2018/05/historia-del-poligono-industrial-cobo.html"
+    },
+    {
+     "t": "Wikipedia: polígono industrial Cobo Calleja",
+     "u": "https://es.wikipedia.org/wiki/Pol%C3%ADgono_industrial_Cobo_Calleja"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: del caos a la ordenación urbanística",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2022/02/fuenlabrada-del-caos-la-ordenacion.html"
+    }
+   ]
+  },
+  {
+   "title": "Los vecinos se organizan",
+   "goal": "Sabrás cómo se pasó del caos a una ciudad con colegios y un plan.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "Protestar para tener lo básico",
+     "body": "La Asociación de Vecinos nació para pedir lo que constructoras y administraciones no daban. El 27 de mayo de 1978, unas 5.000 personas se manifestaron contra las estafas y agresiones de constructoras. Un año antes, con la dictadura recién terminada, la presión vecinal ya había contribuido a que el alcalde dejara el cargo. Aún no había habido elecciones municipales democráticas.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "1977",
+         "el alcalde deja el cargo"
+        ],
+        [
+         "1978",
+         "marcha de 5.000 vecinos"
+        ],
+        [
+         "1979",
+         "elecciones municipales"
+        ],
+        [
+         "1982",
+         "marcha por los colegios"
+        ]
+       ],
+       "cap": "Del barrio a las urnas"
+      }
+     ]
+    },
+    {
+     "title": "1979: el primer ayuntamiento votado",
+     "body": "Las primeras elecciones municipales de la democracia fueron el 3 de abril de 1979. En Fuenlabrada se elegían 21 concejales y ningún partido llegó a la mayoría, que eran 11. El PSOE, con 8, pactó con el PCE, que tenía 4, y con el PTE, que tenía 1. Sumaban 13, y el socialista Manuel de la Rocha fue elegido alcalde.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "PSOE",
+         8
+        ],
+        [
+         "UCD",
+         7
+        ],
+        [
+         "PCE",
+         4
+        ],
+        [
+         "PTE",
+         1
+        ],
+        [
+         "Independ.",
+         1
+        ]
+       ],
+       "hi": [
+        0,
+        2,
+        3
+       ],
+       "cap": "Concejales en 1979",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "title": "Miles de niños sin plaza",
+     "body": "En mayo de 1982, más de 7.000 personas salieron a la calle para que los colegios estuvieran listos en septiembre. Pedían cinco centros, unas 3.000 plazas. Era lógico: habían llegado muchas familias jóvenes a la vez, y sus hijos cumplían la edad escolar al mismo tiempo. Ese año estaban en construcción 26 colegios públicos.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Llegan parejas jóvenes",
+         "todas a la vez"
+        ],
+        [
+         "Nacen muchos niños",
+         "en pocos años"
+        ],
+        [
+         "Faltan plazas",
+         "todos piden sitio"
+        ]
+       ],
+       "cap": "Por qué faltaban colegios"
+      }
+     ]
+    },
+    {
+     "title": "El problema de las competencias",
+     "body": "El ayuntamiento recibía las quejas, pero no decidía sobre educación ni sanidad, que dependían del Gobierno de España. Por eso los vecinos tenían que presionar a varias puertas. Conviene recordarlo hoy ante cualquier problema: antes de protestar, mira quién tiene el poder y el dinero para resolverlo. El que está más cerca no siempre es el que manda.",
+     "vis": [
+      {
+       "t": "tree",
+       "root": "¿Quién decide?",
+       "kids": [
+        {
+         "e": "calles, suelo",
+         "s": "Ayuntamiento",
+         "kids": [
+          "el plan urbano"
+         ]
+        },
+        {
+         "e": "colegios, salud",
+         "s": "Estado",
+         "kids": [
+          "en 1982"
+         ]
+        }
+       ],
+       "cap": "Reparto a principios de los ochenta"
+      }
+     ]
+    },
+    {
+     "title": "Un plan para ordenar la ciudad",
+     "body": "Un plan general decide qué se puede construir y dónde: viviendas, parques, industria, colegios. El de Fuenlabrada se presentó como avance en enero de 1982 y se aprobó hacia 1986, tras exponerlo por los barrios. No borraba lo mal hecho: el propio plan reconocía la mala urbanización de los polígonos. Pero cambiaba el orden: primero el plan y después los ladrillos.",
+     "vis": [
+      {
+       "t": "cmp",
+       "d": [
+        [
+         "Años setenta",
+         "se edifica y luego se ve"
+        ],
+        [
+         "Desde h. 1986",
+         "se reserva suelo antes"
+        ]
+       ],
+       "cap": "Antes y después del plan"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿Para qué salieron a la calle más de 7.000 personas en 1982?",
+     "options": [
+      "Para pedir colegios",
+      "Para pedir una universidad",
+      "Contra el polígono Cobo Calleja",
+      "Contra la llegada de nuevos vecinos"
+     ],
+     "answer": 0,
+     "why": "Querían que los colegios estuvieran terminados en septiembre."
+    },
+    {
+     "lvl": 2,
+     "q": "Con 21 concejales, ¿qué pacto de 1979 no alcanzaba la mayoría?",
+     "options": [
+      "UCD y el PTE, con 8",
+      "PSOE y PCE, con 12",
+      "PSOE y UCD, con 15",
+      "UCD, PCE y PSOE, con 19"
+     ],
+     "answer": 0,
+     "why": "La mayoría son 11. Con 8 no llegaban; los demás la superaban.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "PSOE",
+         8
+        ],
+        [
+         "UCD",
+         7
+        ],
+        [
+         "PCE",
+         4
+        ],
+        [
+         "PTE",
+         1
+        ],
+        [
+         "Independ.",
+         1
+        ]
+       ],
+       "hi": [],
+       "cap": "Concejales en 1979",
+       "horiz": true
+      }
+     ]
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "Los vecinos pedían tres colegios de 24 aulas y dos de 8. ¿Cuántas aulas eran en total?",
+     "answer": 88,
+     "tol": 0,
+     "unit": "aulas",
+     "why": "3 × 24 = 72 y 2 × 8 = 16. En total, 88 aulas."
+    },
+    {
+     "lvl": 3,
+     "q": "Un barrio nuevo se llena de parejas de 30 años. Mirando a Fuenlabrada, ¿qué debería prever el ayuntamiento?",
+     "options": [
+      "Muchas plazas escolares ahora y menos después",
+      "Una demanda de colegios igual cada década",
+      "Residencias de mayores antes que escuelas infantiles",
+      "Nada, porque las familias se reparten solas por edades"
+     ],
+     "answer": 0,
+     "why": "Como llegan a la vez, los niños también. Cuando crecen, la demanda baja y el barrio envejece en bloque."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Qué no podía hacer el plan de 1986?",
+     "options": [
+      "Deshacer lo ya mal construido",
+      "Reservar suelo para parques",
+      "Decidir dónde iría la industria",
+      "Poner condiciones a las obras futuras"
+     ],
+     "answer": 0,
+     "why": "Un plan ordena lo que viene. El mismo documento reconocía problemas heredados en los polígonos."
+    }
+   ],
+   "src": [
+    {
+     "t": "Memorias de Fuenlabrada: alcaldes históricos",
+     "u": "https://memoriasfuenlabrada.blogspot.com/p/alcaldes-de-fuenlabrada.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: cronología histórica",
+     "u": "https://memoriasfuenlabrada.blogspot.com/p/cronologia-historica.html"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: entradas de 2019 (protesta por los colegios)",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2019/"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: del caos a la ordenación urbanística",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2022/02/fuenlabrada-del-caos-la-ordenacion.html"
+    },
+    {
+     "t": "Estudios Geográficos (CSIC): Fuenlabrada, un espacio industrial periférico",
+     "u": "https://estudiosgeograficos.revistas.csic.es/index.php/estudiosgeograficos/article/view/825"
+    }
+   ]
+  },
+  {
+   "title": "De ciudad dormitorio a ciudad completa",
+   "goal": "Sabrás qué ganó Fuenlabrada desde los noventa y qué retos tiene hoy.",
+   "minutes": 5,
+   "cards": [
+    {
+     "title": "El barrio que heredó un nombre",
+     "body": "En el noroeste, un constructor había dejado abandonadas 19 estructuras de hormigón, que se demolieron a principios de los noventa. Un consorcio con la Comunidad de Madrid creado en 1994 levantó allí Loranca Ciudad Jardín. El nombre recuerda a la aldea medieval, pero no el sitio: la aldea estaba al sureste, en la otra punta. La memoria se movió, no el pueblo.",
+     "vis": [
+      {
+       "t": "svg",
+       "cap": "Situación aproximada, sin escala",
+       "code": "<svg viewBox='0 0 340 210'><rect x='30' y='12' width='280' height='186' rx='14' fill='none' stroke='#F2F2F0' stroke-width='2' stroke-dasharray='5 5'/><circle cx='170' cy='108' r='26' fill='none' stroke='#F2F2F0' stroke-width='2.5'/><text x='170' y='113' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Centro</text><circle cx='85' cy='52' r='10' fill='#C6F432'/><text x='102' y='50' font-family='sans-serif' font-size='13' fill='#C6F432' text-anchor='start'>Barrio de Loranca</text><text x='102' y='67' font-family='sans-serif' font-size='12' fill='#C6F432' text-anchor='start'>finales del siglo XX</text><circle cx='262' cy='150' r='10' fill='#FF8A4C'/><text x='248' y='170' font-family='sans-serif' font-size='13' fill='#FF8A4C' text-anchor='end'>Aldea de Loranca</text><text x='248' y='187' font-family='sans-serif' font-size='12' fill='#FF8A4C' text-anchor='end'>vacía desde el siglo XV</text><text x='48' y='190' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>SO</text><text x='292' y='32' font-family='sans-serif' font-size='12' fill='#F2F2F0' text-anchor='middle'>NE</text></svg>"
+      }
+     ]
+    },
+    {
+     "title": "Universidad y hospital",
+     "body": "La Universidad Rey Juan Carlos se creó en 1996, repartida entre municipios del sur, y abrió campus en Fuenlabrada. El hospital empezó con las primeras consultas en enero de 2004 y se abrió del todo, con urgencias, en junio. Hasta entonces los vecinos iban al de Leganés. Una ciudad de casi 180.000 habitantes había pasado décadas sin hospital propio.",
+     "vis": [
+      {
+       "t": "time",
+       "d": [
+        [
+         "1996",
+         "se crea la universidad"
+        ],
+        [
+         "2003",
+         "llega Metrosur"
+        ],
+        [
+         "Enero 2004",
+         "consultas del hospital"
+        ],
+        [
+         "Junio 2004",
+         "abren las urgencias"
+        ]
+       ],
+       "cap": "Lo que faltaba"
+      }
+     ]
+    },
+    {
+     "title": "Metrosur: el sur se une a sí mismo",
+     "body": "El 11 de abril de 2003 se inauguró Metrosur, la línea 12: 28 estaciones y más de 40 kilómetros en círculo por Alcorcón, Leganés, Getafe, Fuenlabrada y Móstoles. Su novedad no era llegar a Madrid, porque para eso ya estaba el tren. Era poder ir de un municipio del sur a otro sin pasar por la capital, a estudiar, trabajar o ver a la familia.",
+     "vis": [
+      {
+       "t": "svg",
+       "cap": "Los cinco municipios de la línea 12 (esquema)",
+       "code": "<svg viewBox='0 0 340 210'><ellipse cx='170' cy='105' rx='95' ry='66' fill='none' stroke='#C6F432' stroke-width='3'/><circle cx='125' cy='47' r='7' fill='#F2F2F0'/><text x='125' y='34' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Alcorcón</text><circle cx='222' cy='50' r='7' fill='#F2F2F0'/><text x='228' y='37' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Leganés</text><circle cx='264' cy='115' r='7' fill='#F2F2F0'/><text x='300' y='120' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Getafe</text><circle cx='170' cy='171' r='7' fill='#FF8A4C'/><text x='170' y='193' font-family='sans-serif' font-size='13' fill='#FF8A4C' text-anchor='middle'>Fuenlabrada</text><circle cx='79' cy='124' r='7' fill='#F2F2F0'/><text x='40' y='129' font-family='sans-serif' font-size='13' fill='#F2F2F0' text-anchor='middle'>Móstoles</text><text x='170' y='102' font-family='sans-serif' font-size='13' fill='#C6F432' text-anchor='middle'>Línea 12</text><text x='170' y='119' font-family='sans-serif' font-size='12' fill='#C6F432' text-anchor='middle'>28 estaciones</text></svg>"
+      }
+     ]
+    },
+    {
+     "title": "Cobo Calleja cambia de manos",
+     "body": "Desde finales de los noventa, muchos dueños de naves del Cobo Calleja las vendieron o alquilaron a empresarios chinos. Donde había talleres aparecieron almacenes que venden al por mayor a tiendas de todo el país. Es el mismo suelo con otra función: de fabricar a distribuir. Hoy se presenta como uno de los polígonos más grandes de Europa, aunque las cifras de empresas varían mucho según quién cuente.",
+     "vis": [
+      {
+       "t": "flow",
+       "steps": [
+        [
+         "Años setenta",
+         "talleres e industria"
+        ],
+        [
+         "Finales de los 90",
+         "se venden o alquilan"
+        ],
+        [
+         "Hoy",
+         "almacenes al por mayor"
+        ]
+       ],
+       "cap": "El mismo suelo, otro uso"
+      }
+     ]
+    },
+    {
+     "title": "Los jóvenes de ayer",
+     "body": "La población llegó a 198.973 habitantes en 2010, y en 2025 era de 190.076. También ha envejecido: la edad media pasó de unos 40 a más de 42 años en solo cinco. Tiene lógica: quienes llegaron jóvenes y a la vez en los setenta y ochenta se jubilan ahora, también a la vez. El reto de 1982 eran los colegios; el de hoy, los cuidados y la vivienda de sus nietos.",
+     "vis": [
+      {
+       "t": "bars",
+       "d": [
+        [
+         "2001",
+         178.2
+        ],
+        [
+         "2010",
+         199
+        ],
+        [
+         "2025",
+         190.1
+        ]
+       ],
+       "hi": [
+        1
+       ],
+       "cap": "Miles de habitantes",
+       "horiz": true
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "lvl": 1,
+     "q": "¿Qué une la línea 12, Metrosur?",
+     "options": [
+      "Cinco municipios del sur de Madrid",
+      "Fuenlabrada con el centro de Madrid",
+      "Fuenlabrada con Toledo",
+      "Todos los polígonos industriales de la región"
+     ],
+     "answer": 0,
+     "why": "Alcorcón, Leganés, Getafe, Fuenlabrada y Móstoles forman el recorrido circular."
+    },
+    {
+     "t": "num",
+     "lvl": 2,
+     "q": "De 198.973 habitantes en 2010 a 190.076 en 2025, ¿qué porcentaje bajó? Un decimal.",
+     "answer": 4.5,
+     "tol": 0.1,
+     "unit": "%",
+     "why": "8.897 / 198.973 = 4,5 %. Es una bajada suave, no un vaciado."
+    },
+    {
+     "lvl": 2,
+     "q": "Un arqueólogo busca los restos de la aldea medieval de Loranca. ¿Dónde debe mirar?",
+     "options": [
+      "Al sureste, lejos del barrio actual",
+      "Bajo las casas de Loranca Ciudad Jardín",
+      "En el centro, junto a la iglesia",
+      "En el campus, que ocupa el sitio de la aldea"
+     ],
+     "answer": 0,
+     "why": "El barrio tomó el nombre, pero está al noroeste, en la otra punta del municipio."
+    },
+    {
+     "lvl": 3,
+     "q": "¿Por qué el envejecimiento actual se explica con lo que pasó en los setenta?",
+     "options": [
+      "Llegó de golpe mucha gente de edad parecida",
+      "Entonces llegaron sobre todo jubilados de la capital",
+      "Se dejó de permitir que nacieran niños",
+      "El hospital atrajo a mayores de otras ciudades"
+     ],
+     "answer": 0,
+     "why": "Una generación que llega joven y junta también se jubila junta."
+    },
+    {
+     "lvl": 3,
+     "q": "Alguien dice: «Con metro, campus y hospital, Fuenlabrada ya no puede ser ciudad dormitorio». ¿Qué dato lo comprobaría mejor?",
+     "options": [
+      "Cuántos vecinos trabajan fuera",
+      "Cuántas estaciones de metro tiene",
+      "Cuántos habitantes tenía en 1981",
+      "Cuántas hectáreas ocupa el polígono más grande"
+     ],
+     "answer": 0,
+     "why": "La definición depende de dónde trabaja quien vive allí. Los servicios mejoran la vida, pero no miden eso."
+    }
+   ],
+   "src": [
+    {
+     "t": "Hispanopedia: Loranca (Fuenlabrada)",
+     "u": "https://es.hispanopedia.com/wiki/Loranca_(Fuenlabrada)"
+    },
+    {
+     "t": "Memorias de Fuenlabrada: ¿barrio o aldea de Loranca?",
+     "u": "https://memoriasfuenlabrada.blogspot.com/2016/02/barrio-de-loranca-y-aldea-de-loranca.html"
+    },
+    {
+     "t": "Wikipedia: Loranca (Madrid)",
+     "u": "https://es.wikipedia.org/wiki/Loranca_(Madrid)"
+    },
+    {
+     "t": "Comunidad de Madrid: 20 años de Metrosur",
+     "u": "https://www.comunidad.madrid/node/65839"
+    },
+    {
+     "t": "Comunidad de Madrid: Hospital Universitario de Fuenlabrada",
+     "u": "https://www.comunidad.madrid/node/5659"
+    },
+    {
+     "t": "Wikipedia: Universidad Rey Juan Carlos",
+     "u": "https://es.wikipedia.org/wiki/Universidad_Rey_Juan_Carlos"
+    },
+    {
+     "t": "Wikipedia: polígono industrial Cobo Calleja",
+     "u": "https://es.wikipedia.org/wiki/Pol%C3%ADgono_industrial_Cobo_Calleja"
+    },
+    {
+     "t": "Foro-ciudad: habitantes de Fuenlabrada 1900-2024",
+     "u": "https://www.foro-ciudad.com/madrid/fuenlabrada/habitantes.html"
+    },
+    {
+     "t": "Hogarfax: Fuenlabrada, 190.076 habitantes (2025)",
+     "u": "https://hogarfax.com/poblacion/madrid/fuenlabrada/"
+    }
+   ]
+  }
+ ]
+}
