@@ -27,6 +27,15 @@ const accOf = t => { const p = t && prog(t); if (p && p.answered >= 6) return p.
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dueItems = t => Object.entries(prog(t).review || {}).filter(([k, r]) => { const [l, q] = k.split('-').map(Number); return r.due <= today() && t.lessons[l] && t.lessons[l].quiz[q]; }).map(([k]) => { const [l, q] = k.split('-').map(Number); return { tid: t.id, l, q }; });
 
+// Las de hoy: 5 como mucho entre todos los temas, y otras cada día. «rep» es el día en que se contestó en el repaso; va con el progreso, así el tope vale para todos los dispositivos.
+const idRep = it => it.tid + '|' + it.l + '-' + it.q;
+function repasoHoy(tid) {
+  const toca = temas.flatMap(dueItems), hechas = Object.values(progresos()).reduce((n, p) => n + Object.values((p && p.review) || {}).filter(r => r.rep === today()).length, 0);
+  const r = Nucleo.repasoDeHoy(toca.map(it => { const x = prog(getT(it.tid)).review[it.l + '-' + it.q]; return { id: idRep(it), due: x.due, miss: x.miss }; }), meta.repaso, today(), hechas);
+  if (loaded && toca.length && !Nucleo.igual(r, meta.repaso)) { if (memMode) meta = { ...meta, repaso: r }; else apuntar('repaso', r); }
+  const por = Object.fromEntries(toca.map(it => [idRep(it), it])); return r.ids.map(id => por[id]).filter(it => !tid || it.tid === tid);
+}
+
 // Un fallo nunca se queda en silencio.
 function oops(e) {
   const m = e && (e.message || (e.reason && e.reason.message)); if (!m || /ResizeObserver|Script error/.test(m)) return;
@@ -228,7 +237,8 @@ function answer(ok) {
   a.ok = ok;
   if (S.view === 'review') { // cada respuesta se guarda al momento
     const rv = S.rv, it = rv.items[rv.i]; rv.res.push(ok);
-    upd(it.tid, p => { p.review = p.review || {}; setReview(p.review, it.l + '-' + it.q, ok); p.answered = (p.answered || 0) + 1; p.correct = (p.correct || 0) + (ok ? 1 : 0); });
+    const cuenta = rv.name === 'Repaso' || ((meta.repaso || {}).ids || []).includes(idRep(it)), hoy = today();
+    upd(it.tid, p => { p.review = p.review || {}; setReview(p.review, it.l + '-' + it.q, ok); if (cuenta) p.review[it.l + '-' + it.q].rep = hoy; p.answered = (p.answered || 0) + 1; p.correct = (p.correct || 0) + (ok ? 1 : 0); });
     logDay({ answered: 1, correct: ok ? 1 : 0 });
   } else { S.results.push(ok); keepPos(); }
   render();
@@ -265,7 +275,7 @@ function setReview(rev, key, ok) {
   const r = rev[key];
   if (ok && r && r.due > today()) { r.miss = false; return; } // repetir antes de tiempo no la aleja más
   const box = ok ? Math.min(INTERVALS.length - 1, (r ? r.box : -1) + 1) : 0;
-  rev[key] = { box, due: addDays(today(), ok ? INTERVALS[box] : 1), miss: !ok };
+  rev[key] = { box, due: addDays(today(), ok ? INTERVALS[box] : 1), miss: !ok, ...(r && r.rep ? { rep: r.rep } : {}) };
 }
 function finishLesson() {
   if (!getT(S.topicId)) return;
@@ -285,8 +295,7 @@ function openReview(items, name) {
   S.view = 'review'; S.help = null; S.msg = ''; render(); scrollTo(0, 0);
 }
 function startReview(tid) {
-  const items = (tid ? [getT(tid)] : allTopics()).filter(Boolean).flatMap(dueItems).filter(it => { const t = getT(it.tid); return t && t.lessons[it.l] && t.lessons[it.l].quiz && t.lessons[it.l].quiz[it.q]; });
-  openReview(shuffle(items).slice(0, 15), 'Repaso');
+  openReview(repasoHoy(tid), 'Repaso');
 }
 function closeReview() { const rv = S.rv; if (rv && rv.start && rv.res.length) logDay({ minutes: minutesSince(rv.start) }); if (rv) rv.start = 0; }
 
@@ -317,7 +326,7 @@ function libHtml() {
 function vHome() {
   const ts = allTopics();
   const cont = ts.find(t => nextL(t) >= 0 && (prog(t).done || []).length > 0) || ts.find(t => nextL(t) >= 0);
-  const due = ts.flatMap(dueItems).length;
+  const due = repasoHoy().length;
   const lessonsTotal = ts.reduce((a, t) => a + (t.lessons || []).length, 0);
   return `${msgBox()}${avisoDrive()}
   ${enLinea() ? '' : '<span class="off" role="status"><i></i>Sin internet. Tus lecciones y tu repaso funcionan igual.</span>'}
@@ -352,7 +361,7 @@ function vHome() {
 function vTopic() {
   const t = getT(S.topicId);
   if (!t) return `<p class="mu">Este tema ya no existe.</p><button class="btn alt" data-act="go" data-v="home">Volver</button>`;
-  const p = prog(t), n = t.lessons.length, d = (p.done || []).length, nx = nextL(t), due = dueItems(t).length;
+  const p = prog(t), n = t.lessons.length, d = (p.done || []).length, nx = nextL(t), due = repasoHoy(t.id).length;
   const srcs = t.lessons.some(l => l.src && l.src.length);
   return `${msgBox()}
   <div class="row sp"><button class="btn alt sm" data-act="go" data-v="home" aria-label="Volver al inicio">← Inicio</button><span class="mu sm">${t.level ? 'Nivel ' + esc(LEVELS[t.level]) : ''}</span></div>
@@ -424,17 +433,17 @@ function vLesson() {
 function vReview() {
   const rv = S.rv;
   if (!rv) {
-    const ts = allTopics(), due = ts.flatMap(dueItems).length;
+    const ts = allTopics(), due = repasoHoy().length, quedan = ts.flatMap(dueItems).length;
     const nextDue = ts.flatMap(t => Object.values(prog(t).review || {}).map(r => r.due)).filter(x => x > today()).sort()[0];
     return `${msgBox()}<h1 style="font-size:28px">Repaso</h1>
-    <div class="card"><h2 style="font-size:22px">${due ? due + (due === 1 ? ' pregunta toca hoy' : ' preguntas tocan hoy') : 'Nada que repasar hoy'}</h2>
-    <p class="mu" style="margin:0">${due ? 'Cada pregunta vuelve justo antes de que la olvides: si aciertas, tarda más en volver; si fallas, vuelve mañana.' : nextDue ? 'El próximo repaso es el ' + esc(nextDue.split('-').reverse().join('/')) + '.' : 'Termina lecciones y sus preguntas aparecerán aquí.'}</p>
+    <div class="card"><h2 style="font-size:22px">${due ? due + (due === 1 ? ' pregunta toca hoy' : ' preguntas tocan hoy') : quedan ? 'Repaso de hoy hecho' : 'Nada que repasar hoy'}</h2>
+    <p class="mu" style="margin:0">${due ? `Son ${Nucleo.TOPE} al día como mucho, y mañana tocan otras aunque hoy no las hagas. Si aciertas una, tarda más en volver; si la fallas, vuelve antes.` : quedan ? 'Mañana tendrás otras.' : nextDue ? 'El próximo repaso es el ' + esc(nextDue.split('-').reverse().join('/')) + '.' : 'Termina lecciones y sus preguntas aparecerán aquí.'}</p>
     ${due ? '<button class="btn" data-act="review">Empezar repaso</button>' : ''}</div>`;
   }
   if (!rv.items.length) { S.rv = null; return vReview(); }
   if (rv.finished) {
-    const ok = rv.res.filter(Boolean).length, left = allTopics().flatMap(dueItems).length, tid = rv.items[0].tid;
-    return `<div class="card"><span class="tag">${esc(rv.name)} terminado</span><h1 style="font-size:28px">${ok} de ${rv.res.length} correctas</h1><p class="mu" style="margin:0">${ok < rv.res.length ? 'Las falladas volverán mañana.' : 'Todas bien. Tardarán más en volver.'}</p></div>
+    const ok = rv.res.filter(Boolean).length, left = repasoHoy().length, tid = rv.items[0].tid;
+    return `<div class="card"><span class="tag">${esc(rv.name)} terminado</span><h1 style="font-size:28px">${ok} de ${rv.res.length} correctas</h1><p class="mu" style="margin:0">${ok < rv.res.length ? 'Las falladas volverán pronto.' : 'Todas bien. Tardarán más en volver.'}</p></div>
     ${rv.name === 'Reto' ? `<button class="btn alt" data-act="topic" data-id="${esc(tid)}">Volver al tema</button>` : left ? `<button class="btn alt" data-act="review">Seguir repasando (${left})</button>` : ''}
     <button class="btn" data-act="go" data-v="home">Volver al inicio</button>`;
   }
@@ -755,7 +764,7 @@ async function cargar() {
   let g, c; do { c = cola; await c; g = await Almacen.leer(); } while (c !== cola); // si entre medias se ha guardado algo, se lee otra vez
   const ids = new Set(g.temas.map(t => t.id));
   temas = g.temas; days = g.dias; sueltos = Object.fromEntries(Object.entries(g.progreso).filter(([id]) => !ids.has(id)));
-  meta = { pedidos: g.meta.pedidos || [], ocultos: g.meta.ocultos || [], copia: g.meta.copia || 0, mirado: g.meta.mirado || 0, hayAntes: g.meta.hayAntes === true, encargos: g.meta.encargos || [] };
+  meta = { pedidos: g.meta.pedidos || [], ocultos: g.meta.ocultos || [], copia: g.meta.copia || 0, mirado: g.meta.mirado || 0, hayAntes: g.meta.hayAntes === true, encargos: g.meta.encargos || [], repaso: g.meta.repaso };
 }
 // Drive u otra ventana ha cambiado algo: se vuelve a leer, pero nunca a mitad de una lección o un repaso
 let porLeer = false;

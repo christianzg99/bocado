@@ -92,6 +92,20 @@ test('repaso: se guarda aunque salgas a medias', async ({ page }) => {
   const p = await progreso(page); expect(p.answered).toBe(5); expect(p.review['0-0']).toMatchObject({ box: 1, miss: false });
 });
 
+test('repaso: 5 al día como mucho, y otras al día siguiente aunque no las hagas', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-03-10T10:00:00') }); await abrir(page);
+  const c = copia(); c.temas[0].progress.done = [0, 1, 2]; for (const l of [0, 1, 2]) for (const q of [0, 1, 2, 3]) c.temas[0].progress.review[l + '-' + q] = { box: 0, due: '2026-03-01', miss: false };
+  await traer(page, c); await expect(page.locator('.note')).toContainText('Traído'); await page.locator('nav [data-v=home]').click();
+  const lista = () => page.evaluate(() => Almacen.leer().then(g => g.meta.repaso.ids)); await expect(page.locator('#app')).toContainText('Tienes 5 preguntas para repasar hoy'); await expect.poll(async () => (await lista()).length).toBe(5); const uno = await lista();
+  await page.reload(); await expect(page.locator('#app')).toContainText('Tienes 5 preguntas'); expect(await lista()).toEqual(uno);
+  await page.clock.setSystemTime(new Date('2026-03-11T10:00:00')); await page.reload(); await expect(page.locator('#app')).toContainText('Tienes 5 preguntas'); await expect.poll(async () => (await lista()).filter(x => uno.includes(x)).length).toBe(0);
+  await page.locator('nav [data-v=review]').click(); await expect(page.locator('#app')).toContainText('5 preguntas tocan hoy'); await page.click('[data-act=review]');
+  for (let i = 0; i < 5; i++) { await expect(page.locator('#app')).toContainText(`${i + 1} de 5`); await responder(page, i > 0); await page.click('[data-act=rvnext]'); if (i === 1) { await page.click('[data-act=endrv]'); await page.getByText('Seguir repasando (3)').click(); break; } }
+  for (let i = 0; i < 3; i++) { await expect(page.locator('#app')).toContainText(`${i + 1} de 3`); await responder(page); await page.click('[data-act=rvnext]'); }
+  await expect(page.locator('h1')).toContainText('3 de 3'); await expect(page.locator('#app')).not.toContainText('Seguir repasando'); await page.reload(); await expect(page.locator('#lib')).toBeVisible(); await expect(page.locator('#app')).not.toContainText('para repasar hoy');
+  await page.locator('nav [data-v=review]').click(); await expect(page.locator('#app')).toContainText('Repaso de hoy hecho'); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test('quitar y recuperar un tema conserva el progreso; reto, estrella y buscador', async ({ page }) => {
   publicar([tema()]); await abrir(page); await traer(page, copia()); await expect(page.locator('.note')).toContainText('Traído'); await page.locator('[data-v=home]').first().click();
   await page.click('[data-act=saved]'); await expect(page.locator('#lib .item')).toHaveCount(1); await page.click('[data-act=saved]');

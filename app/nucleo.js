@@ -143,6 +143,19 @@ const Nucleo = (() => {
     for (const [d, v] of Object.entries(esObjeto(j.dias) ? j.dias : {})) if (/^\d{4}-\d\d-\d\d$/.test(d) && esObjeto(v)) dias[d] = Object.fromEntries(CAMPOS_DIA.map(k => [k, Math.max(0, Number(v[k]) || 0)]));
     return { temas, dias };
   }
-  return { NIVELES, RE_ID, pregunta, fallosTema, contenido, progresoVacio, unirProgreso, unirDias, unirTres, igual, revisarNube, leerCopia };
+  // Las preguntas de repaso de hoy: TOPE como mucho, contando las ya contestadas (hechas). Lo que sobra espera su turno.
+  // toca: [{ id, due, miss }] lo pendiente. antes: { d, ids, visto } lo que se guardó la última vez; visto dice qué día salió cada una.
+  // Primero las que llevan más tiempo sin salir; las de la última vez, solo si no hay otras. No depende del azar: dos dispositivos en el mismo punto eligen lo mismo.
+  const TOPE = 5;
+  function repasoDeHoy(toca, antes, hoy, hechas) {
+    const T = new Map(toca.map(x => [x.id, x])), a = antes || { d: '', ids: [], visto: {} }, mismo = a.d === hoy, V = a.visto || {};
+    const mezcla = s => { let h = 7; for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return Math.imul(h ^ (h >>> 15), 2654435761) >>> 0; };
+    const ids = mismo ? a.ids.filter(id => T.has(id)).slice(0, Math.max(0, TOPE - hechas)) : [], ultimas = new Set(mismo ? [] : a.ids), cuando = x => V[x.id] || x.due;
+    const cola = toca.filter(x => !ids.includes(x.id)).sort((x, y) => ultimas.has(x.id) - ultimas.has(y.id) || (cuando(x) < cuando(y) ? -1 : cuando(x) > cuando(y) ? 1 : 0) || !!y.miss - !!x.miss || mezcla(x.id) - mezcla(y.id));
+    ids.push(...cola.slice(0, Math.max(0, TOPE - hechas - ids.length)).map(x => x.id));
+    const visto = {}; for (const x of toca) if (ids.includes(x.id)) visto[x.id] = hoy; else if (V[x.id]) visto[x.id] = V[x.id];
+    return { d: hoy, ids, visto };
+  }
+  return { NIVELES, RE_ID, TOPE, repasoDeHoy, pregunta, fallosTema, contenido, progresoVacio, unirProgreso, unirDias, unirTres, igual, revisarNube, leerCopia };
 })();
 if (typeof module !== 'undefined') module.exports = Nucleo;

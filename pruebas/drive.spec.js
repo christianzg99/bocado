@@ -88,3 +88,11 @@ test('sin conectar no se llama a Google, y Ajustes cabe en la pantalla', async (
   const cabe = () => a.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth); expect(await cabe()).toBe(true); await a.screenshot({ path: info.outputPath('sin.png'), fullPage: true });
   await conectar(a); await copiado(a); await a.click('[data-act=vercopias]'); await expect(a.locator('[data-act=vercopia]')).toHaveCount(1); expect(await cabe()).toBe(true); await a.screenshot({ path: info.outputPath('con.png'), fullPage: true });
 });
+test('el tope de repaso vale para los dos: lo hecho en uno cuenta en el otro', async ({ browser }, info) => {
+  const a = await aparato(browser, info), b = await aparato(browser, info), c = copia(); c.temas[0].progress.done = [0, 1, 2]; for (const l of [0, 1, 2]) for (const q of [0, 1, 2, 3]) c.temas[0].progress.review[l + '-' + q] = { box: 0, due: '2026-03-01', miss: false };
+  await ir(a, 'settings'); await a.setInputFiles('#archivo', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(c)) }); await expect(a.locator('.note')).toContainText('Traído'); await conectar(a); await copiado(a); await conectar(b); await copiado(b);
+  await ir(b, 'home'); await expect(b.locator('#app')).toContainText('Tienes 5 preguntas'); await a.bringToFront(); await ir(a, 'review'); await a.click('[data-act=review]');
+  for (let i = 0; i < 5; i++) { if (await a.locator('.numf').count()) { await a.fill('.numf input', '2,5'); await a.click('.numf .btn'); } else if (await a.locator('[data-act=ord]').count()) { for (const t of ['uno', 'dos', 'tres']) await a.locator('[data-act=ord]', { hasText: t }).click(); await a.click('[data-act=ordok]'); } else await a.locator('[data-act=pick]').first().click(); await a.click('[data-act=rvnext]'); }
+  await copiado(a); await red(b); await expect(b.locator('#app')).not.toContainText('para repasar hoy', { timeout: 10000 }); await ir(b, 'review'); await expect(b.locator('#app')).toContainText('Repaso de hoy hecho');
+  if (process.env.FOTOS) { await b.screenshot({ path: path.join(process.env.FOTOS, `rep-${info.project.name}.png`) }); }
+});

@@ -59,3 +59,14 @@ test('lo que llega de Drive se revisa', () => {
   assert.equal(Nucleo.revisarNube({ ...j, formato: 2 }), 'nuevo');
   for (const m of [null, [], {}, { ...j, dias: { hoy: {} } }, { ...j, dias: { [D]: { minutes: '<b>' } } }, { ...j, progreso: { '../x': {} } }, cambia(j, p => { p.saved = 'x'; }), cambia(j, p => { p.extra = { '0-0': 3 }; }), cambia(j, p => { p.pos = { 0: { qs: 'x' } }; }), cambia(j, p => { p.correct = 99; })]) assert.equal(Nucleo.revisarNube(m), 'roto');
 });
+test('repaso de hoy: con mucho acumulado salen todas por turnos y nunca las de ayer', () => {
+  const dia = n => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10), toca = Array.from({ length: 63 }, (_, i) => ({ id: 'tema|' + i + '-0', due: dia(0), miss: i % 4 === 0 }));
+  let r = null, vistas = new Set(), ayer = [];
+  for (let n = 1; n <= 40; n++) { // no contesta ninguna, y cada día llegan 2 más
+    toca.push({ id: 'otro|' + n + '-0', due: dia(n), miss: true }, { id: 'otro|' + n + '-1', due: dia(n), miss: false });
+    r = Nucleo.repasoDeHoy(toca, r, dia(n), 0); assert.equal(new Set(r.ids).size, 5); assert.ok(!r.ids.some(x => ayer.includes(x))); assert.deepEqual(Nucleo.repasoDeHoy(toca, r, dia(n), 0), r); r.ids.forEach(x => vistas.add(x)); ayer = r.ids;
+  }
+  assert.ok(toca.slice(0, 63).every(x => vistas.has(x.id)));
+  const quedan = toca.filter(x => x.id !== r.ids[0]), s = Nucleo.repasoDeHoy(quedan, r, dia(40), 1); assert.deepEqual(s.ids, r.ids.slice(1)); assert.deepEqual(Nucleo.repasoDeHoy(quedan, r, dia(40), 5).ids, []); // contestada una, no entra otra
+  assert.equal(Nucleo.repasoDeHoy(toca.slice(0, 3), Nucleo.repasoDeHoy(toca.slice(0, 3), null, dia(1), 0), dia(2), 0).ids.length, 3); // si hay pocas, se repiten
+});

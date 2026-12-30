@@ -16,6 +16,7 @@ App personal de Christian para aprender de lo que quiera en lecciones de 4 a 6 m
 - Da un tema y se prepara **el curso entero de golpe**; los temas se acumulan y hay estadísticas propias.
 - Tarjetas a pantalla completa como las historias de Instagram, **sin tiempo por pantalla**: tocar a la derecha avanza, a la izquierda vuelve.
 - **Que no le saque de la app.** Con su ordenador encendido, los temas, las preguntas nuevas y «No lo entiendo» los hace Claude allí, con su suscripción y sin API. Apagado, se abre Claude Code o el chat.
+- **Repaso: 5 preguntas al día como mucho** entre todos los temas, y otras cada día aunque no haga las de ayer. Que nunca parezca una montaña: no enseñes cuántas esperan. La elección está en `Nucleo.repasoDeHoy()`.
 - Colores: oscuro y verde lima. Probó un color por tema y no le gustó.
 - **Primero el texto y luego la imagen.** La imagen es la gráfica, fórmula o esquema exacto de lo que explica la tarjeta. Nunca iconos ni dibujos genéricos: si ninguna ayuda, la tarjeta va sin imagen.
 
